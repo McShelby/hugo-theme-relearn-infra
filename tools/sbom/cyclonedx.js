@@ -250,7 +250,7 @@ function contentSerial(document, version) {
  * this file on every commit to keep it honest.
  */
 function themeVersion(themeDir) {
-  const stamped = fs.readFileSync(path.join(themeDir, 'layouts', 'partials', 'version.txt'), 'utf8').trim();
+  const stamped = fs.readFileSync(path.join(themeDir, 'layouts', '_partials', 'version.txt'), 'utf8').trim();
   return stamped.split('+')[0];
 }
 
@@ -350,7 +350,7 @@ export function build(themeDir, declaration, resolveFiles) {
   // it, and that edge is added to its own.
   //
   // The credits page nests its list by these same rules, out of the same
-  // fields, in the theme's `docs/layouts/partials/shortcodes/thirdparty.html`.
+  // fields, in the theme's `docs/layouts/_partials/shortcodes/thirdparty.html`.
   // A change to either rule belongs in both.
   //
   // Nothing is validated here. `loadDeclaration` resolves `requires` and

@@ -448,7 +448,7 @@ check('what is required hangs off its requirer, an extension off the theme and i
   extends = 'engine'
 `,
     [VENDORED]: '// fixture\n',
-    'layouts/partials/version.txt': '1.0.0',
+    'layouts/_partials/version.txt': '1.0.0',
     'CHANGELOG.md': '## 1.0.0 (2026-01-01)\n',
     'theme.toml': '',
   });
@@ -575,7 +575,7 @@ check('the SBOM timestamp is the release date, not the clock', () => {
   // Sourced independently of the emitter, so this fails if the timestamp ever
   // stops tracking the release it claims to describe.
   const version = fs
-    .readFileSync(path.join(themeDir, 'layouts', 'partials', 'version.txt'), 'utf8')
+    .readFileSync(path.join(themeDir, 'layouts', '_partials', 'version.txt'), 'utf8')
     .trim()
     .split('+')[0];
   const changelog = fs.readFileSync(path.join(themeDir, 'CHANGELOG.md'), 'utf8');

@@ -26,7 +26,7 @@ function findThemeDir() {
   const possiblePaths = [path.join(process.cwd(), '..'), path.join(process.cwd(), '..', 'hugo-theme-relearn'), path.join(process.cwd(), '..', '..', 'hugo-theme-relearn'), path.join(process.cwd(), 'themes', 'hugo-theme-relearn'), path.join(process.cwd(), 'themes', 'relearn')];
 
   for (const themePath of possiblePaths) {
-    const versionFile = path.join(themePath, 'layouts', 'partials', 'version.txt');
+    const versionFile = path.join(themePath, 'layouts', '_partials', 'version.txt');
     if (fs.existsSync(versionFile)) {
       return themePath;
     }
@@ -121,7 +121,7 @@ const hvmContent = fs.readFileSync('.hvm', 'utf8').trim().split('/')[0];
 const hugoVersion = `+hugo.${hvmContent.substring(1)}`;
 
 // Read theme version
-const version = fs.readFileSync(path.join(themeDir, 'layouts', 'partials', 'version.txt'), 'utf8').trim();
+const version = fs.readFileSync(path.join(themeDir, 'layouts', '_partials', 'version.txt'), 'utf8').trim();
 const themeVersion = `.${version}`;
 
 // Prepare output paths

@@ -15,7 +15,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const infraRoot = path.resolve(__dirname, '..');
 
 // Marker file that identifies a directory as a Relearn checkout.
-const THEME_MARKER = path.join('layouts', 'partials', 'version.txt');
+const THEME_MARKER = path.join('layouts', '_partials', 'version.txt');
 
 /**
  * Resolve the theme checkout to test against.
