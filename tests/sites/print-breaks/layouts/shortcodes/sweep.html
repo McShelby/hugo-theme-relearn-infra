@@ -1,0 +1,15 @@
+{{- /* Repeats its body, each time on a new sheet below a spacer that grows, so
+   the end of the sheet meets the body at another height each time. A code block
+   written as `@CODE@` gets the number of lines of the `lines` parameter. */}}
+{{- $lines := slice }}
+{{- range seq (.Get "lines" | default 6 | int) }}
+  {{- $lines = $lines | append (printf "code-%03d" .) }}
+{{- end }}
+{{- $body := replace .Inner "@CODE@" (delimit $lines "\n") }}
+{{- range seq 200 7 270 }}
+
+<div class="sweep-spacer" style="border: 1px dashed; box-sizing: border-box; break-before: page; color: #888; height: {{ . }}mm; padding: 1rem;">spacer {{ . }} mm</div>
+
+{{ $body | safeHTML }}
+
+{{- end }}

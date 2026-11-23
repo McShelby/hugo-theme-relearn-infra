@@ -310,8 +310,8 @@ configuration/sitemanagement/versioning/index.md
 configuration/sitemanagement/versioning/index.print.html
 configuration/sitemanagement/versioning/index.source.md
 configuration/sitemanagement/versioning/index.xml
-css/format-html.min.dddade65193c00a7dfebb0c8a3859ac47f57d59c886fd6097e19f63eeec4d824.css
-css/format-print.min.7f66d5c22f149a666b044d4dbbd5178a2ef714c2901f417379c6f294eed26338.css
+css/format-html.min.54ecc457ad61086440e4ead0ff52ac6fcd0033c78eac6e61c47780a3b0d2593e.css
+css/format-print.min.8bd611cd420f9c45284e2753b17ecd7864ca96ccc03903cf57108ee491f0d1a7.css
 css/search.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css
 css/swagger-ui/swagger-ui.0f9b346cf85ff0c9d367a21fee03b8a2bc620b58789fa607c4ff7031ec30fa87.css
 css/swagger.min.d436cd0d9f887456ebf53d826539327ce256e4216b8413c3867d884c09993eba.css
@@ -353,8 +353,8 @@ exampleSite/about/index.html
 exampleSite/about/index.print.html
 exampleSite/categories/index.html
 exampleSite/categories/index.xml
-exampleSite/css/format-html.min.16f4cca5e6ad3187c161bad2382c032b9a51bffea54710cc22aeb57cc8417689.css
-exampleSite/css/format-print.min.7d7728178dfe794c3bf7b418a2dc10c3ecd2c7acaafda383416576c693691911.css
+exampleSite/css/format-html.min.011bc55b89e44d8088b4dac5f5b97b679189b8b6aebffc3101db1f3ba39bf79e.css
+exampleSite/css/format-print.min.431042defdebed381ece8651c0bf7de7d5ec2c2a96346f6154fe133490dd44f0.css
 exampleSite/css/search.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css
 exampleSite/css/swagger.min.d436cd0d9f887456ebf53d826539327ce256e4216b8413c3867d884c09993eba.css
 exampleSite/css/theme.min.9265c802e22c068eb006a51872fb8ad0750834d2620d12014be14bad04d41428.css
@@ -3750,9 +3750,9 @@ pir/tags/the-hidden/index.xml
 search/index.html
 search/index.print.html
 searchindex.en.json
-searchindex.en.min.72b348e782849bc49ab4e4a0ecbbac82dbad6e92e79569a4047ec0432604f678.js
+searchindex.en.min.c52f2055ade6ea637235f1468fee2b15d8c4fbe0bdf440fa93a6d7a08d708b36.js
 searchindex.pir.json
-searchindex.pir.min.77402dafadb36e87291019ab2ce739968f0011ceb32269a3d0b34af6f151878e.js
+searchindex.pir.min.a83bfe9cb94cec42cdb519b2676f9315c960cf19433ceddb8ec08fa8c4e4550c.js
 shortcodes/attachments/featured.png
 shortcodes/attachments/index.en.files/BachGavotteShort.mp3
 shortcodes/attachments/index.en.files/Carroll_AliceAuPaysDesMerveilles.pdf

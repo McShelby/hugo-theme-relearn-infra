@@ -1,0 +1,35 @@
+# Where a printed page breaks, for checking by eye or with a PDF.
+#
+# Deliberately not a case: the suite compares bytes of HTML, and none of this
+# shows there, as the sheets only exist once a browser prints the page. Open
+# the print version of a page, or save it as PDF, in each browser.
+#
+#   hugo server --source tests/sites/print-breaks -p 3131 -d public.agent
+#     --noBuildLock --themesDir ../../../.. --theme hugo-theme-relearn
+
+# Served from a webserver and from the file system alike: no host to bake into
+# a page, and site-relative URLs rewritten relative to the page carrying them.
+baseURL: /
+relativeURLs: true
+
+title: Print Breaks
+
+outputs:
+  home:
+    - html
+    - print
+  section:
+    - html
+    - print
+  page:
+    - html
+    - print
+
+# the spacers of the `sweep` shortcode are written as HTML into the Markdown
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  # the colors of code come from the variant, as they do on a real site
+  highlight:
+    noClasses: false

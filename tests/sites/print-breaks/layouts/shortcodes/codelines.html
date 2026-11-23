@@ -1,0 +1,9 @@
+{{- /* A code block of the given number of lines, for inside of a shortcode that
+   renders its body before `sweep` gets to replace `@CODE@`. */}}
+{{- $lines := slice }}
+{{- range seq (.Get 0 | int) }}
+  {{- $lines = $lines | append (printf "code-%03d" .) }}
+{{- end -}}
+````text
+{{ delimit $lines "\n" }}
+````

@@ -1,0 +1,6 @@
+{{- /* The given number of numbered paragraphs, written as HTML so they can be put
+   into a raw block as well as into the body of another shortcode. */}}
+{{- $count := .Get 0 | int }}
+{{- range seq $count -}}
+<p>para-{{ printf "%03d" . }} of {{ $count }}</p>
+{{ end -}}
