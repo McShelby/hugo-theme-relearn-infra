@@ -1,3 +1,13 @@
+(function (translations) {
+  Object.keys(translations).forEach(function (key) {
+    window['T_' + key] = translations[key];
+  });
+})({"Browser_unsupported_feature":"This browser doesn't support this feature","Change_sorting":"Change sorting","Close_graph":"Close enlarged graph","Copied_to_clipboard":"Text copied to clipboard!","Copy_to_clipboard":"Copy text to clipboard","Deleted_text_end":"End of deleted text","Deleted_text_start":"Start of deleted text","Enlarge_graph":"Enlarge graph","History_cleared":"History cleared","Inserted_text_end":"End of inserted text","Inserted_text_start":"Start of inserted text","Link_copied_to_clipboard":"Link copied to clipboard!","N_matches_on_page":"{1} matches for \"{0}\" on this page","N_results_found":"{1} results found for \"{0}\"","No_results_found":"No results found for \"{0}\"","Reset_sorting":"Reset sorting","Reset_view":"Reset view","Sort_key_ascending":"sorted at position {0}, ascending","Sort_key_descending":"sorted at position {0}, descending","Sortable_columns":"Column headers with buttons are sortable.","Sorted_by_ascending":"Sorted by \"{0}\", ascending","Sorted_by_descending":"Sorted by \"{0}\", descending","Sorting_reset":"Sorting reset!","Unsorted_by":"No longer sorted by \"{0}\"","View_reset":"View reset!"});
+window.relearn = window.relearn || {};
+window.relearn.themeVariants = [{"auto":["relearn-light","relearn-dark"],"identifier":"auto","name":"Auto","params":{}}];
+window.relearn.forceDefaultThemeVariant = false;
+
+;
 // the head part of the theme: it runs parser blocking and therefore before the
 // first paint, so the variant is applied and the scrollbar model is known before
 // anything is drawn; everything that may wait for the document lives in theme.js
@@ -6,13 +16,16 @@ window.relearn = window.relearn || {};
 (function () {
   var element = document.querySelector('#R-theme-config');
   var config = JSON.parse(element.textContent);
-
-  // the translations stay globals of their own, that is how our scripts read them
-  Object.keys(config.translations).forEach(function (key) {
-    window['T_' + key] = config.translations[key];
-  });
-  delete config.translations;
   Object.assign(window.relearn, config);
+
+  // the variants come as configured; the variant switcher offers the ones not hidden
+  window.relearn.themevariants = window.relearn.themeVariants
+    .filter(function (variant) {
+      return !variant.hidden;
+    })
+    .map(function (variant) {
+      return variant.identifier;
+    });
 
   // what we keep in the browsers storage is filed below the root of the site as it is
   // served, which may be another host than the configured `baseURL` or the file
@@ -83,16 +96,139 @@ document.querySelectorAll('link.R-async-style').forEach(function (link) {
 // channel, the message itself does the job
 window.relearn.variantChannel = new BroadcastChannel(window.relearn.absBaseUri + '/variant');
 
+// session cookies behind the interface of a `Storage`. only cookies of our own are
+// seen, so `clear` leaves those of the site alone. they are filed below the root of
+// the site and are not `Secure`, as that would refuse them outside of https
+window.relearn.cookieStorage = (function () {
+  var prefix = 'relearn-';
+  var path = new URL(window.relearn.absBaseUri + '/').pathname;
+  var own = prefix + encodeURIComponent(window.relearn.absBaseUri);
+  var name = function (key) {
+    return prefix + encodeURIComponent(key);
+  };
+  var entries = function () {
+    return document.cookie
+      .split('; ')
+      .filter(function (cookie) {
+        return cookie.startsWith(own);
+      })
+      .map(function (cookie) {
+        var index = cookie.indexOf('=');
+        return [decodeURIComponent(cookie.slice(prefix.length, index)), decodeURIComponent(cookie.slice(index + 1))];
+      });
+  };
+  return {
+    get length() {
+      return entries().length;
+    },
+    key: function (index) {
+      var entry = entries()[index];
+      return entry ? entry[0] : null;
+    },
+    getItem: function (key) {
+      var entry = entries().find(function (entry) {
+        return entry[0] === String(key);
+      });
+      return entry ? entry[1] : null;
+    },
+    setItem: function (key, value) {
+      document.cookie = name(key) + '=' + encodeURIComponent(value) + '; path=' + path + '; SameSite=Lax';
+    },
+    removeItem: function (key) {
+      document.cookie = name(key) + '=; path=' + path + '; SameSite=Lax; max-age=0';
+    },
+    clear: function () {
+      entries().forEach(function (entry) {
+        this.removeItem(entry[0]);
+      }, this);
+    },
+  };
+})();
+
+// with `forceDefaultThemeVariant` a selection is kept in the session storage; a
+// selection of an earlier visit stays untouched in the local storage, in case the
+// option is turned off again. the option does not apply to the file system: a browser
+// may treat each file as an origin of its own, so its local storage doesn't reach the
+// next page; there we prefer cookies if they can be read back, as not every browser
+// keeps them for files. those that do drop them with a restart, whatever their lifetime
+window.relearn.variantStorage = (function () {
+  if (window.location.protocol != 'file:') {
+    return window.relearn.forceDefaultThemeVariant ? window.sessionStorage : window.localStorage;
+  }
+  var cookies = window.relearn.cookieStorage;
+  var probe = window.relearn.absBaseUri + '/probe';
+  cookies.setItem(probe, '1');
+  var isSupported = cookies.getItem(probe) === '1';
+  cookies.removeItem(probe);
+  return isSupported ? cookies : window.localStorage;
+})();
+
 window.relearn.storeVariant = function (variant) {
-  window.localStorage.setItem(window.relearn.absBaseUri + '/variant', variant);
+  window.relearn.variantStorage.setItem(window.relearn.absBaseUri + '/variant', variant);
   window.relearn.variantChannel.postMessage(variant);
+};
+
+// a variant of a script is what the reader selects and what we store, but the page
+// shows the variant its script chooses, asked anew on every page load. the script
+// gets the configuration of all variants and of the variant asked for, which it must
+// not change, and returns the identifier of a configured variant; is that one of a
+// script again, its script is asked in turn. if a script fails, chooses something
+// else or a variant already asked for, the page shows the first variant without a
+// script the reader could have selected
+window.relearn.scriptVariant = function (variant) {
+  return window.relearn.themeVariants.find(function (config) {
+    return config.identifier == variant && config.script;
+  });
+};
+
+window.relearn.resolveVariant = function (variant) {
+  var identifiers = window.relearn.themeVariants.map(function (config) {
+    return config.identifier;
+  });
+  var asked = new Set();
+  var config;
+  while ((config = window.relearn.scriptVariant(variant))) {
+    var script = config.script;
+    asked.add(variant);
+    try {
+      var target = window.relearn.variantScripts[script](window.relearn.themeVariants, config);
+      if (!identifiers.includes(target)) {
+        console.warn('variant script "' + script + '" chose "' + target + '" for variant "' + variant + '", which is none of the configured variants');
+        break;
+      }
+      if (asked.has(target)) {
+        console.warn('variant script "' + script + '" chose "' + target + '" for variant "' + variant + '", which was already asked for');
+        break;
+      }
+      variant = target;
+    } catch (error) {
+      console.warn('variant script "' + script + '" failed for variant "' + variant + '"', error);
+      break;
+    }
+  }
+  if (!config) {
+    return variant;
+  }
+  var targets = window.relearn.themeVariants
+    .filter(function (target) {
+      return !target.script;
+    })
+    .map(function (target) {
+      return target.identifier;
+    });
+  return (
+    window.relearn.themevariants.find(function (identifier) {
+      return targets.includes(identifier);
+    }) ?? targets[0]
+  );
 };
 
 // the cached pages are dropped even if the variant stays the same, as the stylesheet
 // of a custom variant may have changed with it
-window.relearn.changeVariant = function (variant) {
+window.relearn.changeVariant = function (selection) {
   var oldVariant = document.documentElement.dataset.rThemeVariant;
-  window.relearn.storeVariant(variant);
+  window.relearn.storeVariant(selection);
+  var variant = window.relearn.resolveVariant(selection);
   document.documentElement.dataset.rThemeVariant = variant;
   if (oldVariant != variant) {
     document.dispatchEvent(new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }));
@@ -122,7 +258,7 @@ window.relearn.applyCustomVariants = function () {
 };
 
 window.relearn.markVariant = function () {
-  var variant = window.localStorage.getItem(window.relearn.absBaseUri + '/variant');
+  var variant = window.relearn.variantStorage.getItem(window.relearn.absBaseUri + '/variant');
   var customVariants = window.relearn.customVariants();
   document.querySelectorAll('.R-variantswitcher select').forEach((select) => {
     // an entry that is neither of the markup nor in the storage is a custom variant that is gone
@@ -172,12 +308,13 @@ window.relearn.adoptVariantParam = function () {
 };
 
 window.relearn.initVariant = function () {
-  var variant = window.localStorage.getItem(window.relearn.absBaseUri + '/variant') ?? '';
+  var variant = window.relearn.variantStorage.getItem(window.relearn.absBaseUri + '/variant') ?? '';
   if (!window.relearn.themevariants.includes(variant) && !Object.hasOwn(window.relearn.customVariants(), variant)) {
+    // nobody selected this, so the cached pages have no reason to be dropped
     variant = window.relearn.themevariants[0];
-    window.relearn.storeVariant(variant);
+    window.relearn.variantStorage.setItem(window.relearn.absBaseUri + '/variant', variant);
   }
-  document.documentElement.dataset.rThemeVariant = variant;
+  document.documentElement.dataset.rThemeVariant = window.relearn.resolveVariant(variant);
 };
 
 // a change of the variant recolors the whole page at once, so we let the browser fade
@@ -188,7 +325,40 @@ window.relearn.fadeVariant = function (update) {
     update();
     return;
   }
-  document.startViewTransition(update);
+  document.startViewTransition(function () {
+    update();
+    return window.relearn.backgroundImagesLoaded(1000);
+  });
+};
+
+// the new variant may draw background images the page did not show before, like the
+// scene of an effect; fading to them while they still load would let them pop up in
+// the middle of the fade, so the fade waits for them, but not longer than `timeout`
+// milliseconds. until then the page keeps showing the old variant
+window.relearn.backgroundImagesLoaded = function (timeout) {
+  var urls = new Set();
+  document.querySelectorAll('*').forEach(function (element) {
+    [null, '::before', '::after'].forEach(function (pseudo) {
+      var image = getComputedStyle(element, pseudo).backgroundImage;
+      if (image == 'none') {
+        return;
+      }
+      for (var match of image.matchAll(/url\(\s*(['"]?)(.*?)\1\s*\)/g)) {
+        urls.add(match[2]);
+      }
+    });
+  });
+  var loads = Array.from(urls).map(function (url) {
+    var image = new Image();
+    image.src = url;
+    return image.decode();
+  });
+  return Promise.race([
+    Promise.allSettled(loads),
+    new Promise(function (resolve) {
+      setTimeout(resolve, timeout);
+    }),
+  ]);
 };
 
 window.relearn.applyCustomVariants();

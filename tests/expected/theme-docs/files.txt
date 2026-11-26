@@ -193,6 +193,13 @@ configuration/sitemanagement/versioning/index.xml
 css/format-html.css
 css/format-print.css
 css/search.css
+css/season-winter/branch-corner.svg
+css/season-winter/branch-star.svg
+css/season-winter/garland.svg
+css/season-winter/lantern.svg
+css/season-winter/snow.svg
+css/season-winter/snowdrifts.svg
+css/season-winter/trees.svg
 css/swagger-ui/swagger-ui.css
 css/swagger.css
 css/theme.css
@@ -801,6 +808,8 @@ introduction/releasenotes/9/4/index.html
 introduction/releasenotes/9/4/index.print.html
 introduction/releasenotes/9/5/index.html
 introduction/releasenotes/9/5/index.print.html
+introduction/releasenotes/9/6/index.html
+introduction/releasenotes/9/6/index.print.html
 introduction/releasenotes/9/index.html
 introduction/releasenotes/9/index.print.html
 introduction/releasenotes/9/index.xml
@@ -827,7 +836,8 @@ js/search.en.js
 js/search.pir.js
 js/swagger-ui/swagger-ui-bundle.js
 js/swagger-ui/swagger-ui-standalone-preset.js
-js/theme-head.js
+js/theme-head.333832cd33ad906413dd13bae6a7b413.js
+js/theme-head.a08b21ef6caf52317cb2369197b9f0c6.js
 js/theme.js
 js/variant.js
 more/credits/index.html
@@ -935,6 +945,9 @@ options/enablesubresourceintegrity/index.xml
 options/externallinktarget/index.html
 options/externallinktarget/index.print.html
 options/externallinktarget/index.xml
+options/forcedefaultthemevariant/index.html
+options/forcedefaultthemevariant/index.print.html
+options/forcedefaultthemevariant/index.xml
 options/hideauthordate/index.html
 options/hideauthordate/index.print.html
 options/hideauthordate/index.xml
@@ -1052,6 +1065,9 @@ options/table.sortable/index.xml
 options/themevariant/index.html
 options/themevariant/index.print.html
 options/themevariant/index.xml
+options/themevariantauto/index.html
+options/themevariantauto/index.print.html
+options/themevariantauto/index.xml
 options/themevariantprint/index.html
 options/themevariantprint/index.print.html
 options/themevariantprint/index.xml
@@ -1851,6 +1867,8 @@ pir/introduction/releasenotes/9/4/index.html
 pir/introduction/releasenotes/9/4/index.print.html
 pir/introduction/releasenotes/9/5/index.html
 pir/introduction/releasenotes/9/5/index.print.html
+pir/introduction/releasenotes/9/6/index.html
+pir/introduction/releasenotes/9/6/index.print.html
 pir/introduction/releasenotes/9/index.html
 pir/introduction/releasenotes/9/index.print.html
 pir/introduction/releasenotes/9/index.xml
@@ -1965,6 +1983,9 @@ pir/options/enablesubresourceintegrity/index.xml
 pir/options/externallinktarget/index.html
 pir/options/externallinktarget/index.print.html
 pir/options/externallinktarget/index.xml
+pir/options/forcedefaultthemevariant/index.html
+pir/options/forcedefaultthemevariant/index.print.html
+pir/options/forcedefaultthemevariant/index.xml
 pir/options/hideauthordate/index.html
 pir/options/hideauthordate/index.print.html
 pir/options/hideauthordate/index.xml
@@ -2079,6 +2100,9 @@ pir/options/table.sortable/index.xml
 pir/options/themevariant/index.html
 pir/options/themevariant/index.print.html
 pir/options/themevariant/index.xml
+pir/options/themevariantauto/index.html
+pir/options/themevariantauto/index.print.html
+pir/options/themevariantauto/index.xml
 pir/options/themevariantprint/index.html
 pir/options/themevariantprint/index.print.html
 pir/options/themevariantprint/index.xml

@@ -38,7 +38,8 @@ js/js-yaml/js-yaml.min.js
 js/mermaid/mermaid.min.js
 js/search.en.js
 js/search.pir.js
-js/theme-head.js
+js/theme-head.1cdbc84de7e05b5f89dac9f7304aaa50.js
+js/theme-head.72a74f3fbe6e915e54c7f8872215510a.js
 js/theme.js
 log/first-day/index.html
 log/first-day/index.print.html

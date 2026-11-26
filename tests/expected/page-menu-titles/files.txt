@@ -26,7 +26,7 @@ index.html
 index.source.md
 index.xml
 js/search.en.js
-js/theme-head.js
+js/theme-head.d9b57b41807c84176ba6b01f35b62e11.js
 js/theme.js
 linktitle/child/index.html
 linktitle/child/index.source.md

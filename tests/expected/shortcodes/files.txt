@@ -43,7 +43,7 @@ js/d3/d3-zoom.min.js
 js/js-yaml/js-yaml.min.js
 js/mermaid/mermaid.min.js
 js/search.en.js
-js/theme-head.js
+js/theme-head.d9b57b41807c84176ba6b01f35b62e11.js
 js/theme.js
 search/index.html
 search/index.print.html

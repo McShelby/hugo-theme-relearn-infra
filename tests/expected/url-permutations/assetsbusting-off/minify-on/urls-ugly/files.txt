@@ -33,7 +33,7 @@ index.source.md
 index.xml
 js/custom.min.js
 js/search.en.js
-js/theme-head.min.js
+js/theme-head.d9b57b41807c84176ba6b01f35b62e11.min.js
 js/theme.min.js
 search/index.html
 search/index.print.html

@@ -82,7 +82,7 @@ index.xml
 js/search.en.1.0.js
 js/search.en.2.0.js
 js/search.en.3.0.js
-js/theme-head.js
+js/theme-head.d9b57b41807c84176ba6b01f35b62e11.js
 js/theme.js
 moved-a/index.html
 moved-b/index.html
