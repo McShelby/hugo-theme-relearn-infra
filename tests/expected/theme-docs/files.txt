@@ -78,6 +78,9 @@ configuration/branding/logo/index.xml
 configuration/branding/modules/index.html
 configuration/branding/modules/index.print.html
 configuration/branding/modules/index.xml
+configuration/branding/variants/index.html
+configuration/branding/variants/index.print.html
+configuration/branding/variants/index.xml
 configuration/content/headings/index.html
 configuration/content/headings/index.print.html
 configuration/content/hidden/index.html
@@ -836,8 +839,8 @@ js/search.en.js
 js/search.pir.js
 js/swagger-ui/swagger-ui-bundle.js
 js/swagger-ui/swagger-ui-standalone-preset.js
-js/theme-head.1a2a8d7fb1b7b4d07589456633f7b839.js
-js/theme-head.ba2ff36c28ceb92b8735da238ae212da.js
+js/theme-head.016d4149c07b1d71cf3c23f2d62c27c6.js
+js/theme-head.23e5877058d4bb8c48b9c8665b88b8bc.js
 js/theme.js
 js/variant.js
 more/credits/index.html
@@ -1175,6 +1178,9 @@ pir/configuration/branding/logo/index.xml
 pir/configuration/branding/modules/index.html
 pir/configuration/branding/modules/index.print.html
 pir/configuration/branding/modules/index.xml
+pir/configuration/branding/variants/index.html
+pir/configuration/branding/variants/index.print.html
+pir/configuration/branding/variants/index.xml
 pir/configuration/content/headings/index.html
 pir/configuration/content/headings/index.print.html
 pir/configuration/content/hidden/index.html

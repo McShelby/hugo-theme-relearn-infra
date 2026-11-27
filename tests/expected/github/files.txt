@@ -126,6 +126,11 @@ configuration/branding/modules/index.md
 configuration/branding/modules/index.print.html
 configuration/branding/modules/index.source.md
 configuration/branding/modules/index.xml
+configuration/branding/variants/index.html
+configuration/branding/variants/index.md
+configuration/branding/variants/index.print.html
+configuration/branding/variants/index.source.md
+configuration/branding/variants/index.xml
 configuration/content/headings/index.html
 configuration/content/headings/index.md
 configuration/content/headings/index.print.html
@@ -1489,8 +1494,8 @@ js/search.en.59a00d815c4b8482b720f386df03f0f3f848e06c31b89d0f8ca2adecdd176b80.js
 js/search.pir.510fdc7652ce2740728c9337cb531495d59c0a061cc5734f2b6e4b765c8f3b75.js
 js/swagger-ui/swagger-ui-bundle.e6a898692f2d768e807c3ba4626068a69a2c5dd960dd6c76f3e4d3a3de180af2.js
 js/swagger-ui/swagger-ui-standalone-preset.5243d492e14505e0cab87ac8b0195d0e615943e651743b2b698450a46eb470be.js
-js/theme-head.1a2a8d7fb1b7b4d07589456633f7b839.min.b87da3efe38d2e9f8b8bf0cbf8f54ac07c44ee34a0193f71924aee17147984c8.js
-js/theme-head.ba2ff36c28ceb92b8735da238ae212da.min.94388cff5290d0775cfd001f314346614b44345b1461e9b87c91267da7ba21dd.js
+js/theme-head.016d4149c07b1d71cf3c23f2d62c27c6.min.365417ce3b9b879a1298118103ec4a87c7862c5c36e73e2404bfcf1828ed21d5.js
+js/theme-head.23e5877058d4bb8c48b9c8665b88b8bc.min.939c0c07011ceaa229c0287474398eb96bccfaf779cca6b756366c7e94087b6a.js
 js/theme.min.54d5d015ac37b9c392ac1c81e14802214c93ba8c414ad66cec4c7aede69e1be4.js
 js/variant.min.bc7fd7e286591b9098962b69fb2ad1634705c86fb16ef20c8431dfee679dd2e5.js
 more/credits/index.html
@@ -1963,6 +1968,11 @@ pir/configuration/branding/modules/index.md
 pir/configuration/branding/modules/index.print.html
 pir/configuration/branding/modules/index.source.md
 pir/configuration/branding/modules/index.xml
+pir/configuration/branding/variants/index.html
+pir/configuration/branding/variants/index.md
+pir/configuration/branding/variants/index.print.html
+pir/configuration/branding/variants/index.source.md
+pir/configuration/branding/variants/index.xml
 pir/configuration/content/headings/index.html
 pir/configuration/content/headings/index.md
 pir/configuration/content/headings/index.print.html
@@ -3783,9 +3793,9 @@ pir/tags/the-hidden/index.xml
 search/index.html
 search/index.print.html
 searchindex.en.json
-searchindex.en.min.ed808db42b4d34e73b8a60e9447f84164bf869d31bcae690883ed519fdb243b2.js
+searchindex.en.min.7301cc7c60753b73aa7849d70b6e640fb85a1bc6ea1d9f93824c0391e0275920.js
 searchindex.pir.json
-searchindex.pir.min.3bef9431605676cd3aa64cfa5932964c1936e9c8ff83273a6dddb48df307961d.js
+searchindex.pir.min.c40e97465918a387abff8b9e6799a3f2a30f0f41d12f450fd52145dbe1a15a7d.js
 shortcodes/attachments/featured.png
 shortcodes/attachments/index.en.files/BachGavotteShort.mp3
 shortcodes/attachments/index.en.files/Carroll_AliceAuPaysDesMerveilles.pdf
