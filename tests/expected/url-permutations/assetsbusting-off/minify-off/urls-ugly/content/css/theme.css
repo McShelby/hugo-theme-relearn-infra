@@ -128,6 +128,7 @@
     --INTERNAL-MENU-HEADER-color: var(--MENU-HEADER-color, var(--INTERNAL-MENU-SECTIONS-LINK-color));
     --INTERNAL-MENU-HEADER-BG-color: var(--MENU-HEADER-BG-color, var(--PRIMARY-color, rgba(0, 0, 0, 0))); /* not --INTERNAL-PRIMARY-color */
     --INTERNAL-MENU-HEADER-BORDER-color: var(--MENU-HEADER-BORDER-color, var(--INTERNAL-MENU-HEADER-BG-color)); /* no further fallback to --PRIMARY-HOVER-color, as this would be rude for existing users */
+    --INTERNAL-MENU-HEADER-FADE-height: var(--MENU-HEADER-FADE-height, 0rem);
 
     --INTERNAL-MENU-SEARCH-color: var(--MENU-SEARCH-color, var(--MENU-SEARCH-BOX-ICONS-color, rgba(224, 224, 224, 1))); /* fallback for renaming */
     --INTERNAL-MENU-SEARCH-HOVER-color: var(--MENU-SEARCH-HOVER-color, var(--INTERNAL-MENU-SEARCH-color));
@@ -722,6 +723,17 @@ button::-moz-focus-inner {
   display: flex;
   flex-direction: column;
   flex: 1; /* fill rest of vertical space */
+  /* the menu fades out where it scrolls under the menu header, if the variant
+     asks for it; the stripe at the end spares the border of the sidebar and the
+     scrollbar, at the widest the scrollbar of the classic scrollbar quirks gets */
+  mask-image: linear-gradient(transparent, #000 var(--INTERNAL-MENU-HEADER-FADE-height)), linear-gradient(#000, #000);
+  mask-position:
+    0 0,
+    right 0;
+  mask-repeat: no-repeat;
+  mask-size:
+    100% 100%,
+    15px 100%;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -2367,6 +2379,12 @@ tbody > tr:nth-child(even) > td {
   display: none;
 }
 
+html[dir='rtl'] #R-content-wrapper {
+  mask-position:
+    0 0,
+    left 0;
+}
+
 html[dir='rtl'] .topbar-button-prev i,
 html[dir='rtl'] .topbar-button-next i {
   transform: scaleX(-1);
@@ -3751,15 +3769,12 @@ article ul > li > :is(label, span) > input[type='checkbox']:checked::before {
      middle of the height of the entry */
   height: 1rem;
   inset-inline-start: 0;
-  margin-inline-start: 0.25rem;
+  margin-inline-start: 0.2rem;
   margin-top: 0.25rem;
   position: absolute;
   top: 0;
   width: 1rem;
   z-index: 1;
-}
-#R-sidebar .R-sidebarmenu > ul.collapsible-menu > li > label > input {
-  margin-inline-start: -0.075rem;
 }
 #R-sidebar ul.space.collapsible-menu li > label > input {
   margin-top: 0.375rem;
@@ -3772,23 +3787,16 @@ article ul > li > :is(label, span) > input[type='checkbox']:checked::before {
 }
 
 /* the label is the area to click, wide enough to be a target of its own and
-   as high as the entry; it reaches into the indentation, which the outermost
-   level has none of, and its padding keeps the chevron and the underline of
-   the hover where they are */
+   as high as the entry; it sits at the end of the entry, the same on every
+   level, so the expanders line up */
 #R-sidebar ul.collapsible-menu > li > label {
   cursor: pointer;
-  inset-inline-start: 0;
-  margin-inline-start: -0.325rem;
-  padding-inline-end: 0.175rem;
-  padding-inline-start: 0.45rem;
+  inset-inline-end: 0.5rem;
+  padding-inline-end: 0.5rem;
+  padding-inline-start: 0.4rem;
   position: absolute;
   width: 1.5rem;
   z-index: 2;
-}
-#R-sidebar .R-sidebarmenu > ul.collapsible-menu > li > label {
-  margin-inline-start: 0;
-  padding-inline-end: 0.5rem;
-  padding-inline-start: 0.125rem;
 }
 #R-sidebar ul.collapsible-menu.enlarge > li > label {
   line-height: 2rem;
@@ -3814,6 +3822,11 @@ article ul > li > :is(label, span) > input[type='checkbox']:checked::before {
 #R-sidebar ul.collapsible-menu > li > :is(a, span) {
   display: inline-block;
   width: 100%;
+}
+
+/* the read icon makes room for the expander at the end of its entry */
+#R-sidebar ul.collapsible-menu > li:has(> label > input) > a .read-icon {
+  inset-inline-end: 2.25rem;
 }
 
 /* menu states for not(.collapsible-menu) */
@@ -4317,16 +4330,11 @@ body a#R-logo:hover *:not(svg, svg *) {
   border-inline-end-color: var(--INTERNAL-MENU-SECTION-ACTIVE-CATEGORY-BORDER-color);
   border-style: solid;
   border-width: 1px;
-  padding-left: calc(1rem - var(--bpx1) * 1px);
-  padding-right: calc(1rem - var(--bpx1) * 1px);
-  width: calc(100% + var(--bpx1) * 1px);
-}
-/* more room between the edge of the box and the expander; the box grows into
-   the indentation, which the outermost level has none of */
-#R-sidebar ul.collapsible-menu ul li.active > a {
-  margin-inline-start: -0.3rem;
-  padding-inline-start: calc(1.3rem - var(--bpx1) * 1px);
-  width: calc(100% + 0.3rem + var(--bpx1) * 1px);
+  /* the box starts a bit after the start of the entry, the text stays where it is */
+  margin-inline-start: 0.5rem;
+  padding-inline-end: calc(1rem - var(--bpx1) * 1px);
+  padding-inline-start: calc(0.5rem - var(--bpx1) * 1px);
+  width: calc(100% - 0.5rem + var(--bpx1) * 1px);
 }
 #R-sidebar ul.morespace.collapsible-menu li.active > a {
   padding-bottom: calc(0.25rem - var(--bpx1) * 1px);

@@ -12,7 +12,7 @@ css/format-html.b234a9d8e473af6f1d07ae4853eb6979a31fee2dc2e43d038e98d29e5abde59b
 css/format-print.774dc37551dee0631a21370502be95e690197b5dcc4c62ccd49b2544eefa21ec.css
 css/search.3cd2e82b8bd89e5124441abc13d2010762faf43b2f061082508fea96bf08e769.css
 css/swagger.60a76726a45cd5717e998c5bdd8482bf90bf3b4d590bf9bf9d9e2175b910e136.css
-css/theme.5325918bdfbe299d4dc8eeec992a5844d0a6d6c11c9f3cbc3864b48df009cd40.css
+css/theme.c19770e037a62118b3b73604e57fb499f9cef941f5cea9e02a8d9358b5225b58.css
 first-page/index.html
 first-page/index.source.md
 fonts/fontawesome/css/all.min.css

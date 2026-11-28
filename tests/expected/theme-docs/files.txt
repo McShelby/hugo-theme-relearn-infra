@@ -164,9 +164,14 @@ configuration/sidebar/headerfooter/index.xml
 configuration/sidebar/index.html
 configuration/sidebar/index.print.html
 configuration/sidebar/index.xml
+configuration/sidebar/menus/effect-menu-default.png
+configuration/sidebar/menus/effect-menu-expander-start.png
+configuration/sidebar/menus/effect-menu-marked.png
 configuration/sidebar/menus/index.html
 configuration/sidebar/menus/index.print.html
 configuration/sidebar/menus/index.xml
+configuration/sidebar/menus/menu-header-default.png
+configuration/sidebar/menus/menu-header-fade.png
 configuration/sidebar/search/index.html
 configuration/sidebar/search/index.print.html
 configuration/sidebar/search/index.xml
@@ -1264,9 +1269,14 @@ pir/configuration/sidebar/headerfooter/index.xml
 pir/configuration/sidebar/index.html
 pir/configuration/sidebar/index.print.html
 pir/configuration/sidebar/index.xml
+pir/configuration/sidebar/menus/effect-menu-default.png
+pir/configuration/sidebar/menus/effect-menu-expander-start.png
+pir/configuration/sidebar/menus/effect-menu-marked.png
 pir/configuration/sidebar/menus/index.html
 pir/configuration/sidebar/menus/index.print.html
 pir/configuration/sidebar/menus/index.xml
+pir/configuration/sidebar/menus/menu-header-default.png
+pir/configuration/sidebar/menus/menu-header-fade.png
 pir/configuration/sidebar/search/index.html
 pir/configuration/sidebar/search/index.print.html
 pir/configuration/sidebar/search/index.xml
@@ -2153,6 +2163,8 @@ pir/shortcodes/button/featured.png
 pir/shortcodes/button/index.html
 pir/shortcodes/button/index.print.html
 pir/shortcodes/button/index.xml
+pir/shortcodes/callout/effect-callout-default.png
+pir/shortcodes/callout/effect-callout-light.png
 pir/shortcodes/callout/featured.png
 pir/shortcodes/callout/index.html
 pir/shortcodes/callout/index.print.html
@@ -2363,6 +2375,8 @@ shortcodes/button/featured.png
 shortcodes/button/index.html
 shortcodes/button/index.print.html
 shortcodes/button/index.xml
+shortcodes/callout/effect-callout-default.png
+shortcodes/callout/effect-callout-light.png
 shortcodes/callout/featured.png
 shortcodes/callout/index.html
 shortcodes/callout/index.print.html
