@@ -320,8 +320,8 @@ configuration/sitemanagement/versioning/index.md
 configuration/sitemanagement/versioning/index.print.html
 configuration/sitemanagement/versioning/index.source.md
 configuration/sitemanagement/versioning/index.xml
-css/format-html.min.b07e84d422be2a51a1e6713b635215c98df9c523d2973b8b963e30bca8294245.css
-css/format-print.min.e071f6ccdb3abbd8cc13e15d558c0a6477bcd00a37a318871bffff38de25e03d.css
+css/format-html.min.665e2bfbf36d23e11a4beb4d6f2d32d4018ca636017e5d56b4f7da8b21029fc9.css
+css/format-print.min.03828a64eddb22db5f84971fe079c360f379e706e144155093cc726dd6fbfe7d.css
 css/search.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css
 css/season-winter/branch-corner.svg
 css/season-winter/branch-star.svg
@@ -370,8 +370,8 @@ exampleSite/about/index.html
 exampleSite/about/index.print.html
 exampleSite/categories/index.html
 exampleSite/categories/index.xml
-exampleSite/css/format-html.min.012c9e55b307f2f75c09cd1e9d1daf38c4ee30559ad5d037948d1c891e154b0d.css
-exampleSite/css/format-print.min.431042defdebed381ece8651c0bf7de7d5ec2c2a96346f6154fe133490dd44f0.css
+exampleSite/css/format-html.min.89d80acee028aa28c6f3c7ff9b08f42f9bb575c961d6aa8402667b9ffca2aa58.css
+exampleSite/css/format-print.min.0d02ba25969c508ecac0ad9a0b283698c8ac644812808c72f8b0da7b7ada8ab4.css
 exampleSite/css/search.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css
 exampleSite/css/swagger.min.d436cd0d9f887456ebf53d826539327ce256e4216b8413c3867d884c09993eba.css
 exampleSite/css/theme.min.b4ca42eb47f490bddad42278168ca97819771ae94774bdf357df7b0807685430.css
@@ -3805,9 +3805,9 @@ pir/tags/the-hidden/index.xml
 search/index.html
 search/index.print.html
 searchindex.en.json
-searchindex.en.min.5923eb4378afee323e6c140985232cf0882b51899318ca1068b0fb049ca7b966.js
+searchindex.en.min.c5fda3c51efee7fabb7434f0a2c0eec310e0a701f4c109bc219b4face71e0106.js
 searchindex.pir.json
-searchindex.pir.min.4faeddd7709eb55a00e302ac24fca7fbe90af61c29eca3c0321985390c9cd4b4.js
+searchindex.pir.min.254dc6da2d7af7c03da90466a893f214098e3864a23a4673b67cf90bccdc2a5a.js
 shortcodes/attachments/featured.png
 shortcodes/attachments/index.en.files/BachGavotteShort.mp3
 shortcodes/attachments/index.en.files/Carroll_AliceAuPaysDesMerveilles.pdf
