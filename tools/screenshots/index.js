@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 //
 // Regenerates the `featured.png` preview images for the shortcode pages in the
-// theme's docs.
+// theme's docs, and the example images some pages of the docs show.
 //
 //   npm run screenshots                      serve the docs, then capture
 //   npm run screenshots -- --base=http://…   capture against a running server
 //   npm run screenshots -- --port=3132       serve on a different port
-//   npm run screenshots -- --page=tabs,tree  capture the named pages only
+//   npm run screenshots -- --page=tabs,tree  capture the named pages only; a
+//                                            page that is no shortcode page is
+//                                            named by its path, like
+//                                            configuration/sidebar/menus
 //
 // Writes into <theme>/docs/content/<page>/featured.png. The theme checkout is
 // resolved the same way the tests resolve it, so this always targets the same
@@ -43,17 +46,69 @@ const relativeUrls = fs.existsSync(shortcodesDir)
       .sort()
   : [];
 
-// `--page` takes the names of shortcode pages, separated by commas. A name that
-// matches no page is a mistake worth stopping for, rather than a run that
-// quietly captures less than was asked.
+// The example images of a page, by the page's path below `docs/content`, in
+// groups; each group is one element, captured at a given width and, if given, cut to a height, once for
+// each image in the variant it names; an image may add effects the variant does
+// not import itself, taken from the theme's `assets/css/effect-<name>.css`, and
+// a `style` of its own. The element is taken from the page itself, or from the
+// page `url` names, after the element `scroll` names is scrolled down by `top`;
+// a lower `viewportHeight` gives an element something to scroll; a negative
+// `top` starts the cut above the element
+const examples = {
+  '/shortcodes/callout': [
+    {
+      selector: '#R-main .box.callout',
+      width: 300,
+      images: [
+        { file: 'effect-callout-default.png', variant: 'relearn-light' },
+        { file: 'effect-callout-light.png', variant: 'relearn-light', effects: ['callout-light'] },
+      ],
+    },
+  ],
+  '/configuration/sidebar/menus': [
+    {
+      url: '/introduction/',
+      selector: '#R-content-wrapper .R-sidebarmenu',
+      width: 300,
+      height: 92,
+      images: [
+        { file: 'effect-menu-default.png', variant: 'relearn-light' },
+        { file: 'effect-menu-marked.png', variant: 'relearn-light', effects: ['menu-marked'] },
+        { file: 'effect-menu-expander-start.png', variant: 'relearn-light', effects: ['menu-expander-start'] },
+      ],
+    },
+    {
+      url: '/introduction/',
+      selector: '#R-content-wrapper',
+      viewportHeight: 500,
+      scroll: { selector: '#R-content-wrapper', top: 96 },
+      width: 300,
+      top: -24,
+      height: 92,
+      images: [
+        { file: 'menu-header-default.png', variant: 'relearn-light' },
+        { file: 'menu-header-fade.png', variant: 'relearn-light', style: ':root { --MENU-HEADER-FADE-height: 2rem; }' },
+      ],
+    },
+  ],
+};
+
+// A page is named by its path below `docs/content`, a shortcode page by the
+// name of its shortcode
+const pages = [...new Set([...relativeUrls, ...Object.keys(examples)])].sort();
+const nameOf = (rel) => (rel.startsWith('/shortcodes/') ? rel.slice('/shortcodes/'.length) : rel.slice(1));
+
+// `--page` takes the names of pages, separated by commas. A name that matches no
+// page is a mistake worth stopping for, rather than a run that quietly captures
+// less than was asked.
 const wanted = only
   ? only
       .split(',')
       .map((n) => n.trim())
       .filter(Boolean)
   : null;
-const unknown = wanted ? wanted.filter((n) => !relativeUrls.includes(`/shortcodes/${n}`)) : [];
-const targets = wanted ? relativeUrls.filter((rel) => wanted.includes(rel.slice('/shortcodes/'.length))) : relativeUrls;
+const unknown = wanted ? wanted.filter((n) => !pages.some((rel) => nameOf(rel) === n)) : [];
+const targets = wanted ? pages.filter((rel) => wanted.includes(nameOf(rel))) : pages;
 
 // iPhone-like viewport and user agent (emulate iPhone X dimensions)
 const iPhoneViewport = { width: 375, height: 812, deviceScaleFactor: 3, isMobile: true };
@@ -152,6 +207,68 @@ async function capture(browser, base, rel) {
   }
 }
 
+async function captureExample(browser, base, rel, example, image) {
+  const targetUrl = `${base}${example.url ?? `${rel}/`}?variant=${image.variant}`;
+  console.log('Processing', targetUrl, image.effects ? `with ${image.effects.join(', ')}` : '');
+
+  try {
+    const p = await browser.newPage();
+    // twice the pixels, so the image stays sharp on high density screens
+    await p.setViewport({ width: 1280, height: example.viewportHeight ?? 900, deviceScaleFactor: 2 });
+
+    try {
+      await p.goto(targetUrl, { waitUntil: 'networkidle2', timeout: 10_000 });
+    } catch (err) {
+      console.error(`Failed to navigate to ${targetUrl}:`, err.message);
+      await p.close();
+      return false;
+    }
+
+    for (const effect of image.effects ?? []) {
+      const file = path.join(themeDir, 'assets', 'css', `effect-${effect}.css`);
+      await p.addStyleTag({ content: fs.readFileSync(file, 'utf8') });
+    }
+    if (image.style) {
+      await p.addStyleTag({ content: image.style });
+    }
+    await p.evaluate(() => document.fonts.ready);
+
+    const el = await p.$(example.selector);
+    if (!el) {
+      console.error('Element not found for', rel, example.selector);
+      await p.close();
+      return false;
+    }
+    await p.evaluate(
+      (el, width) => {
+        el.style.width = `${width}px`;
+        el.scrollIntoView({ block: 'center' });
+      },
+      el,
+      example.width
+    );
+    if (example.scroll) {
+      await p.evaluate(({ selector, top }) => {
+        document.querySelector(selector).scrollTop = top;
+      }, example.scroll);
+    }
+    // allow layout to settle after scroll
+    await new Promise((res) => setTimeout(res, 150));
+
+    const outPath = path.join(docsDir, 'content', rel.replace(/^\//, ''), image.file);
+    const box = await el.boundingBox();
+    const clip = example.height ? { x: 0, y: example.top ?? 0, width: box.width, height: example.height } : undefined;
+    await el.screenshot({ path: outPath, clip });
+    console.log('Saved', outPath);
+
+    await p.close();
+    return true;
+  } catch (err) {
+    console.error('Error while taking example for', targetUrl, err.message);
+    return false;
+  }
+}
+
 async function run() {
   if (!fs.existsSync(docsDir)) {
     console.error(`No docs directory at ${docsDir}`);
@@ -160,10 +277,10 @@ async function run() {
 
   if (unknown.length || !targets.length) {
     console.error(unknown.length ? `No such page: ${unknown.join(', ')}\n` : 'No pages found.\n');
-    if (relativeUrls.length) {
+    if (pages.length) {
       console.error('Available:');
-      for (const rel of relativeUrls) {
-        console.error(`  ${rel.slice('/shortcodes/'.length)}`);
+      for (const rel of pages) {
+        console.error(`  ${nameOf(rel)}`);
       }
     }
     process.exit(1);
@@ -181,11 +298,23 @@ async function run() {
 
   const browser = await puppeteer.launch();
   let ok = 0;
+  let total = 0;
 
   try {
     for (const rel of targets) {
-      if (await capture(browser, base, rel)) {
-        ok++;
+      if (relativeUrls.includes(rel)) {
+        total++;
+        if (await capture(browser, base, rel)) {
+          ok++;
+        }
+      }
+      for (const example of examples[rel] ?? []) {
+        for (const image of example.images) {
+          total++;
+          if (await captureExample(browser, base, rel, example, image)) {
+            ok++;
+          }
+        }
       }
     }
   } finally {
@@ -193,8 +322,8 @@ async function run() {
     server?.stop();
   }
 
-  console.log(`\n${ok}/${targets.length} screenshots written`);
-  process.exit(ok === targets.length ? 0 : 1);
+  console.log(`\n${ok}/${total} screenshots written`);
+  process.exit(ok === total ? 0 : 1);
 }
 
 run();
