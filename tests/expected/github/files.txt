@@ -320,8 +320,8 @@ configuration/sitemanagement/versioning/index.md
 configuration/sitemanagement/versioning/index.print.html
 configuration/sitemanagement/versioning/index.source.md
 configuration/sitemanagement/versioning/index.xml
-css/format-html.min.665e2bfbf36d23e11a4beb4d6f2d32d4018ca636017e5d56b4f7da8b21029fc9.css
-css/format-print.min.03828a64eddb22db5f84971fe079c360f379e706e144155093cc726dd6fbfe7d.css
+css/format-html.min.2a4cf6ec749a5f41e36ebf875a32b4c8f737c1a38777477fdb09be5aacca830e.css
+css/format-print.min.78bcb4b8d42dd091f5daefa2a4ff2ce013244202ff4983c3615c9b2840eb2deb.css
 css/search.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css
 css/season-winter/branch-corner.svg
 css/season-winter/branch-star.svg
