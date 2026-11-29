@@ -77,12 +77,15 @@ export function build({ siteDir, destDir, themeDir, configDir, hugo = 'path', en
  *
  * Port 1313 is deliberately not the default here - that is the port a human
  * runs their own dev server on, and colliding with it is a nuisance.
+ *
+ * `env` adds environment variables, like Hugo's `HUGO_PARAMS_…` overrides of
+ * the site's configuration; `extraArgs` adds arguments, like a `--configDir`.
  */
-export function serve({ siteDir, themeDir, hugo = 'path', environment = 'testing', port = 3131, injectTheme = true }) {
+export function serve({ siteDir, themeDir, hugo = 'path', environment = 'testing', port = 3131, injectTheme = true, env = {}, extraArgs = [] }) {
   const bin = resolveHugoBin(hugo, themeDir, siteDir);
-  const args = ['server', '--source', siteDir, ...(injectTheme ? themeArgs(themeDir) : []), '--environment', environment, '--port', String(port), '--bind', '127.0.0.1', '--disableLiveReload', '--renderToMemory'];
+  const args = ['server', '--source', siteDir, ...(injectTheme ? themeArgs(themeDir) : []), '--environment', environment, '--port', String(port), '--bind', '127.0.0.1', '--disableLiveReload', '--renderToMemory', ...extraArgs];
 
-  const child = spawn(bin, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+  const child = spawn(bin, args, { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, ...env } });
   let out = '';
 
   const ready = new Promise((resolve, reject) => {

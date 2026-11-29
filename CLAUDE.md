@@ -17,7 +17,7 @@ When deciding where a file goes, ask whether a person installing the theme needs
   - `cases.js` reads the cases and expands them into builds
   - `snapshot.js` golden-file comparison
 - `tests/` — cases, sites, axes, environments, expected output, the CLI
-- `tools/screenshots/` — regenerates the docs' `featured.png` images
+- `tools/screenshots/` — regenerates the theme's screenshots, declared in `shots.js`
 - `tools/sbom/` — renders the theme's `sbom.cdx.json` from its dependency declaration, and reconciles that declaration with the vendored tree
 - `tools/fontversion/` — reads the version a vendored font declares about itself
 - `tools/fontweight/` — shifts the weight axis of the vendored Roboto Flex; rerun after every update of the font
@@ -30,14 +30,14 @@ When deciding where a file goes, ask whether a person installing the theme needs
 ```bash
 npm test                     # checks, SBOM, then the cases; see README.md for flags
 npm run screenshots
-npm run screenshots -- --page=tabs,tree   # the named shortcode pages only
+npm run screenshots -- --only=demo,shortcodes/tabs   # the named shots only
 ```
 
 The theme is resolved via `RELEARN_THEME_DIR`, else a sibling `hugo-theme-relearn`, else the parent directory.
 
 ## Rules
 
-- **Never use port 1313.** That is the user's own dev server. Tests serve on 3131, screenshots on 3132.
+- **Never use port 1313.** That is the user's own dev server. Tests serve on 3131, screenshots on 3132 and the ports after it.
 - **Do not add a warning to a baseline to make a run green.** A `warnings.txt` is a list of known outstanding theme work. Adding a line means accepting a real defect; removing one is the goal.
 - **Regenerate expected output deliberately.** `npm run golden:update` rewrites it. Read the resulting diff before committing — that diff *is* the test result.
 - **Sites stay small.** A diff should be readable. If a site needs hundreds of pages, it is testing the wrong thing.

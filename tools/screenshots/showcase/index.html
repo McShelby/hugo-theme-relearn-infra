@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+      }
+      .photo {
+        position: relative;
+        display: inline-block;
+      }
+      canvas {
+        display: block;
+      }
+      /* the falloff of light a lens gives towards the corners */
+      .photo::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 75% 85% at 55% 40%, transparent 60%, rgba(30, 30, 30, 0.12) 100%);
+        pointer-events: none;
+      }
+    </style>
+    <script type="importmap">
+      { "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }
+    </script>
+  </head>
+  <body>
+    <div class="photo"></div>
+    <script
+      type="module"
+      src="scene.js"
+    ></script>
+  </body>
+</html>

@@ -73,7 +73,7 @@ RELEARN_THEME_DIR=/path/to/theme npm test
 | `tests/axes/` | configuration dimensions, one directory per value |
 | `tests/environments/` | environments for sites that have none of their own |
 | `tests/expected/` | stored expected output |
-| `tools/screenshots/` | regenerates the docs' `featured.png` images |
+| `tools/screenshots/` | regenerates the theme's screenshots, declared in `shots.js` |
 | `tools/sbom/` | renders the theme's `sbom.cdx.json` from its dependency declaration |
 | `tools/fontversion/` | reads the version a vendored font declares about itself |
 | `tools/fontweight/` | shifts the weight axis of the vendored Roboto Flex |
@@ -274,19 +274,28 @@ The document is deterministic: regenerating it produces the same bytes, because 
 
 ## Screenshots
 
-Regenerates the `featured.png` previews on the docs' shortcode pages.
+Regenerates the images of the theme: the hero image, the demo screenshot and thumbnail in `images/`, the `featured.png` previews on the docs' shortcode pages, the screenshots and example images other docs pages show, and the pictures of the sites in the showcase.
 
 ```bash
 npm ci                                    # full install — needs puppeteer
 npm run screenshots                       # serves the docs itself on port 3132
 npm run screenshots -- --base=http://localhost:1313   # use a running server
 npm run screenshots -- --port=3140        # serve on a different port
-npm run screenshots -- --page=tabs,tree   # capture the named pages only
+npm run screenshots -- --only=demo,shortcodes/tabs   # capture the named shots only
+npm run screenshots -- --help             # list the shots and the files each one writes
 ```
 
-Output goes to `<theme>/docs/content/<page>/featured.png` in the resolved theme checkout.
+Every image is a shot declared in `tools/screenshots/shots.js`: the page, the files to write into the resolved theme checkout, the viewport with its pixel ratio, the variant, what is open (the sidebar flyout or a topbar flyout like `toc` or `more`), the scroll position of each scroller, the section of the screen to keep, elements to frame with a label, and changes of the docs' configuration or data files. The comment at the top of that file describes each parameter. A new image is a new entry there; a new shortcode gets its preview without one.
 
-`--page` takes the names of shortcode pages, separated by commas. A name that matches no page stops the run and lists the ones there are.
+A shot that changes the docs' configuration or data gets a Hugo server of its own, on the ports after `--port`. A configuration change goes in Hugo's `HUGO_…` environment variables. A data change goes into a temporary copy of the docs' configuration directory, whose first `data` mount holds the changed files; the docs themselves stay untouched. A shot of another site's page, like those of the showcase, takes the page as its owners made it.
+
+The hero image is a photo of the theme on a laptop, a tablet and a phone, rendered as a 3D scene with [three.js](https://threejs.org) in the same headless browser. The scene in `tools/screenshots/showcase/` builds everything in code - devices, plants, wall and light - so the repository holds all it takes to render it again, and no licensed mockup is involved. It is drawn by the browser's software renderer rather than a GPU, so it comes out the same on every run and every machine.
+
+Every capture starts with fresh browser storage, so a page of the docs shows in English, with an empty search and no visited marks but its own.
+
+`--only` takes shot names, separated by commas; a shot of a docs page is named by the page's path below `content`, like `shortcodes/tabs`. A name that matches no shot stops the run and lists the ones there are.
+
+A shot that fails does not stop the run; the failed ones are listed at its end, and the run exits with an error.
 
 Port 1313 is never a default here — that belongs to your own dev server.
 

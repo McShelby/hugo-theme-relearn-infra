@@ -14,10 +14,3 @@ i18n|MISSING_TRANSLATION|en|options
 i18n|MISSING_TRANSLATION|art-x-pir|frontmatter
 i18n|MISSING_TRANSLATION|art-x-pir|option
 i18n|MISSING_TRANSLATION|art-x-pir|options
-
-# The `devshortcuts` menu in docs/config/_default/languages.toml links to
-# `images/hero.zip`, the maintainer's local screenshot-frame template. `*.zip`
-# is gitignored, so that file exists on one machine and nowhere else - never in
-# CI. Only the `github` environment validates the reference, which is why the
-# `testing` build stays quiet about it.
-'pageRef' "images/hero.zip" for 'menu' entry "screenshotframe"
