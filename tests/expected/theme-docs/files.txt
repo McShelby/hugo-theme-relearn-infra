@@ -158,6 +158,7 @@ configuration/reference/index.html
 configuration/reference/index.print.html
 configuration/reference/index.xml
 configuration/sidebar/headerfooter/home_button_defaults.png
+configuration/sidebar/headerfooter/home_button_hidden.png
 configuration/sidebar/headerfooter/index.html
 configuration/sidebar/headerfooter/index.print.html
 configuration/sidebar/headerfooter/index.xml
@@ -1295,6 +1296,7 @@ pir/configuration/reference/index.html
 pir/configuration/reference/index.print.html
 pir/configuration/reference/index.xml
 pir/configuration/sidebar/headerfooter/home_button_defaults.png
+pir/configuration/sidebar/headerfooter/home_button_hidden.png
 pir/configuration/sidebar/headerfooter/index.html
 pir/configuration/sidebar/headerfooter/index.print.html
 pir/configuration/sidebar/headerfooter/index.xml

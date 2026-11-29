@@ -20,7 +20,7 @@ Tin weighs 10, Copper 20 and Iron 30; Lead and Zinc are unweighted. Their rank i
     <meta itemprop="name" content="Values :: Pages">
     <meta itemprop="description" content="What an expression makes of a value that is not plain text: a missing weight, zero, padding, a list, a map, and one key holding numbers and text alike. Five children, Copper, Iron, Lead, Tin and Zinc.
 Tin weighs 10, Copper 20 and Iron 30; Lead and Zinc are unweighted. Their rank is the number -1 for Tin, 1 for Lead and 2 for Copper, but the text x for Iron and the text 10 for Zinc.">
-    <meta itemprop="wordCount" content="557">
+    <meta itemprop="wordCount" content="895">
     <title>Values :: Pages</title>
     <link href="../values/index.xml" rel="alternate" type="application/rss&#43;xml" title="Values :: Pages">
     <link href="../values/index.source.md" rel="alternate" type="text/markdown" title="Values :: Pages">
@@ -159,6 +159,21 @@ Tin weighs 10, Copper 20 and Iron 30; Lead and Zinc are unweighted. Their rank i
         <li><a href="#where-on-a-list">where on a list</a></li>
         <li><a href="#groupbyparamsauthor">groupby=params.author</a></li>
         <li><a href="#groupbyparamsauthorname">groupby=params.author.name</a></li>
+        <li><a href="#groupbyparamscrew--upper">groupby=&ldquo;params.crew | upper&rdquo;</a></li>
+      </ul>
+    </li>
+    <li><a href="#nth-and-key-reach-into-lists-and-maps">nth and key reach into lists and maps</a>
+      <ul>
+        <li><a href="#groupbyparamscrew--nth-1">groupby=&ldquo;params.crew | nth 1&rdquo;</a></li>
+        <li><a href="#groupbyparamscrew--nth-2">groupby=&ldquo;params.crew | nth 2&rdquo;</a></li>
+        <li><a href="#groupbyparamsnote--nth-1">groupby=&ldquo;params.note | nth 1&rdquo;</a></li>
+        <li><a href="#groupbyparamscrew--key-ann">groupby=&ldquo;params.crew | key &lsquo;ann&rsquo;&rdquo;</a></li>
+        <li><a href="#groupbyparamsauthor--key-name">groupby=&ldquo;params.author | key &lsquo;NAME&rsquo;&rdquo;</a></li>
+        <li><a href="#groupbyparamsships--nth-1--key-name">groupby=&ldquo;params.ships | nth 1 | key &lsquo;Name&rsquo;&rdquo;</a></li>
+        <li><a href="#groupbyparamsships--nth-1--key-name-1">groupby=&ldquo;params.ships | nth 1 | key &rsquo;name'&rdquo;</a></li>
+        <li><a href="#groupbyparamsships--nth-1--key-port--key-city">groupby=&ldquo;params.ships | nth 1 | key &lsquo;Port&rsquo; | key &lsquo;City&rsquo;&rdquo;</a></li>
+        <li><a href="#groupbyparamsships--nth-1--key-port">groupby=&ldquo;params.ships | nth 1 | key &lsquo;Port&rsquo;&rdquo;</a></li>
+        <li><a href="#whereparamscrew--nth-1--ann">where=&ldquo;params.crew | nth 1 = ann&rdquo;</a></li>
       </ul>
     </li>
     <li><a href="#numbers-and-text-in-one-key">Numbers and text in one key</a>
@@ -396,6 +411,138 @@ kept.</p>
 <li><a href="../values/iron/index.html">Iron</a></li>
 <li><a href="../values/lead/index.html">Lead</a></li>
 <li><a href="../values/zinc/index.html">Zinc</a></li>
+</ul>
+<h3 id="groupbyparamscrew--upper">groupby=&ldquo;params.crew | upper&rdquo;<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>A function other than <code>nth</code> and <code>key</code> finds no value in a list either, rather
+than the text the list prints as: every page is in <code>Other</code>.</p>
+<h4 id="other-5">Other<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/tin/index.html">Tin</a></li>
+<li><a href="../values/copper/index.html">Copper</a></li>
+<li><a href="../values/iron/index.html">Iron</a></li>
+<li><a href="../values/lead/index.html">Lead</a></li>
+<li><a href="../values/zinc/index.html">Zinc</a></li>
+</ul>
+<h2 id="nth-and-key-reach-into-lists-and-maps">nth and key reach into lists and maps<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
+<p>Copper&rsquo;s <code>ships</code> is a list holding a map with the keys <code>Name</code> and <code>Port</code>,
+<code>Port</code> a map with the key <code>City</code>. Iron&rsquo;s <code>ships</code> holds a map with the key
+<code>name</code>.</p>
+<h3 id="groupbyparamscrew--nth-1">groupby=&ldquo;params.crew | nth 1&rdquo;<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>Counted from 1: Copper and Iron in <code>ann</code>.</p>
+<h4 id="ann-1">ann<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/copper/index.html">Copper</a></li>
+<li><a href="../values/iron/index.html">Iron</a></li>
+</ul>
+<h4 id="other-6">Other<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/tin/index.html">Tin</a></li>
+<li><a href="../values/lead/index.html">Lead</a></li>
+<li><a href="../values/zinc/index.html">Zinc</a></li>
+</ul>
+<h3 id="groupbyparamscrew--nth-2">groupby=&ldquo;params.crew | nth 2&rdquo;<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>Copper in <code>bob</code>; Iron&rsquo;s list of one has no second element.</p>
+<h4 id="bob">bob<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/copper/index.html">Copper</a></li>
+</ul>
+<h4 id="other-7">Other<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/tin/index.html">Tin</a></li>
+<li><a href="../values/iron/index.html">Iron</a></li>
+<li><a href="../values/lead/index.html">Lead</a></li>
+<li><a href="../values/zinc/index.html">Zinc</a></li>
+</ul>
+<h3 id="groupbyparamsnote--nth-1">groupby=&ldquo;params.note | nth 1&rdquo;<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>A value that is no list has no element: every page is in <code>Other</code>.</p>
+<h4 id="other-8">Other<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/tin/index.html">Tin</a></li>
+<li><a href="../values/copper/index.html">Copper</a></li>
+<li><a href="../values/iron/index.html">Iron</a></li>
+<li><a href="../values/lead/index.html">Lead</a></li>
+<li><a href="../values/zinc/index.html">Zinc</a></li>
+</ul>
+<h3 id="groupbyparamscrew--key-ann">groupby=&ldquo;params.crew | key &lsquo;ann&rsquo;&rdquo;<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>A list has no keys: every page is in <code>Other</code>.</p>
+<h4 id="other-9">Other<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/tin/index.html">Tin</a></li>
+<li><a href="../values/copper/index.html">Copper</a></li>
+<li><a href="../values/iron/index.html">Iron</a></li>
+<li><a href="../values/lead/index.html">Lead</a></li>
+<li><a href="../values/zinc/index.html">Zinc</a></li>
+</ul>
+<h3 id="groupbyparamsauthor--key-name">groupby=&ldquo;params.author | key &lsquo;NAME&rsquo;&rdquo;<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>Hugo lowercases the keys of front matter maps, so a key is matched ignoring
+case: Copper in <code>Ann</code>.</p>
+<h4 id="ann-2">Ann<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/copper/index.html">Copper</a></li>
+</ul>
+<h4 id="other-10">Other<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/tin/index.html">Tin</a></li>
+<li><a href="../values/iron/index.html">Iron</a></li>
+<li><a href="../values/lead/index.html">Lead</a></li>
+<li><a href="../values/zinc/index.html">Zinc</a></li>
+</ul>
+<h3 id="groupbyparamsships--nth-1--key-name">groupby=&ldquo;params.ships | nth 1 | key &lsquo;Name&rsquo;&rdquo;<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>Hugo keeps the keys of a map inside a list as written, so they are matched as
+written: Copper in <code>Nautilus</code>, Iron&rsquo;s <code>name</code> not matched.</p>
+<h4 id="nautilus">Nautilus<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/copper/index.html">Copper</a></li>
+</ul>
+<h4 id="other-11">Other<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/tin/index.html">Tin</a></li>
+<li><a href="../values/iron/index.html">Iron</a></li>
+<li><a href="../values/lead/index.html">Lead</a></li>
+<li><a href="../values/zinc/index.html">Zinc</a></li>
+</ul>
+<h3 id="groupbyparamsships--nth-1--key-name-1">groupby=&ldquo;params.ships | nth 1 | key &rsquo;name'&rdquo;<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>And the other way round: Iron in <code>Argo</code>, Copper&rsquo;s <code>Name</code> not matched.</p>
+<h4 id="argo">Argo<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/iron/index.html">Iron</a></li>
+</ul>
+<h4 id="other-12">Other<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/tin/index.html">Tin</a></li>
+<li><a href="../values/copper/index.html">Copper</a></li>
+<li><a href="../values/lead/index.html">Lead</a></li>
+<li><a href="../values/zinc/index.html">Zinc</a></li>
+</ul>
+<h3 id="groupbyparamsships--nth-1--key-port--key-city">groupby=&ldquo;params.ships | nth 1 | key &lsquo;Port&rsquo; | key &lsquo;City&rsquo;&rdquo;<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>A map inside a map inside a list keeps its keys as written as well: Copper in
+<code>Brest</code>.</p>
+<h4 id="brest">Brest<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/copper/index.html">Copper</a></li>
+</ul>
+<h4 id="other-13">Other<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/tin/index.html">Tin</a></li>
+<li><a href="../values/iron/index.html">Iron</a></li>
+<li><a href="../values/lead/index.html">Lead</a></li>
+<li><a href="../values/zinc/index.html">Zinc</a></li>
+</ul>
+<h3 id="groupbyparamsships--nth-1--key-port">groupby=&ldquo;params.ships | nth 1 | key &lsquo;Port&rsquo;&rdquo;<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>A map taken out of a list has no value of its own: every page is in <code>Other</code>.</p>
+<h4 id="other-14">Other<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h4>
+<ul class="pages pages-tree">
+<li><a href="../values/tin/index.html">Tin</a></li>
+<li><a href="../values/copper/index.html">Copper</a></li>
+<li><a href="../values/iron/index.html">Iron</a></li>
+<li><a href="../values/lead/index.html">Lead</a></li>
+<li><a href="../values/zinc/index.html">Zinc</a></li>
+</ul>
+<h3 id="whereparamscrew--nth-1--ann">where=&ldquo;params.crew | nth 1 = ann&rdquo;<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>The element is a value like any other: Copper and Iron.</p>
+<ul class="pages pages-tree">
+<li><a href="../values/copper/index.html">Copper</a></li>
+<li><a href="../values/iron/index.html">Iron</a></li>
 </ul>
 <h2 id="numbers-and-text-in-one-key">Numbers and text in one key<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 <p>Numbers and text have no common order: Hugo compares text with a number as if

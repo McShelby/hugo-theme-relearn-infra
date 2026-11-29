@@ -124,6 +124,82 @@ A value inside the map has one.
 
 {{% pages groupby="params.author.name" headinglevel="4" %}}
 
+### groupby="params.crew | upper"
+
+A function other than `nth` and `key` finds no value in a list either, rather
+than the text the list prints as: every page is in `Other`.
+
+{{% pages groupby="params.crew | upper" headinglevel="4" %}}
+
+## nth and key reach into lists and maps
+
+Copper's `ships` is a list holding a map with the keys `Name` and `Port`,
+`Port` a map with the key `City`. Iron's `ships` holds a map with the key
+`name`.
+
+### groupby="params.crew | nth 1"
+
+Counted from 1: Copper and Iron in `ann`.
+
+{{% pages groupby="params.crew | nth 1" headinglevel="4" %}}
+
+### groupby="params.crew | nth 2"
+
+Copper in `bob`; Iron's list of one has no second element.
+
+{{% pages groupby="params.crew | nth 2" headinglevel="4" %}}
+
+### groupby="params.note | nth 1"
+
+A value that is no list has no element: every page is in `Other`.
+
+{{% pages groupby="params.note | nth 1" headinglevel="4" %}}
+
+### groupby="params.crew | key 'ann'"
+
+A list has no keys: every page is in `Other`.
+
+{{% pages groupby="params.crew | key 'ann'" headinglevel="4" %}}
+
+### groupby="params.author | key 'NAME'"
+
+Hugo lowercases the keys of front matter maps, so a key is matched ignoring
+case: Copper in `Ann`.
+
+{{% pages groupby="params.author | key 'NAME'" headinglevel="4" %}}
+
+### groupby="params.ships | nth 1 | key 'Name'"
+
+Hugo keeps the keys of a map inside a list as written, so they are matched as
+written: Copper in `Nautilus`, Iron's `name` not matched.
+
+{{% pages groupby="params.ships | nth 1 | key 'Name'" headinglevel="4" %}}
+
+### groupby="params.ships | nth 1 | key 'name'"
+
+And the other way round: Iron in `Argo`, Copper's `Name` not matched.
+
+{{% pages groupby="params.ships | nth 1 | key 'name'" headinglevel="4" %}}
+
+### groupby="params.ships | nth 1 | key 'Port' | key 'City'"
+
+A map inside a map inside a list keeps its keys as written as well: Copper in
+`Brest`.
+
+{{% pages groupby="params.ships | nth 1 | key 'Port' | key 'City'" headinglevel="4" %}}
+
+### groupby="params.ships | nth 1 | key 'Port'"
+
+A map taken out of a list has no value of its own: every page is in `Other`.
+
+{{% pages groupby="params.ships | nth 1 | key 'Port'" headinglevel="4" %}}
+
+### where="params.crew | nth 1 = ann"
+
+The element is a value like any other: Copper and Iron.
+
+{{% pages where="params.crew | nth 1 = ann" %}}
+
 ## Numbers and text in one key
 
 Numbers and text have no common order: Hugo compares text with a number as if

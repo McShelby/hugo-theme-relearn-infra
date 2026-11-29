@@ -19,14 +19,14 @@
       <link>/values/copper/index.html</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>/values/copper/index.html</guid>
-      <description>Weighs 20. Its crew is a list and its author a map, its note is padded with spaces, and its rank is the number 2.</description>
+      <description>Weighs 20. Its crew is a list and its author a map, its note is padded with spaces, and its rank is the number 2. Its ships is a list of one map with capitalized keys, one of them holding a map of its own.</description>
     </item>
     <item>
       <title>Iron</title>
       <link>/values/iron/index.html</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>/values/iron/index.html</guid>
-      <description>Weighs 30. Its count is zero, its crew a list of one, and its rank the text x.</description>
+      <description>Weighs 30. Its count is zero, its crew a list of one, and its rank the text x. Its ships is a list of one map with a lowercase key.</description>
     </item>
     <item>
       <title>Lead</title>
