@@ -57,6 +57,16 @@ A width has to be positive.
 
 {{% pages groupby="title | left 0" headinglevel="4" %}}
 
+### nth 0
+
+Elements are counted from 1.
+
+{{% pages groupby="params.flavor | nth 0" headinglevel="4" %}}
+
+### key without a name
+
+{{% pages groupby="params.flavor | key" headinglevel="4" %}}
+
 ### format without a layout
 
 {{% pages groupby="date | format" headinglevel="4" %}}
