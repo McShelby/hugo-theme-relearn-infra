@@ -264,49 +264,50 @@ function perspective(browser, png, width, height) {
   return render(browser, viewport, page(style, body), '.frame');
 }
 
-// Renders the 3D scene of `showcase/` with the captures of its screens. The
-// scene is served from an origin of its own, made up here, so its modules can
-// import three.js from this repository's packages
-const showcaseOrigin = 'http://showcase.invalid';
-const showcaseDir = path.join(__dirname, 'showcase');
-const threeDir = path.join(__dirname, '..', '..', 'node_modules', 'three');
-const mimeTypes = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png' };
-
+// Puts the captures of the screens on the devices of `showcase/`. The scene is
+// captured at twice its size and then scaled down, which smoothes its edges.
+// All scaling is done at once on a canvas, as an image the browser scales while
+// painting may be captured half done
 async function showcase(browser, base, shot) {
   const screens = {};
   for (const [name, screen] of Object.entries(shot.screens)) {
-    screens[name] = await capture(browser, base, { ...shot, ...screen });
+    screens[name] = dataUrl(await capture(browser, base, { ...shot, ...screen }));
   }
 
   const { width, height } = shot.size;
   const page = await browser.newPage();
   try {
-    await page.setViewport({ width, height });
-    await page.setRequestInterception(true);
-    page.on('request', (request) => {
-      const url = new URL(request.url());
-      if (url.origin != showcaseOrigin) {
-        return request.abort();
-      }
-      const name = url.pathname.slice(1);
-      if (name.startsWith('screens/')) {
-        const screen = screens[path.basename(name, '.png')];
-        return screen ? request.respond({ contentType: 'image/png', body: Buffer.from(screen) }) : request.respond({ status: 404 });
-      }
-      const file = name.startsWith('three/') ? path.join(threeDir, name.slice('three/'.length)) : path.join(showcaseDir, name);
-      if (!fs.existsSync(file)) {
-        return request.respond({ status: 404 });
-      }
-      request.respond({ contentType: mimeTypes[path.extname(file)] ?? 'application/octet-stream', body: fs.readFileSync(file) });
-    });
     console.log('Rendering the showcase');
-    await page.goto(`${showcaseOrigin}/index.html?width=${width}&height=${height}`);
-    await page.waitForFunction(() => window.showcase, { timeout: 120_000 });
-    const state = await page.evaluate(() => window.showcase);
-    if (state != 'done') {
-      throw new Error(`showcase failed: ${state}`);
-    }
-    return await (await page.$('.photo')).screenshot();
+    await page.setViewport({ width, height, deviceScaleFactor: 2 });
+    await page.setContent(fs.readFileSync(path.join(__dirname, 'showcase', 'index.html'), 'utf8'));
+    await page.evaluate(async (screens) => {
+      for (const img of document.querySelectorAll('[data-screen]')) {
+        const blob = await (await fetch(screens[img.dataset.screen])).blob();
+        const canvas = document.createElement('canvas');
+        canvas.dataset.screen = img.dataset.screen;
+        canvas.width = img.clientWidth * 2;
+        canvas.height = img.clientHeight * 2;
+        const bitmap = await createImageBitmap(blob, { resizeWidth: canvas.width, resizeHeight: canvas.height, resizeQuality: 'high' });
+        canvas.getContext('2d').drawImage(bitmap, 0, 0);
+        img.replaceWith(canvas);
+      }
+    }, screens);
+    const png = await (await page.$('.scene')).screenshot({ omitBackground: true });
+    const scaled = await page.evaluate(
+      async (png, width, height) => {
+        const blob = await (await fetch(png)).blob();
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const bitmap = await createImageBitmap(blob, { resizeWidth: width, resizeHeight: height, resizeQuality: 'high' });
+        canvas.getContext('2d').drawImage(bitmap, 0, 0);
+        return canvas.toDataURL('image/png').split(',')[1];
+      },
+      dataUrl(png),
+      width,
+      height
+    );
+    return Buffer.from(scaled, 'base64');
   } finally {
     await page.close();
   }
@@ -460,9 +461,9 @@ async function run() {
     return bases.get(key);
   };
 
-  // WebGL is drawn by the software renderer, never by a GPU: a GPU varies the
-  // 3D scene by a pixel here and there from run to run, and from machine to
-  // machine, which shows up as a changed image nobody can see a change in
+  // everything is drawn by the software renderer, never by a GPU: a GPU varies
+  // the tilted previews by a pixel here and there from machine to machine, which
+  // shows up as a changed image nobody can see a change in
   const browser = await puppeteer.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] });
 
   // a shot that fails does not stop the run, as the others do not depend on

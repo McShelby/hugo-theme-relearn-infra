@@ -27,8 +27,7 @@
   "dependencies": {
     "js-toml": "^1.0.3",
     "js-yaml": "4.1.1",
-    "puppeteer": "^24.10.2",
-    "three": "0.187.0"
+    "puppeteer": "^24.10.2"
   },
   "devDependencies": {
     "prettier": "3.9.6"

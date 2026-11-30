@@ -289,7 +289,7 @@ Every image is a shot declared in `tools/screenshots/shots.js`: the page, the fi
 
 A shot that changes the docs' configuration or data gets a Hugo server of its own, on the ports after `--port`. A configuration change goes in Hugo's `HUGO_…` environment variables. A data change goes into a temporary copy of the docs' configuration directory, whose first `data` mount holds the changed files; the docs themselves stay untouched. A shot of another site's page, like those of the showcase, takes the page as its owners made it.
 
-The hero image is a photo of the theme on a laptop, a tablet and a phone, rendered as a 3D scene with [three.js](https://threejs.org) in the same headless browser. The scene in `tools/screenshots/showcase/` builds everything in code - devices, plants, wall and light - so the repository holds all it takes to render it again, and no licensed mockup is involved. It is drawn by the browser's software renderer rather than a GPU, so it comes out the same on every run and every machine.
+The hero image shows the theme on a laptop, a tablet and a phone, seen straight on and with a transparent background. The scene in `tools/screenshots/showcase/` draws the devices in plain HTML and CSS, so the repository holds all it takes to render it again, and no licensed mockup is involved.
 
 Every capture starts with fresh browser storage, so a page of the docs shows in English, with an empty search and no visited marks but its own.
 

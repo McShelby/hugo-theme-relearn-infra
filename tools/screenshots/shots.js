@@ -38,8 +38,8 @@
 //   frame     `perspective` puts the capture on a tilted card
 //   screens   instead of one capture, a capture by device - `laptop`, `tablet`
 //             and `phone` - each with parameters of its own on top of the
-//             shot's, put on the devices of the 3D scene in `showcase/`,
-//             rendered at `size: { width, height }`
+//             shot's, put on the devices of the scene in `showcase/`, with a
+//             transparent background, at its `size: { width, height }`
 //
 // Every capture starts with fresh storage: English, an empty search, no
 // visited marks other than the page itself.
@@ -92,22 +92,21 @@ const demo = [
 ];
 
 // The hero image of the README and the GitHub project, the demo page on three
-// devices; rendered at twice its size, so scaling down smoothes its edges, and
-// its screens captured with twice the pixels they show, so their text stays
-// sharp
+// devices. The viewports have the aspect ratio of the screens in the scene; a
+// whole `dpr` keeps hairlines from showing between elements that touch
 const hero = [
   {
     name: 'hero',
     url: '/shortcodes/callout/',
-    out: { file: 'images/hero.png', resize: { width: 1280, height: 640 } },
-    size: { width: 2560, height: 1280 },
+    out: 'images/hero.png',
+    size: { width: 1280, height: 640 },
     // without the tab of the positional shortcode, so the tabs of the usage
     // fit on one line on the tablet and the phone
     data: { 'shortcodes/callout.json': (callout) => ({ ...callout, formats: callout.formats.filter((format) => format != 'shortcode-positional') }) },
     screens: {
       laptop: { viewport: { width: 1440, height: 900, dpr: 2 }, variant: 'relearn-light' },
-      tablet: { viewport: { width: 778, height: 1038, dpr: 2 }, variant: 'poesie-easter' },
-      phone: { viewport: { width: 450, height: 801, dpr: 1.333, mobile: true }, variant: 'tome-light' },
+      tablet: { viewport: { width: 778, height: 1037, dpr: 2 }, variant: 'poesie-spring' },
+      phone: { viewport: { width: 412, height: 869, dpr: 2, mobile: true }, variant: 'tome-dark' },
     },
   },
 ];
