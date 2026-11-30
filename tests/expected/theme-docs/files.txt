@@ -877,8 +877,8 @@ js/search.en.js
 js/search.pir.js
 js/swagger-ui/swagger-ui-bundle.js
 js/swagger-ui/swagger-ui-standalone-preset.js
-js/theme-head.98dfb523d909b142b02c5b2221de7b9d.js
-js/theme-head.d949704c48085792d3f9c259dfffd597.js
+js/theme-head.46442b1fb51a2a43860fc48f558b815e.js
+js/theme-head.c3dbc8db869e30536e32122d28c0a995.js
 js/theme.js
 js/variant.js
 more/credits/index.html
