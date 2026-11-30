@@ -3839,9 +3839,9 @@ pir/tags/the-hidden/index.xml
 search/index.html
 search/index.print.html
 searchindex.en.json
-searchindex.en.min.c7b8473f587be563cda9f2212961d29940345e0d2e2f826b4151012b2f9b59d4.js
+searchindex.en.min.7e2327f64c8d0cb14b5c223da9a92adf6ec9d7e36cea1e2adfbf13f39ad400f8.js
 searchindex.pir.json
-searchindex.pir.min.945c41da2eda840864d8466c6060f5c8b438620f33b8d070dc9c36f59aee3925.js
+searchindex.pir.min.0cf89f442cdfdfd53da857b24778e94c28b35bb8883992a681898aaec63d9b55.js
 shortcodes/attachments/featured.png
 shortcodes/attachments/index.en.files/BachGavotteShort.mp3
 shortcodes/attachments/index.en.files/Carroll_AliceAuPaysDesMerveilles.pdf
