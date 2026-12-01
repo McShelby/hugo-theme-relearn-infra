@@ -1,5 +1,5 @@
 @media screen {
-:root:not([data-r-output-format='print']):not([data-r-theme-variant^='my-custom-']):not([data-r-theme-variant='auto']),
+:root:not([data-r-output-format='print']):where(:not([data-r-theme-variant^='my-custom-']):not([data-r-theme-variant='auto'])),
 :root:not([data-r-output-format='print'])[data-r-theme-variant='auto'] {
 @media screen and (prefers-color-scheme: light) {
 &:root {

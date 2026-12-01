@@ -321,7 +321,7 @@ configuration/sitemanagement/versioning/index.md
 configuration/sitemanagement/versioning/index.print.html
 configuration/sitemanagement/versioning/index.source.md
 configuration/sitemanagement/versioning/index.xml
-css/format-html.min.07d052c2bf7f2e9e8e815825974b54e4b69be79cadca92b8145d2948394dfae8.css
+css/format-html.min.7d2c153d432a9bb05e85cc416b351eb114614ac3d84643ce64e8dc0c1be0e0a8.css
 css/format-print.min.caed1d0a884ec1f80364dcc5bbd419cb4063b700a4ec49a2dd6b582ee805a9f8.css
 css/poesie-autumn/corner.svg
 css/poesie-autumn/ground-end.svg
@@ -403,7 +403,7 @@ exampleSite/about/index.html
 exampleSite/about/index.print.html
 exampleSite/categories/index.html
 exampleSite/categories/index.xml
-exampleSite/css/format-html.min.090538cb0301a1917b4963d5fa6e68c24f1040d1f751d6fdebb56b236123068e.css
+exampleSite/css/format-html.min.148ffe2413e51aa2d371738aff8b130d491ff9b27bdda58332bd8f08d53d59e3.css
 exampleSite/css/format-print.min.a488f2696c481d4d69b7d1c866fb383f29386ddec3165968fa5d88545867e8a5.css
 exampleSite/css/search.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css
 exampleSite/css/swagger.min.d436cd0d9f887456ebf53d826539327ce256e4216b8413c3867d884c09993eba.css
@@ -1535,7 +1535,7 @@ js/swagger-ui/swagger-ui-standalone-preset.5243d492e14505e0cab87ac8b0195d0e61594
 js/theme-head.46442b1fb51a2a43860fc48f558b815e.min.30bc56d03ed65f6492fc5083345f65f538fcb20cbc296c2033c1cccb2005dc15.js
 js/theme-head.c3dbc8db869e30536e32122d28c0a995.min.f3c5e9dfd93e34b1676653e2f44b122f99424565d1ae83cd1eed8e703d0a7be3.js
 js/theme.min.ccb1e95388348879a5e108ceae2466b65787c2dc1b484a02d422cd6c7538269a.js
-js/variant.min.b327d62336d0d26ed9602fa90f986539eddf3f0c7c55fb5f9db35fd8ba12e5c3.js
+js/variant.min.9945a6fedb86d320fc66302103fdd507147bbde227419ff04a6ab68cff0a3e19.js
 more/credits/index.html
 more/credits/index.md
 more/credits/index.print.html
