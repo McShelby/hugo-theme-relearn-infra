@@ -107,7 +107,7 @@ var relearn_searchindex = [
     "description": "",
     "tags": [],
     "title": "Tag :: C#",
-    "uri": "/tags/c%23/index.html"
+    "uri": "/tags/c/index.html"
   },
   {
     "breadcrumb": "Hostile Input",
