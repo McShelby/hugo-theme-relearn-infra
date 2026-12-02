@@ -1,0 +1,13 @@
+{{- /*
+  Calls the theme's details partial the way a template does, handing it a body
+  that is HTML already, and so with `raw` set, as the docs ask for.
+
+  Fixture-local on purpose: the theme documents this call, nothing in the theme
+  makes it from content, and a page cannot reach it any other way.
+*/ -}}
+{{- partial "shortcodes/details.html" (dict
+  "page" .Page
+  "summary" (.Get "summary")
+  "raw" true
+  "content" (`<p>A body built by a <b class="nested">template</b>.</p>` | safeHTML)
+) }}

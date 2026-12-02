@@ -1,16 +1,14 @@
-# The `text`, `invalid`, `layout` and `legacy` sections provoke these on purpose.
+# The `text`, `invalid` and `layout` sections provoke these on purpose.
 #
 # Here the warning is the assertion, not an accepted defect: a listing that
 # stopped warning, or started warning differently, would be a change in the
-# theme's contract with an author - one who mistyped a parameter, or one still
-# using the deprecated `children` shortcode and relying on the `pages` call its
-# warning names.
+# theme's contract with an author who mistyped a parameter.
 #
-# Listing each message in full rather than accepting `invalid parameter` or
-# `DEPRECATED shortcode 'children'` wholesale is deliberate. A blanket entry
-# would also swallow a warning some other listing started emitting by accident,
-# which is the thing this file is meant to catch. The file path each message
-# starts with is left out, as it depends on where the site was built.
+# Listing each message in full rather than accepting `invalid parameter`
+# wholesale is deliberate. A blanket entry would also swallow a warning some
+# other listing started emitting by accident, which is the thing this file is
+# meant to catch. The file path each message starts with is left out, as it
+# depends on where the site was built.
 
 # text - values the `translate` function finds no translation for, which stay as they are
 i18n|MISSING_TRANSLATION|en|flavor-reference
@@ -44,18 +42,3 @@ invalid parameter 'params' for shortcode 'pages': expected JSON, TOML or YAML de
 
 # layout
 unknown display 'nonesuch' for shortcode 'pages', falling back to 'tree'
-
-# legacy - each `children` call and the `pages` call it is translated into
-DEPRECATED front matter 'ordersectionsby=name' found, use 'ordersectionsby=title' instead
-DEPRECATED parameter 'containerstyle' or 'style' for shortcode 'children' found, use 'type=list' instead
-DEPRECATED shortcode 'children' found, use '{{% pages display="tree" %}}' instead
-DEPRECATED shortcode 'children' found, use '{{% pages display="headings" levels="2" %}}' instead
-DEPRECATED shortcode 'children' found, use '{{% pages display="list" levels="2" %}}' instead
-DEPRECATED shortcode 'children' found, use '{{% pages display="cards" %}}' instead
-DEPRECATED shortcode 'children' found, use '{{% pages display="tree" groupby="linktitle | left 1 | upper" %}}' instead
-DEPRECATED shortcode 'children' found, use '{{% pages display="tree" orderby="linktitle" %}}' instead
-DEPRECATED shortcode 'children' found, use '{{% pages display="list" orderby="lastmod" %}}' instead
-DEPRECATED shortcode 'children' found, use '{{% pages display="tree" hidden="true" %}}' instead
-DEPRECATED shortcode 'children' found, use '{{% pages display="headings" headinglevel="4" %}}' instead
-DEPRECATED shortcode 'children' found, use '{{% pages breadcrumb="true" description="true" display="tree" %}}' instead
-DEPRECATED shortcode 'children' found, use '{{% pages display="headings" %}}' instead

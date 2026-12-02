@@ -1,6 +1,6 @@
 ---
 date: '2021-01-20'
-expiryDate: '2090-01-01'
+expiryDate: '2090-06-15'
 lastmod: '2027-09-14'
 publishDate: '2018-05-01'
 title: Alpha

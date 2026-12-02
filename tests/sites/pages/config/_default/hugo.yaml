@@ -6,8 +6,8 @@
 # what a question needs to be legible, not by parameter: `text` for expressions
 # over strings, `dates` for the date fields and functions, `layout` for the
 # tree, the displays and the listing shape, `frontmatter` for parameters set
-# outside the call, `terms` for taxonomy and term pages, `legacy` for the
-# deprecated `children` shortcode, `invalid` for what is rejected, and `values`
+# outside the call, `terms` for taxonomy and term pages, `ordersectionsby` for
+# the order `auto` follows, `invalid` for what is rejected, and `values`
 # for values that are not plain text.
 #
 # Within a section every fixture differs from its siblings in the one dimension

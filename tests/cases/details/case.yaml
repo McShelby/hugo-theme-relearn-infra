@@ -1,0 +1,16 @@
+# The `details` shortcode, Hugo's own, which the theme redefines to write its
+# box.
+#
+# The `unsafe` axis is what the body depends on. Whether a body is Markdown or
+# HTML by the time it is written, and whether a nested shortcode's markup
+# survives, is decided by the notation of the call together with Goldmark's
+# willingness to let HTML through - and a site has no say in the latter from
+# its content. Built both ways, each call shows which of the two it relies on.
+
+site: details
+environment: testing
+
+axes:
+  unsafe:
+    - 'off'
+    - 'on'

@@ -1,6 +1,6 @@
 ---
 date: '2023-07-01'
-expiryDate: '2093-10-20'
+expiryDate: '2093-02-14'
 lastmod: '2026-11-11'
 publishDate: '2021-09-09'
 title: Hotel

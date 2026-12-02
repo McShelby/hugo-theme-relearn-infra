@@ -1,6 +1,6 @@
 ---
 date: '2021-09-15'
-expiryDate: '2092-08-08'
+expiryDate: '2092-04-30'
 lastmod: '2024-03-04'
 publishDate: '2020-10-11'
 title: Foxtrot

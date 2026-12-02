@@ -13,6 +13,10 @@ Within the five pages that share a `date` year, `lastmod` ranks them in the
 exact reverse of their `date` order. Ordering inside a group is therefore the
 one place where naming the wrong field cannot pass for the right one.
 
+`publishDate` ranks all pages like their weight, while `expiryDate` ranks the
+two pages of each year in reverse of it, so an order by either field reads
+differently from the other and from the default.
+
 Every listing here sets `headinglevel="4"`.
 
 ## Which date field a group is keyed by
@@ -190,6 +194,21 @@ pages in reverse of their `date` order, so this reads Foxtrot, Echo, Delta,
 Charlie, Alpha - a listing that quietly ordered by `date` instead could not.
 
 {{% pages groupby="date | year" orderby="lastmod" headinglevel="4" %}}
+
+### publishdate desc
+
+Over all pages, and reversed, as `publishDate` ranks them like their weight:
+Hotel down to Alpha, where a listing that quietly fell back to the default
+would read Alpha up to Hotel. India, having no date, comes last.
+
+{{% pages orderby="publishdate desc" headinglevel="4" %}}
+
+### expirydate
+
+Over all pages: Bravo, Alpha, Delta, Charlie, Foxtrot, Echo, Hotel, Golf, and
+India, having no date, last.
+
+{{% pages orderby="expirydate" headinglevel="4" %}}
 
 ### date | month
 

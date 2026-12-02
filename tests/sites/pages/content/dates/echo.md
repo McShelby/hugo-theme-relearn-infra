@@ -1,6 +1,6 @@
 ---
 date: '2021-09-15'
-expiryDate: '2092-04-30'
+expiryDate: '2092-08-08'
 lastmod: '2025-02-11'
 publishDate: '2020-03-08'
 title: Echo

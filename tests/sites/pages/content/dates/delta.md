@@ -1,6 +1,6 @@
 ---
 date: '2021-06-01'
-expiryDate: '2091-12-25'
+expiryDate: '2091-03-02'
 lastmod: '2026-05-23'
 publishDate: '2019-07-04'
 title: Delta
