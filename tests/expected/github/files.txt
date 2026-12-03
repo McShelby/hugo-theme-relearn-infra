@@ -365,7 +365,7 @@ css/season-winter/snowdrifts.svg
 css/season-winter/trees.svg
 css/swagger-ui/swagger-ui.0f9b346cf85ff0c9d367a21fee03b8a2bc620b58789fa607c4ff7031ec30fa87.css
 css/swagger.min.d436cd0d9f887456ebf53d826539327ce256e4216b8413c3867d884c09993eba.css
-css/theme.min.5f65d98a7567e33c3025b428394d2b2972bd66ca7ca0887fdcb9fc08cce58ee2.css
+css/theme.min.6fb367e9b20466429880249dbc0ef05aa162d8b19087d6003b934298963befa5.css
 development/contributing/index.html
 development/contributing/index.md
 development/contributing/index.print.html
@@ -407,7 +407,7 @@ exampleSite/css/format-html.min.148ffe2413e51aa2d371738aff8b130d491ff9b27bdda583
 exampleSite/css/format-print.min.a488f2696c481d4d69b7d1c866fb383f29386ddec3165968fa5d88545867e8a5.css
 exampleSite/css/search.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css
 exampleSite/css/swagger.min.d436cd0d9f887456ebf53d826539327ce256e4216b8413c3867d884c09993eba.css
-exampleSite/css/theme.min.5c2673d5613d404801ca9a0108fea13cb7aca40ad39933631dea165dec1647e8.css
+exampleSite/css/theme.min.78ade4e19a2694870691daa8d0503ddcfe9095bea1c7edf050ef757e3c569df1.css
 exampleSite/en/index.html
 exampleSite/en/sitemap.xml
 exampleSite/fonts/fontawesome/css/all.min.css
