@@ -77,6 +77,7 @@ RELEARN_THEME_DIR=/path/to/theme npm test
 | `tools/sbom/` | renders the theme's `sbom.cdx.json` from its dependency declaration |
 | `tools/fontversion/` | reads the version a vendored font declares about itself |
 | `tools/fontweight/` | shifts the weight axis of the vendored Roboto Flex |
+| `tools/vendor/` | checks the vendored components for updates and vendors them |
 | `tools/test-hugo/` | builds any site with the theme in the `testing` environment and records template metrics |
 | `.github/actions/run-test/` | the test procedure, called by the theme's `test-execution` workflow — the only action here |
 
@@ -340,6 +341,28 @@ Only `fvar`, `avar` and `STAT` change; outlines and advances stay as they were. 
 The shift lives in the font rather than in a `"wght"` in `font-variation-settings`, because that is inherited and beats `font-weight` on every element below it, so styles that only set a weight would stop working.
 
 No font library either. The three tables touched are never transformed, so they are rewritten inside the decompressed stream and the file is compressed again around them.
+
+---
+
+## Vendoring
+
+Checks the theme's vendored components for updates, and vendors them:
+
+```bash
+npm run vendor                         # every component with a purl, and its state
+npm run vendor -- --outdated           # the updates to propose, as JSON
+npm run vendor -- Mermaid              # vendor the update of Mermaid's group
+npm run vendor -- Mermaid 12.4.1       # vendor one component at a named release
+npm run sbom:update                    # after vendoring
+```
+
+Everything is read from the theme's dependency declaration, whose header documents the keys involved: the `purl` says where releases are listed - npm or GitHub - and `scope`, `range`, `follows`, `source` and `postprocess` steer the rest. Components joined by `requires` or `extends` are updated together.
+
+Vendoring refreshes the files a component already has and writes the new `version` and `purl` into the declaration. A vendored file takes the file of the release at the same path below the component's claim, or the one file whose path ends that way. Which files a component ships stays a choice made by hand: a file new upstream is not picked up, and one the release no longer holds aborts the run with nothing written. A `patched` component is refused unless a `postprocess` script restores its patch. A `google-fonts` component is vendored only once Google Fonts serves the release: the version is read from the `head` table of what it serves, and has to equal the release's.
+
+A `GH_TOKEN` or `GITHUB_TOKEN` lets the release links of npm components point to GitHub; without one they point to npm.
+
+The theme's `vendor-update` workflow runs the check weekly. Every update gets an issue listing the releases since the vendored one, and one that can be vendored a pull request closing it.
 
 ---
 

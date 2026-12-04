@@ -19,6 +19,7 @@
     "screenshots": "node tools/screenshots/index.js",
     "fontversion": "node tools/fontversion/index.js",
     "fontweight": "node tools/fontweight/index.js",
+    "vendor": "node tools/vendor/index.js",
     "test-hugo": "node tools/test-hugo/index.js"
   },
   "engines": {
@@ -27,7 +28,8 @@
   "dependencies": {
     "js-toml": "^1.0.3",
     "js-yaml": "4.1.1",
-    "puppeteer": "^24.10.2"
+    "puppeteer": "^24.10.2",
+    "semver": "^7.8.6"
   },
   "devDependencies": {
     "prettier": "3.9.6"

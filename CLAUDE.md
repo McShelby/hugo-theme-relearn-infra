@@ -21,6 +21,7 @@ When deciding where a file goes, ask whether a person installing the theme needs
 - `tools/sbom/` — renders the theme's `sbom.cdx.json` from its dependency declaration, and reconciles that declaration with the vendored tree
 - `tools/fontversion/` — reads the version a vendored font declares about itself
 - `tools/fontweight/` — shifts the weight axis of the vendored Roboto Flex; rerun after every update of the font
+- `tools/vendor/` — checks the vendored components for updates and vendors them, steered by nothing but the theme's dependency declaration
 - `tools/test-hugo/` — builds any site with the theme in the `testing` environment and records template metrics; runs from the site's directory
 
 `runner/` is why tests and screenshots share a repo: visual regression and screenshot generation are the same machinery.
