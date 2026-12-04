@@ -60,7 +60,7 @@ function run() {
     console.log(`written    ${SBOM_FILE}`);
   }
 
-  const shipped = declaration.components.filter((c) => c.scope === 'theme');
+  const shipped = declaration.components.filter((c) => c.usage === 'theme');
   const unversioned = shipped.filter((c) => !c.version).map((c) => c.name);
 
   console.log(`           ${shipped.length} shipped component(s), ${reconciliation.vendored.length} vendored file(s)`);

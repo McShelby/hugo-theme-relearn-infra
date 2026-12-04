@@ -30,7 +30,7 @@ const SBOM_FILE = 'sbom.cdx.json';
 
 const VENDOR_ROOTS = ['assets/js', 'assets/css', 'assets/fonts', 'docs/assets/js', 'exampleSite/assets/js'];
 
-const SCOPES = ['theme', 'docs', 'dev', 'build'];
+const USAGES = ['theme', 'docs', 'dev', 'build'];
 
 /**
  * A refusal raised deliberately, as opposed to a defect in the generator.
@@ -132,7 +132,7 @@ export function loadDeclaration(themeDir) {
     // where there is one and a slug of the name otherwise - so "Foo Bar" and
     // "Foo-Bar" arrive at the same string. A repeated bom-ref makes the
     // document invalid, and the emitter's dependency edges would resolve to
-    // whichever component won the collision - possibly one in another scope,
+    // whichever component won the collision - possibly one of another usage,
     // which is not in the document at all.
     const ref = bomRef(c);
     if (refs.has(ref)) {
@@ -140,13 +140,13 @@ export function loadDeclaration(themeDir) {
     }
     refs.set(ref, c.name);
 
-    if (!SCOPES.includes(c.scope)) {
-      throw new Refusal(`${DECLARATION}: "${c.name}" has scope "${c.scope}", expected one of ${SCOPES.join(', ')}`);
+    if (!USAGES.includes(c.usage)) {
+      throw new Refusal(`${DECLARATION}: "${c.name}" has usage "${c.usage}", expected one of ${USAGES.join(', ')}`);
     }
 
     // A shipped component without a licence is the one omission that makes the
     // SBOM actively misleading, so it aborts rather than emitting a hole.
-    if (c.scope === 'theme' && !c.license) {
+    if (c.usage === 'theme' && !c.license) {
       throw new Refusal(`${DECLARATION}: "${c.name}" ships with the theme but declares no license`);
     }
 
@@ -155,7 +155,7 @@ export function loadDeclaration(themeDir) {
     // pinned to nothing. That tripwire is the point of declaring it, so its
     // absence aborts here beside the license rather than emitting a component
     // that only looks complete.
-    if (c.scope === 'theme' && !(c.paths || []).length) {
+    if (c.usage === 'theme' && !(c.paths || []).length) {
       throw new Refusal(`${DECLARATION}: "${c.name}" ships with the theme but declares no paths`);
     }
 
@@ -167,18 +167,18 @@ export function loadDeclaration(themeDir) {
   // `requires` is resolved here rather than by each consumer, because the two
   // fail differently on the same mistake and neither failure is legible. A
   // name that resolves to nothing renders nothing on the credits page,
-  // silently promoting whatever it should have nested; a name in another scope
+  // silently promoting whatever it should have nested; a name of another usage
   // survives the emitter and puts a `dependsOn` in the document pointing at a
   // bom-ref that is not in it, because only `theme` components are rendered -
   // a dangling reference that makes the document invalid, unremarked.
-  const scopeOf = new Map(components.map((c) => [c.name, c.scope]));
+  const usageOf = new Map(components.map((c) => [c.name, c.usage]));
   for (const c of components) {
     for (const name of c.requires || []) {
-      if (!scopeOf.has(name)) {
+      if (!usageOf.has(name)) {
         throw new Refusal(`${DECLARATION}: "${c.name}" requires "${name}", which is not declared`);
       }
-      if (scopeOf.get(name) !== c.scope) {
-        throw new Refusal(`${DECLARATION}: "${c.name}" is scope "${c.scope}" but requires "${name}", which is scope "${scopeOf.get(name)}"`);
+      if (usageOf.get(name) !== c.usage) {
+        throw new Refusal(`${DECLARATION}: "${c.name}" has usage "${c.usage}" but requires "${name}", which has usage "${usageOf.get(name)}"`);
       }
     }
   }
@@ -197,11 +197,11 @@ export function loadDeclaration(themeDir) {
     if (typeof c.extends !== 'string') {
       throw new Refusal(`${DECLARATION}: "${c.name}" extends ${JSON.stringify(c.extends)}, expected the name of one component`);
     }
-    if (!scopeOf.has(c.extends)) {
+    if (!usageOf.has(c.extends)) {
       throw new Refusal(`${DECLARATION}: "${c.name}" extends "${c.extends}", which is not declared`);
     }
-    if (scopeOf.get(c.extends) !== c.scope) {
-      throw new Refusal(`${DECLARATION}: "${c.name}" is scope "${c.scope}" but extends "${c.extends}", which is scope "${scopeOf.get(c.extends)}"`);
+    if (usageOf.get(c.extends) !== c.usage) {
+      throw new Refusal(`${DECLARATION}: "${c.name}" has usage "${c.usage}" but extends "${c.extends}", which has usage "${usageOf.get(c.extends)}"`);
     }
     const host = components.find((h) => h.name === c.extends);
     if ((c.requires || []).includes(host.name) || (host.requires || []).includes(c.name)) {

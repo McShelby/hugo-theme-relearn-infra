@@ -286,7 +286,7 @@ check('a fixture is given the theme by the runner', () => {
 check('the dependency declaration loads and validates', () => {
   const declaration = loadDeclaration(themeDir);
   assert.ok(
-    declaration.components.some((c) => c.scope === 'theme'),
+    declaration.components.some((c) => c.usage === 'theme'),
     'no component is declared as shipping with the theme'
   );
 });
@@ -305,16 +305,16 @@ function declared(name, body) {
   return dir(name, { [DECLARATION]: body, [VENDORED]: '// fixture\n' });
 }
 
-const requiring = (scope, name) => `
+const requiring = (usage, name) => `
 [[components]]
-  scope = 'theme'
+  usage = 'theme'
   name = 'needs-it'
   license = 'MIT'
   paths = ['${VENDORED}']
   requires = ['${name}']
 
 [[components]]
-  scope = '${scope}'
+  usage = '${usage}'
   name = 'the-other'
   license = 'MIT'
   paths = ['${VENDORED}']
@@ -324,11 +324,11 @@ check('a `requires` naming nothing aborts', () => {
   throws(() => loadDeclaration(declared('requires-unknown', requiring('theme', 'mistyped'))), 'requires', 'not declared');
 });
 
-check('a `requires` reaching into another scope aborts', () => {
-  // Survives the emitter, which resolves names across every scope, and lands
+check('a `requires` reaching into another usage aborts', () => {
+  // Survives the emitter, which resolves names across every usage, and lands
   // in the document as a `dependsOn` naming a component the document does not
   // contain - only `theme` components are rendered.
-  throws(() => loadDeclaration(declared('requires-cross-scope', requiring('docs', 'the-other'))), 'requires', 'scope');
+  throws(() => loadDeclaration(declared('requires-cross-usage', requiring('docs', 'the-other'))), 'requires', 'usage');
 });
 
 check('a circular `requires` aborts', () => {
@@ -337,14 +337,14 @@ check('a circular `requires` aborts', () => {
   // the emitter writes a graph nothing depends on. Silent in both.
   const cycle = `
 [[components]]
-  scope = 'theme'
+  usage = 'theme'
   name = 'first'
   license = 'MIT'
   paths = ['${VENDORED}']
   requires = ['second']
 
 [[components]]
-  scope = 'theme'
+  usage = 'theme'
   name = 'second'
   license = 'MIT'
   paths = ['${VENDORED}']
@@ -356,7 +356,7 @@ check('a circular `requires` aborts', () => {
 check('a self-referential `requires` aborts', () => {
   const self = `
 [[components]]
-  scope = 'theme'
+  usage = 'theme'
   name = 'only'
   license = 'MIT'
   paths = ['${VENDORED}']
@@ -365,16 +365,16 @@ check('a self-referential `requires` aborts', () => {
   throws(() => loadDeclaration(declared('requires-self', self)), 'circular', 'only -> only');
 });
 
-const extending = (scope, host, extra = '') => `
+const extending = (usage, host, extra = '') => `
 [[components]]
-  scope = 'theme'
+  usage = 'theme'
   name = 'plugin'
   license = 'MIT'
   paths = ['${VENDORED}']
   extends = '${host}'
 ${extra}
 [[components]]
-  scope = '${scope}'
+  usage = '${usage}'
   name = 'engine'
   license = 'MIT'
   paths = ['${VENDORED}']
@@ -384,8 +384,8 @@ check('an `extends` naming nothing aborts', () => {
   throws(() => loadDeclaration(declared('extends-unknown', extending('theme', 'mistyped'))), 'extends', 'not declared');
 });
 
-check('an `extends` reaching into another scope aborts', () => {
-  throws(() => loadDeclaration(declared('extends-cross-scope', extending('docs', 'engine'))), 'extends', 'scope');
+check('an `extends` reaching into another usage aborts', () => {
+  throws(() => loadDeclaration(declared('extends-cross-usage', extending('docs', 'engine'))), 'extends', 'usage');
 });
 
 check('an extension that also requires its host aborts', () => {
@@ -404,14 +404,14 @@ check('a host that requires its own extension aborts', () => {
 check('a circular `extends` aborts', () => {
   const cycle = `
 [[components]]
-  scope = 'theme'
+  usage = 'theme'
   name = 'first'
   license = 'MIT'
   paths = ['${VENDORED}']
   extends = 'second'
 
 [[components]]
-  scope = 'theme'
+  usage = 'theme'
   name = 'second'
   license = 'MIT'
   paths = ['${VENDORED}']
@@ -428,20 +428,20 @@ check('what is required hangs off its requirer, an extension off the theme and i
   const theme = dir('extends-edges', {
     [DECLARATION]: `
 [[components]]
-  scope = 'theme'
+  usage = 'theme'
   name = 'engine'
   license = 'MIT'
   paths = ['${VENDORED}']
   requires = ['helper']
 
 [[components]]
-  scope = 'theme'
+  usage = 'theme'
   name = 'helper'
   license = 'MIT'
   paths = ['${VENDORED}']
 
 [[components]]
-  scope = 'theme'
+  usage = 'theme'
   name = 'plugin'
   license = 'MIT'
   paths = ['${VENDORED}']
@@ -466,7 +466,7 @@ check('a shipped component with no paths aborts', () => {
   // It would otherwise reach the document named but pinned to nothing: no
   // hash, no tree hash, no location, and so no way for a later vendored
   // update to move the committed file.
-  const pathless = "[[components]]\n  scope = 'theme'\n  name = 'nowhere'\n  license = 'MIT'\n";
+  const pathless = "[[components]]\n  usage = 'theme'\n  name = 'nowhere'\n  license = 'MIT'\n";
   throws(() => loadDeclaration(declared('paths-missing', pathless)), 'nowhere', 'no paths');
 });
 
@@ -476,13 +476,13 @@ check('two components collapsing onto one bom-ref abort', () => {
   // carry a repeated bom-ref and an edge resolving to whichever won.
   const colliding = `
 [[components]]
-  scope = 'theme'
+  usage = 'theme'
   name = 'Foo Bar'
   license = 'MIT'
   paths = ['${VENDORED}']
 
 [[components]]
-  scope = 'theme'
+  usage = 'theme'
   name = 'Foo-Bar'
   license = 'MIT'
   paths = ['${VENDORED}']
@@ -496,7 +496,7 @@ check('a path naming a flat file beside the vendored directories aborts', () => 
   // never sees it. Caught here, a claim matching no file keeps meaning the
   // one thing it should - the files are gone.
   const theme = dir('path-flat', {
-    [DECLARATION]: "[[components]]\n  scope = 'theme'\n  name = 'flat'\n  license = 'MIT'\n  paths = ['assets/css/nucleus.css']\n",
+    [DECLARATION]: "[[components]]\n  usage = 'theme'\n  name = 'flat'\n  license = 'MIT'\n  paths = ['assets/css/nucleus.css']\n",
     'assets/css/nucleus.css': '/* ours */\n',
   });
   throws(() => loadDeclaration(theme), 'outside every vendored directory');
@@ -537,7 +537,7 @@ check('every shipped component carries a license', () => {
   // loadDeclaration aborts on a missing one, so reaching here is the
   // assertion. Pinned separately because it is the omission that would make
   // the SBOM misleading rather than merely incomplete.
-  const shipped = loadDeclaration(themeDir).components.filter((c) => c.scope === 'theme');
+  const shipped = loadDeclaration(themeDir).components.filter((c) => c.usage === 'theme');
   assert.deepStrictEqual(
     shipped.filter((c) => !c.license).map((c) => c.name),
     []

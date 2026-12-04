@@ -307,8 +307,8 @@ function themeComponent(themeDir, version) {
 /**
  * Build the document.
  *
- * Only `theme` scope components are included. They are what a site using this
- * theme publishes; the docs, dev and build scopes describe what the project
+ * Only components of usage `theme` are included. They are what a site using this
+ * theme publishes; the docs, dev and build usages describe what the project
  * consumes, and listing them here would misdescribe what a user serves.
  */
 export function build(themeDir, declaration, resolveFiles) {
@@ -316,7 +316,7 @@ export function build(themeDir, declaration, resolveFiles) {
   const root = themeComponent(themeDir, version);
 
   const components = declaration.components
-    .filter((c) => c.scope === 'theme')
+    .filter((c) => c.usage === 'theme')
     .map((c) => {
       const files = resolveFiles(c);
       // Asked once, so the checksum and the tree hash are two answers to one
