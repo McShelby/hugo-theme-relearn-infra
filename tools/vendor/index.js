@@ -65,7 +65,7 @@ function refusalFor(c, purl, files) {
     throw new Refusal(`${DECLARATION}: "${c.name}" has postprocess "${c.postprocess}", which is no npm script of the infra repository`);
   }
   if (c.patched && !c.postprocess) {
-    return { text: 'carries patches of its own', lasting: true };
+    return { text: 'carries patches', lasting: true };
   }
   if (c.source === 'google-fonts') {
     const others = files.filter((f) => !subsetOf(f));
@@ -95,10 +95,10 @@ async function assess(c, byComponent) {
     if (!target) {
       throw new Refusal(`${c.follows} pins ${purl.name} ${version}, which the registry does not list`);
     }
-    held = `follows ${c.follows}`;
+    held = `held by ${c.follows} at ${version}`;
   } else if (c.range !== undefined) {
     target = releases.filter((r) => semver.satisfies(coerced(r.version), c.range)).at(-1);
-    held = `held by range ${c.range}`;
+    held = target ? `held by range ${c.range} at ${target.version}` : `held by range ${c.range}`;
   } else {
     target = newest;
   }
@@ -231,11 +231,11 @@ async function check(asJson) {
 
   const rows = assessed.map((a) => {
     if (a.unchecked) {
-      return [a.c.name, a.c.version || '-', '-', 'no purl - check by hand'];
+      return [a.c.name, a.c.version || '-', '-', 'skipped (no purl)'];
     }
     let status = a.outdated ? `update to ${a.target.version}` : 'current';
     if (a.refusal) {
-      status += `, by hand - ${a.refusal.text}`;
+      status += ` (${a.refusal.text})`;
     }
     if (a.held && a.newest !== a.target) {
       status += ` (${a.held})`;
