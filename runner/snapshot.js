@@ -73,13 +73,16 @@ function lineEndingOnly(expectedDir, actualDir, differing) {
  * Returns { missing, unexpected, changed, lineEndings } - all relative paths.
  * A file differing only in its line endings is reported as `lineEndings` and
  * not also as `changed`, so each one is named once and named for what it is.
+ *
+ * `fingerprintOf` reads a tree as the comparison sees it, `fingerprint` unless
+ * a caller looks past parts of it.
  */
-export function compare(expectedDir, actualDir) {
+export function compare(expectedDir, actualDir, fingerprintOf = fingerprint) {
   if (!fs.existsSync(expectedDir)) {
     return { missing: [], unexpected: [], changed: [], lineEndings: [], noBaseline: true };
   }
-  const expected = fingerprint(expectedDir);
-  const actual = fingerprint(actualDir);
+  const expected = fingerprintOf(expectedDir);
+  const actual = fingerprintOf(actualDir);
 
   const missing = [...expected.keys()].filter((k) => !actual.has(k));
   const unexpected = [...actual.keys()].filter((k) => !expected.has(k));

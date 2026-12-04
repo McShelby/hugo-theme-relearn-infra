@@ -21,6 +21,7 @@ import { assemble, resolveEnvironmentDir, DEFAULT_ENVIRONMENT } from '../runner/
 import { loadCases, siteMetaDir, LAYERS, CaseError } from '../runner/cases.js';
 import { resolveThemeDir, themeVersion } from '../runner/paths.js';
 import { compare, copyTree, listing, update } from '../runner/snapshot.js';
+import { maskedFingerprint, maskedName, vendoredOutputs } from '../runner/vendored.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const EXPECTED_DIR = path.join(__dirname, 'expected');
@@ -72,6 +73,10 @@ try {
   }
   throw err;
 }
+
+// What the theme vendors is stored as built, but looked past when compared;
+// see `runner/vendored.js`.
+const vendored = vendoredOutputs(themeDir);
 
 const results = cases.flatMap((c) => c.results.map((r) => ({ ...r, caseName: c.name, layer: c.layer })));
 
@@ -207,8 +212,15 @@ for (const result of targets) {
       // Split on either ending: the runner writes `files.txt` with LF, but a
       // CRLF checkout hands it back with CRLF, and a trailing \r on every path
       // makes each one read as missing and unexpected at once.
-      const want = fs.readFileSync(filesFile, 'utf8').split(/\r?\n/).filter(Boolean);
-      const got = listing(destDir).split(/\r?\n/).filter(Boolean);
+      const want = fs
+        .readFileSync(filesFile, 'utf8')
+        .split(/\r?\n/)
+        .filter(Boolean)
+        .map((f) => maskedName(f, vendored));
+      const got = listing(destDir)
+        .split(/\r?\n/)
+        .filter(Boolean)
+        .map((f) => maskedName(f, vendored));
       report(
         failures,
         'missing output file(s)',
@@ -221,7 +233,7 @@ for (const result of targets) {
       );
 
       if (layer === 'content') {
-        const diff = compare(contentDir, destDir);
+        const diff = compare(contentDir, destDir, (root) => maskedFingerprint(root, vendored));
         if (diff.noBaseline) {
           failures.push('no expected content committed yet; run with --update');
         } else {
