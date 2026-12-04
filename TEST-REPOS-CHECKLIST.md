@@ -18,7 +18,7 @@ the suffix was not there — so a `test-` pair, or a fork, stays inside itself
 instead of reaching into the original. `runner/paths.js` applies the same rule
 to the local checkout name. `build-site` and `release-milestone` derive the
 Pages URL from the repository rather than reading it from the site config, and
-all four workflows declare `permissions:` explicitly instead of inheriting a
+all workflows declare `permissions:` explicitly instead of inheriting a
 repository default that differs between an old repository and a new one.
 
 The one thing left in code is conditional on a decision you have not made yet —
@@ -56,7 +56,7 @@ a secret.
 - [ ] Create a fine-grained PAT with **Contents: Read** on both test
       repositories
 - [ ] Store it as `SIBLING_TOKEN` in **both** repositories
-- [ ] Wire it into the four workflows with a fallback, so the public pair needs
+- [ ] Wire it into the workflows with a fallback, so the public pair needs
       no secret and pull requests from forks keep working:
 
 ```yaml
@@ -76,6 +76,13 @@ only — on a private pair the PAT is mandatory.
 - [ ] Note that private-repository Actions bill against the account quota, and
       infra's nightly `cron` keeps spending it. Delete the pair when done rather
       than guarding the schedule in code.
+
+### Pull requests from Actions
+
+- [ ] In test-theme, enable Settings → Actions → General → Workflow
+      permissions → **Allow GitHub Actions to create and approve pull
+      requests**. `vendor-update` opens its pull requests with
+      `GITHUB_TOKEN`; without the setting it opens the issues and then fails.
 
 ### Pages
 
@@ -135,6 +142,22 @@ repository has none of that:
 
 Reusing an existing version number is safe here — a fresh repository has no tags
 to collide with.
+
+### 3.4 `vendor-update`
+
+It runs against infra `main` only, so the vendor tool has to be there first.
+
+- [ ] `workflow_dispatch` from test-theme `main` → the step summary lists every
+      component, and each update opens an issue labelled `task`
+- [ ] A vendorable update also opens a pull request closing its issue, with a
+      signed commit, and `test-execution` runs on its branch
+- [ ] A second dispatch changes nothing
+- [ ] Close an issue unmerged, dispatch again → that release is not announced
+      again
+- [ ] Give an outdated component a `range` that stops short of its newest
+      release, dispatch, then drop the `range` and dispatch again → the issue
+      is renamed, the newer links are appended, and the first pull request is
+      closed with `wontchange` and its branch deleted
 
 ## 4. Teardown
 
