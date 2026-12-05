@@ -3594,10 +3594,13 @@ span.math:has(math[display='block'], .katex-display) {
      of the grey boxes, so both carry the tint of the variant; on a light page the
      text takes the color of the page, as no grey is white */
   background-color: light-dark(oklch(from var(--INTERNAL-BOX-NEUTRAL-color) 0.37 c h), oklch(from var(--INTERNAL-BOX-NEUTRAL-color) 0.14 c h));
+  color: light-dark(var(--INTERNAL-MAIN-BG-color), oklch(from var(--INTERNAL-BOX-GREY-color) 0.84 c h));
+}
+/* without content the title is all there is of the badge */
+.badge > .badge-title:not(:last-child) {
   border-inline-end: 0;
   border-start-end-radius: 0;
   border-end-end-radius: 0;
-  color: light-dark(var(--INTERNAL-MAIN-BG-color), oklch(from var(--INTERNAL-BOX-GREY-color) 0.84 c h));
 }
 
 .badge i {
@@ -3618,6 +3621,26 @@ span.math:has(math[display='block'], .katex-display) {
 .badge-content:after {
   /* avoid breakage if no content is given */
   content: '\200b';
+}
+
+/* a badge that links or acts looks no different from one that does not, also
+   under the pointer; who uses the keyboard sees the outline of the browser */
+button.badge {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: inherit;
+  padding: 0;
+}
+:is(a, button).badge,
+article a.badge:is(:hover, :active, :focus),
+.link-underline article a.badge {
+  text-decoration: none;
+}
+:is(a, button).badge:focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* task list and its checkboxes */
@@ -3717,13 +3740,14 @@ article ul > li > :is(label, span) > input[type='checkbox']:checked::before {
 
 #R-sidebar .collapsible-menu label,
 #R-sidebar .menu-control,
-#R-sidebar :is(a, span) {
+/* a badge or a button brings colors of its own */
+#R-sidebar :is(a, span):where(:not(.badge, .badge *, .btn, .btn *)) {
   color: var(--INTERNAL-MENU-SECTIONS-LINK-color);
 }
 
 #R-sidebar .collapsible-menu li:not(.active) > label:hover,
 #R-sidebar .menu-control:hover,
-#R-sidebar a:hover {
+#R-sidebar a:hover:where(:not(.badge, .btn *)) {
   color: var(--INTERNAL-MENU-SECTIONS-LINK-HOVER-color);
 }
 
@@ -4699,7 +4723,7 @@ article.notfound #shrug svg {
 .cstyle {
   --VARIABLE-BOX-color: var(--INTERNAL-BOX-NEUTRAL-color);
   --VARIABLE-BOX-TEXT-color: var(--INTERNAL-BOX-NEUTRAL-TEXT-color);
-  --VARIABLE-BOX-CAPTION-color: var(--INTERNAL-BOX-CAPTION-color);
+  --VARIABLE-BOX-CAPTION-color: var(--INTERNAL-BOX-NEUTRAL-CAPTION-color);
   --VARIABLE-BOX-BG-color: var(--INTERNAL-BOX-BG-color);
   print-color-adjust: exact;
 }

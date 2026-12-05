@@ -37,6 +37,7 @@
   --BOX-BG-color: rgba( 255, 255, 255, .833 ); /* background color of colored boxes */
   --BOX-TEXT-color: rgba( 16, 16, 16, 1 ); /* text color of colored box content */
   --BOX-NEUTRAL-color: rgba( 208, 208, 208, 1 ); /* background color of neutral boxes */
+  --BOX-NEUTRAL-CAPTION-color: rgba( 34, 34, 34, 1 ); /* text color of neutral box titles */
 }
 
   #R-logo.R-default:not(:has(> .logo-image[data-r-logo-variant~='relearn-light'])):not(:has(> .logo-title)) { display: none; }
@@ -583,7 +584,8 @@ h1 + .footline {
 
 #R-body #R-main .headline a,
 #R-body #R-main .footline a,
-#R-body #R-main .btn a {
+#R-body #R-main .btn a,
+#R-body #R-main a.badge {
   text-decoration: none;
 }
 #R-body #R-main a {

@@ -29,7 +29,7 @@ import semver from 'semver';
 import { resolveThemeDir, infraRoot } from '../../runner/paths.js';
 import { loadDeclaration, reconcile, Refusal, DECLARATION } from '../sbom/declaration.js';
 import { npmReleases, packageFiles } from './npm.js';
-import { githubRepo, githubReleases, releaseLink, tagLink } from './github.js';
+import { githubRepo, githubReleases, releaseLink, changesLink } from './github.js';
 import { FOLLOWS } from './follows.js';
 import { subsetOf, servedVersion, servedFiles } from './googlefonts.js';
 import { tablesOf, fontRevision } from '../fontversion/read.js';
@@ -130,12 +130,17 @@ function grouping(components) {
   return find;
 }
 
-/** The release page of each release after the current one up to the target. */
+/**
+ * The page telling what each release after the current one up to the target
+ * changed, each measured against the one before it.
+ */
 async function links({ c, purl, releases, target }) {
   const out = [];
+  let previous = releases.find((r) => r.version === c.version) ?? { version: c.version, tag: null };
   for (const r of releases.filter((r) => byVersion(r, { version: c.version }) > 0 && byVersion(r, target) <= 0)) {
-    const url = purl.type === 'npm' ? await releaseLink(c.vcs, purl.name, r.version) : tagLink(githubRepo(c.vcs) ?? purl.name, r.tag);
+    const url = purl.type === 'npm' ? await releaseLink(c.vcs, purl.name, r.version, previous.version) : await changesLink(githubRepo(c.vcs) ?? purl.name, r.tag, previous.tag);
     out.push(`- [${c.name} ${r.version}](${url})`);
+    previous = r;
   }
   return out;
 }

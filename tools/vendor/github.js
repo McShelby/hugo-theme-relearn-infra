@@ -7,8 +7,11 @@
 // usual spellings are tried in turn, each by asking for that one tag rather
 // than by listing them all: a monorepo like Mermaid carries thousands.
 //
-// `/releases/tag/<tag>` is used for a tag without a release too. GitHub shows
-// the tag there, so one URL scheme covers both.
+// A project that only tags, without publishing releases, writes its changes
+// nowhere but into its commits. For a tag without a release the page is
+// therefore the comparison with the tag of the version before, which lists
+// them; `/releases/tag/<tag>` would show the bare tag. Where the version
+// before has no tag of the same spelling, the tag's page it is after all.
 //
 // The GitHub API allows sixty requests an hour without a token, fewer than the
 // links of one check need. Without `GH_TOKEN` or `GITHUB_TOKEN`, every link of
@@ -51,8 +54,33 @@ function tagExists(repo, tag) {
 }
 
 /** The release page of one tag. */
-export function tagLink(repo, tag) {
+function tagLink(repo, tag) {
   return `https://github.com/${repo}/releases/tag/${encodeURIComponent(tag)}`;
+}
+
+function releaseExists(repo, tag) {
+  return fetch(`${API}/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`, { headers: headers() }).then((response) => {
+    if (response.ok) {
+      return true;
+    }
+    if (response.status === 404) {
+      return false;
+    }
+    throw new Refusal(`GitHub answered ${response.status} for the release of tag ${tag} of ${repo}`);
+  });
+}
+
+/**
+ * The page telling what the release tagged `tag` changed: its release page, or
+ * the comparison with `previous`, the tag of the version before, where the
+ * project published no release for it. Without a token the release page is
+ * taken unasked.
+ */
+export async function changesLink(repo, tag, previous) {
+  if (!token() || !previous || (await releaseExists(repo, tag)) || !(await tagExists(repo, previous))) {
+    return tagLink(repo, tag);
+  }
+  return `https://github.com/${repo}/compare/${encodeURIComponent(previous)}...${encodeURIComponent(tag)}`;
 }
 
 /**
@@ -66,14 +94,17 @@ export async function githubReleases(repo) {
   return tags.map((tag) => ({ version: tag.replace(/^v/, ''), tag }));
 }
 
-/** The URL describing release `version` of npm package `pkg`. */
-export async function releaseLink(vcs, pkg, version) {
+/**
+ * The URL describing release `version` of npm package `pkg`, `previous` being
+ * the version before it. Its tag is spelled as the one found for `version`.
+ */
+export async function releaseLink(vcs, pkg, version, previous) {
   const repo = githubRepo(vcs);
   if (repo && token()) {
     const base = pkg.split('/').pop();
     for (const tag of new Set([`${pkg}@${version}`, `${base}@${version}`, `v${version}`, version])) {
       if (await tagExists(repo, tag)) {
-        return tagLink(repo, tag);
+        return changesLink(repo, tag, previous && tag.slice(0, tag.length - version.length) + previous);
       }
     }
   }

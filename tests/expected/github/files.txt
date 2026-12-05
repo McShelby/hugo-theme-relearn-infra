@@ -321,8 +321,8 @@ configuration/sitemanagement/versioning/index.md
 configuration/sitemanagement/versioning/index.print.html
 configuration/sitemanagement/versioning/index.source.md
 configuration/sitemanagement/versioning/index.xml
-css/format-html.min.7d2c153d432a9bb05e85cc416b351eb114614ac3d84643ce64e8dc0c1be0e0a8.css
-css/format-print.min.caed1d0a884ec1f80364dcc5bbd419cb4063b700a4ec49a2dd6b582ee805a9f8.css
+css/format-html.min.268927229ff8a8edca2a72ce3cf1a8364aeca2ebafa75bf1fc9f339609269afa.css
+css/format-print.min.399855cd8717a8528995847d29ac0b929dffc2a6c9348485b923a6a76b5d52a1.css
 css/poesie-autumn/corner.svg
 css/poesie-autumn/ground-end.svg
 css/poesie-autumn/ground-start.svg
@@ -365,7 +365,7 @@ css/season-winter/snowdrifts.svg
 css/season-winter/trees.svg
 css/swagger-ui/swagger-ui.0f9b346cf85ff0c9d367a21fee03b8a2bc620b58789fa607c4ff7031ec30fa87.css
 css/swagger.min.d436cd0d9f887456ebf53d826539327ce256e4216b8413c3867d884c09993eba.css
-css/theme.min.6fb367e9b20466429880249dbc0ef05aa162d8b19087d6003b934298963befa5.css
+css/theme.min.74a18cbd068b090e246407dc75fac21904041997abbeefb3c602ad05222b2c73.css
 development/contributing/index.html
 development/contributing/index.md
 development/contributing/index.print.html
@@ -403,11 +403,11 @@ exampleSite/about/index.html
 exampleSite/about/index.print.html
 exampleSite/categories/index.html
 exampleSite/categories/index.xml
-exampleSite/css/format-html.min.148ffe2413e51aa2d371738aff8b130d491ff9b27bdda58332bd8f08d53d59e3.css
-exampleSite/css/format-print.min.a488f2696c481d4d69b7d1c866fb383f29386ddec3165968fa5d88545867e8a5.css
+exampleSite/css/format-html.min.2b38c83b3dd6d9b998ab6660550d4752e1a758a75ba275cd6ddbcf049d9a0fe1.css
+exampleSite/css/format-print.min.edbe6132041850fb7f84e4f7eff9b9ea88869fcd1a364df9514c00944133a403.css
 exampleSite/css/search.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css
 exampleSite/css/swagger.min.d436cd0d9f887456ebf53d826539327ce256e4216b8413c3867d884c09993eba.css
-exampleSite/css/theme.min.78ade4e19a2694870691daa8d0503ddcfe9095bea1c7edf050ef757e3c569df1.css
+exampleSite/css/theme.min.768724d6c8164f24488534397bb60a4eaee92db9e730c89a9804867de29f9b24.css
 exampleSite/en/index.html
 exampleSite/en/sitemap.xml
 exampleSite/fonts/fontawesome/css/all.min.css
@@ -1524,8 +1524,6 @@ js/d3/d3-selection.min.45daab9cf677901bcae102f3f23ca2930db3c0fb8ff9e3dbed087d9c4
 js/d3/d3-timer.min.911ceda305f014b6b53ca68d5c896a9a387da120cfd56a421a2c60cca2fc9b36.js
 js/d3/d3-transition.min.c248d97f6c131af7f4a12a3ff1f2ed83f1cc6c0e17fc764a198b6ee452e6621b.js
 js/d3/d3-zoom.min.4fdce9b830b78225c58e27258296084253c41a5eaf8cad9bd9ccfe3025daf1cf.js
-js/github-buttons-init.min.46d9f4ac9c492d6e152b83b335c9e5d127ec0f0b5fc282e1c3f588a4e42dd422.js
-js/github-buttons/github-buttons.min.396875a4c3b16f1f090a5324972f068ebeee9dc3902a275b352dd4a74e99b648.js
 js/js-yaml/js-yaml.min.02970a652376ad653ff069c606ee7440b0514f52ed94a98426cb52426c8e5a02.js
 js/mermaid/mermaid.min.a8a6a6f805b074a8261a2825c86f99c8054acb3b35f50bb7e24a4f9f2c3c3b9f.js
 js/search.en.59a00d815c4b8482b720f386df03f0f3f848e06c31b89d0f8ca2adecdd176b80.js
@@ -1535,7 +1533,7 @@ js/swagger-ui/swagger-ui-standalone-preset.5243d492e14505e0cab87ac8b0195d0e61594
 js/theme-head.46442b1fb51a2a43860fc48f558b815e.min.30bc56d03ed65f6492fc5083345f65f538fcb20cbc296c2033c1cccb2005dc15.js
 js/theme-head.c3dbc8db869e30536e32122d28c0a995.min.f3c5e9dfd93e34b1676653e2f44b122f99424565d1ae83cd1eed8e703d0a7be3.js
 js/theme.min.861378174def88b1d7dc9ee3fe5b1612880a40f963f29dddde2277fd797127c8.js
-js/variant.min.9945a6fedb86d320fc66302103fdd507147bbde227419ff04a6ab68cff0a3e19.js
+js/variant.min.42a7bd502c311db692be19472de84f4fe657f7904089188e0eacbb24a4c7c737.js
 more/credits/index.html
 more/credits/index.md
 more/credits/index.print.html
@@ -3839,9 +3837,9 @@ pir/tags/the-hidden/index.xml
 search/index.html
 search/index.print.html
 searchindex.en.json
-searchindex.en.min.53b944a5f3531e08860d3371b7bc215d024a2018b87f1637f3088e1c3bb7b263.js
+searchindex.en.min.b2276f96b4c5b84be2458975f16869e44f8099822d01e7be4786d5823bf260e9.js
 searchindex.pir.json
-searchindex.pir.min.54044c629e7c2a9cf528dfb8e04952cbf64eec07ef3ae6911f6ba044d50529d8.js
+searchindex.pir.min.03b689828d7e08a56c3d80ecfe552fea1dd51da536d226a0eaaa17bfdbbeb592.js
 shortcodes/attachments/featured.png
 shortcodes/attachments/index.en.files/BachGavotteShort.mp3
 shortcodes/attachments/index.en.files/Carroll_AliceAuPaysDesMerveilles.pdf
