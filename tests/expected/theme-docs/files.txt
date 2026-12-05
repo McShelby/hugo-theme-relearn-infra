@@ -1062,6 +1062,9 @@ options/ordersectionsby/index.xml
 options/relearn.dependencies/index.html
 options/relearn.dependencies/index.print.html
 options/relearn.dependencies/index.xml
+options/search.adapter.identifier/index.html
+options/search.adapter.identifier/index.print.html
+options/search.adapter.identifier/index.xml
 options/search.adapter.params.additionalcontentlanguage/index.html
 options/search.adapter.params.additionalcontentlanguage/index.print.html
 options/search.adapter.params.additionalcontentlanguage/index.xml
@@ -1074,6 +1077,9 @@ options/search.index.disable/index.xml
 options/search.index.json/index.html
 options/search.index.json/index.print.html
 options/search.index.json/index.xml
+options/search.index.template/index.html
+options/search.index.template/index.print.html
+options/search.index.template/index.xml
 options/search.index.url/index.html
 options/search.index.url/index.print.html
 options/search.index.url/index.xml
@@ -1083,6 +1089,9 @@ options/search.page.disable/index.xml
 options/search.page.outputs/index.html
 options/search.page.outputs/index.print.html
 options/search.page.outputs/index.xml
+options/search.page.type/index.html
+options/search.page.type/index.print.html
+options/search.page.type/index.xml
 options/search.page.url/index.html
 options/search.page.url/index.print.html
 options/search.page.url/index.xml
@@ -2109,6 +2118,9 @@ pir/options/ordersectionsby/index.xml
 pir/options/relearn.dependencies/index.html
 pir/options/relearn.dependencies/index.print.html
 pir/options/relearn.dependencies/index.xml
+pir/options/search.adapter.identifier/index.html
+pir/options/search.adapter.identifier/index.print.html
+pir/options/search.adapter.identifier/index.xml
 pir/options/search.adapter.params.additionalcontentlanguage/index.html
 pir/options/search.adapter.params.additionalcontentlanguage/index.print.html
 pir/options/search.adapter.params.additionalcontentlanguage/index.xml
@@ -2118,6 +2130,12 @@ pir/options/search.disable/index.xml
 pir/options/search.index.disable/index.html
 pir/options/search.index.disable/index.print.html
 pir/options/search.index.disable/index.xml
+pir/options/search.index.json/index.html
+pir/options/search.index.json/index.print.html
+pir/options/search.index.json/index.xml
+pir/options/search.index.template/index.html
+pir/options/search.index.template/index.print.html
+pir/options/search.index.template/index.xml
 pir/options/search.index.url/index.html
 pir/options/search.index.url/index.print.html
 pir/options/search.index.url/index.xml
@@ -2127,6 +2145,9 @@ pir/options/search.page.disable/index.xml
 pir/options/search.page.outputs/index.html
 pir/options/search.page.outputs/index.print.html
 pir/options/search.page.outputs/index.xml
+pir/options/search.page.type/index.html
+pir/options/search.page.type/index.print.html
+pir/options/search.page.type/index.xml
 pir/options/search.page.url/index.html
 pir/options/search.page.url/index.print.html
 pir/options/search.page.url/index.xml
