@@ -27,7 +27,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import YAML from 'js-yaml';
+import * as YAML from 'js-yaml';
 import puppeteer from 'puppeteer';
 import { serve } from '../../runner/hugo.js';
 import { resolveThemeDir } from '../../runner/paths.js';

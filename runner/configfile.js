@@ -6,7 +6,7 @@
 import fs from 'fs';
 import path from 'path';
 import * as TOML from 'js-toml';
-import YAML from 'js-yaml';
+import * as YAML from 'js-yaml';
 
 /** The extensions Hugo reads configuration from, in the order it looks for them. */
 export const CONFIG_EXTENSIONS = ['.toml', '.yaml', '.yml', '.json'];
