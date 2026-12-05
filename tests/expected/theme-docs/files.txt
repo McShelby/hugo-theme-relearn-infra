@@ -157,6 +157,7 @@ configuration/publishing/storedinformation/index.xml
 configuration/reference/index.html
 configuration/reference/index.print.html
 configuration/reference/index.xml
+configuration/reference/recommended.yaml
 configuration/sidebar/headerfooter/home_button_defaults.png
 configuration/sidebar/headerfooter/home_button_hidden.png
 configuration/sidebar/headerfooter/index.html
@@ -1302,6 +1303,7 @@ pir/configuration/publishing/storedinformation/index.xml
 pir/configuration/reference/index.html
 pir/configuration/reference/index.print.html
 pir/configuration/reference/index.xml
+pir/configuration/reference/recommended.yaml
 pir/configuration/sidebar/headerfooter/home_button_defaults.png
 pir/configuration/sidebar/headerfooter/home_button_hidden.png
 pir/configuration/sidebar/headerfooter/index.html

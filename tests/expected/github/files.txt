@@ -259,6 +259,7 @@ configuration/reference/index.md
 configuration/reference/index.print.html
 configuration/reference/index.source.md
 configuration/reference/index.xml
+configuration/reference/recommended.yaml
 configuration/sidebar/headerfooter/home_button_defaults.png
 configuration/sidebar/headerfooter/home_button_hidden.png
 configuration/sidebar/headerfooter/index.html
@@ -2149,6 +2150,7 @@ pir/configuration/reference/index.md
 pir/configuration/reference/index.print.html
 pir/configuration/reference/index.source.md
 pir/configuration/reference/index.xml
+pir/configuration/reference/recommended.yaml
 pir/configuration/sidebar/headerfooter/home_button_defaults.png
 pir/configuration/sidebar/headerfooter/home_button_hidden.png
 pir/configuration/sidebar/headerfooter/index.html
@@ -3865,9 +3867,9 @@ pir/tags/the-hidden/index.xml
 search/index.html
 search/index.print.html
 searchindex.en.json
-searchindex.en.min.24b1132fa2c839c6b3d49ab98ecc96fdd8c455b07305e348519806e2aa155d18.js
+searchindex.en.min.abfc0e43e604e1e4ac969bbb297c21644b354b775f1e8aa2b9cf43f32787baa6.js
 searchindex.pir.json
-searchindex.pir.min.f6e80c1c8da0c9b448ba6fc7f3e0573390470a55f7be21c1052c6cd0da151cdb.js
+searchindex.pir.min.9b3dc36212d91f3691a266b325bdad9b74397393a7568024ece0373f8cf2d825.js
 shortcodes/attachments/featured.png
 shortcodes/attachments/index.en.files/BachGavotteShort.mp3
 shortcodes/attachments/index.en.files/Carroll_AliceAuPaysDesMerveilles.pdf
