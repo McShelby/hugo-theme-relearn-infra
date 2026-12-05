@@ -11,6 +11,18 @@ import * as YAML from 'js-yaml';
 /** The extensions Hugo reads configuration from, in the order it looks for them. */
 export const CONFIG_EXTENSIONS = ['.toml', '.yaml', '.yml', '.json'];
 
+/**
+ * Parse YAML that holds at most one document. A file of nothing but comments
+ * holds none, which js-yaml's `load` refuses; it is an empty one here.
+ */
+function loadYaml(where, text) {
+  const docs = YAML.loadAll(text);
+  if (docs.length > 1) {
+    throw new Error(`${where}: a configuration file holds one YAML document, not ${docs.length}.`);
+  }
+  return docs[0] || {};
+}
+
 /** Parse one configuration file; an empty file is an empty document. */
 export function loadConfigFile(where) {
   const ext = path.extname(where).toLowerCase();
@@ -20,7 +32,7 @@ export function loadConfigFile(where) {
       return TOML.load(text) || {};
     case '.yaml':
     case '.yml':
-      return YAML.load(text) || {};
+      return loadYaml(where, text);
     case '.json':
       return text.trim() ? JSON.parse(text) : {};
     default:
