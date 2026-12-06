@@ -322,7 +322,7 @@ configuration/sitemanagement/versioning/index.md
 configuration/sitemanagement/versioning/index.print.html
 configuration/sitemanagement/versioning/index.source.md
 configuration/sitemanagement/versioning/index.xml
-css/format-html.min.2f3a2c001c9d9b25ded427261e033fc05e728b1de1dc3ca82a740b4f0056ff16.css
+css/format-html.min.c2c777341f0d83e338d672d053d5cb832eb24deffa7252995bb6b19c07d95d3e.css
 css/format-print.min.399855cd8717a8528995847d29ac0b929dffc2a6c9348485b923a6a76b5d52a1.css
 css/poesie-autumn/corner.svg
 css/poesie-autumn/ground-end.svg
@@ -404,7 +404,7 @@ exampleSite/about/index.html
 exampleSite/about/index.print.html
 exampleSite/categories/index.html
 exampleSite/categories/index.xml
-exampleSite/css/format-html.min.2b38c83b3dd6d9b998ab6660550d4752e1a758a75ba275cd6ddbcf049d9a0fe1.css
+exampleSite/css/format-html.min.ba3f32019ea91fb735cd9bd17074e82c704a597372aff9cc259544c08a91bfc6.css
 exampleSite/css/format-print.min.edbe6132041850fb7f84e4f7eff9b9ea88869fcd1a364df9514c00944133a403.css
 exampleSite/css/search.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css
 exampleSite/css/swagger.min.d436cd0d9f887456ebf53d826539327ce256e4216b8413c3867d884c09993eba.css
