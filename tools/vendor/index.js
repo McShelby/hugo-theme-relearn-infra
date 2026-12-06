@@ -90,15 +90,15 @@ async function assess(c, byComponent) {
     if (!FOLLOWS[c.follows] || purl.type !== 'npm') {
       throw new Refusal(`${DECLARATION}: "${c.name}" follows "${c.follows}", for which no recipe reads an npm version`);
     }
-    const version = await FOLLOWS[c.follows](purl.name);
-    target = releases.find((r) => r.version === version);
+    const range = await FOLLOWS[c.follows](purl.name);
+    target = releases.filter((r) => semver.satisfies(coerced(r.version), range)).at(-1);
     if (!target) {
-      throw new Refusal(`${c.follows} pins ${purl.name} ${version}, which the registry does not list`);
+      throw new Refusal(`${c.follows} pins ${purl.name} ${range}, which the registry does not list`);
     }
-    held = `held by ${c.follows} at ${version}`;
+    held = `held by ${c.follows} at ${range}`;
   } else if (c.range !== undefined) {
     target = releases.filter((r) => semver.satisfies(coerced(r.version), c.range)).at(-1);
-    held = target ? `held by range ${c.range} at ${target.version}` : `held by range ${c.range}`;
+    held = `held by theme at ${c.range}`;
   } else {
     target = newest;
   }

@@ -3,7 +3,7 @@
 //
 // Keyed by the name of the followed component in the declaration. Each recipe
 // is given the npm package of the following component and answers with the
-// version to vendor.
+// range of versions it may take, as the followed component writes it.
 
 import { Refusal } from '../sbom/declaration.js';
 
