@@ -870,7 +870,7 @@ js/d3/d3-selection.min.js
 js/d3/d3-timer.min.js
 js/d3/d3-transition.min.js
 js/d3/d3-zoom.min.js
-js/js-yaml/js-yaml.min.js
+js/js-yaml/js-yaml.umd.min.js
 js/mermaid/mermaid.min.js
 js/search.en.js
 js/search.pir.js
