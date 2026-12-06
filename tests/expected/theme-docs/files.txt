@@ -1018,9 +1018,6 @@ options/link.errorlevel/index.xml
 options/link.externaltarget/index.html
 options/link.externaltarget/index.print.html
 options/link.externaltarget/index.xml
-options/link.underline/index.html
-options/link.underline/index.print.html
-options/link.underline/index.xml
 options/linkeffects/index.html
 options/linkeffects/index.print.html
 options/linkeffects/index.xml
@@ -2075,9 +2072,6 @@ pir/options/link.errorlevel/index.xml
 pir/options/link.externaltarget/index.html
 pir/options/link.externaltarget/index.print.html
 pir/options/link.externaltarget/index.xml
-pir/options/link.underline/index.html
-pir/options/link.underline/index.print.html
-pir/options/link.underline/index.xml
 pir/options/linkeffects/index.html
 pir/options/linkeffects/index.print.html
 pir/options/linkeffects/index.xml
