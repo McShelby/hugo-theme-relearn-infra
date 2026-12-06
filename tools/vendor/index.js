@@ -14,8 +14,9 @@
 // Vendoring refreshes the files a component already has and writes the new
 // `version` and `purl` into the declaration, the one moment the version is
 // known. Which files a component ships stays a choice made by hand: a file new
-// upstream is not picked up, and one the release no longer holds aborts the
-// run with nothing written. The SBOM is left to `npm run sbom:update`.
+// upstream is not picked up, and an update to a release that no longer holds
+// one is announced to be vendored by hand. The SBOM is left to
+// `npm run sbom:update`.
 //
 // The `--outdated` output drives the `vendor-update` workflow in the theme
 // repository: one issue per entry, as the release notes are generated from
@@ -105,6 +106,9 @@ async function assess(c, byComponent) {
 
   const outdated = Boolean(target) && byVersion(target, { version: c.version }) > 0;
   let refusal = outdated ? refusalFor(c, purl, byComponent.get(c.name) || []) : null;
+  if (outdated && !refusal && purl.type === 'npm' && c.source === undefined) {
+    refusal = await layoutRefusal(c, purl, target, byComponent.get(c.name) || []);
+  }
   if (outdated && !refusal && c.source === 'google-fonts') {
     const served = await servedVersion(c.name);
     if (served !== target.version) {
@@ -112,6 +116,17 @@ async function assess(c, byComponent) {
     }
   }
   return { c, purl, releases, newest, target, held, outdated, refusal };
+}
+
+/**
+ * Why a release cannot refresh the vendored files of a component, or null:
+ * the release moved or dropped one of them. That holds until the files are
+ * vendored by hand, so it is written into the issue.
+ */
+async function layoutRefusal(c, purl, target, files) {
+  const available = await packageFiles(purl.name, target.version);
+  const problems = files.map((file) => sourceIn(c, file, available).problem).filter(Boolean);
+  return problems.length ? { text: `has files moved or dropped by ${target.version}: ${problems.join(', ')}`, lasting: true } : null;
 }
 
 /** Components joined by `requires` or `extends`, as a lookup of each to its group's first. */
