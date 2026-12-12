@@ -71,7 +71,8 @@ function built(dir, pattern) {
  * The search page of one language of a built site.
  *
  * Returns a function that searches for a term and returns the hint and the
- * results as they are shown: where each leads to and its excerpt.
+ * results as they are shown: where each leads to and its excerpt. Several terms
+ * are searched for without waiting for the answers in between.
  */
 function searchPage(siteDir, lang) {
   const input = element();
@@ -123,18 +124,20 @@ function searchPage(siteDir, lang) {
 
   return async (term) => {
     list.children = [];
-    hint.innerText = '';
-    input.value = term;
     window.relearn.isSearchInterfaceReady = true;
-    window.relearn.executeInitialSearch();
+    for (const typed of [term].flat()) {
+      input.value = typed;
+      window.relearn.executeInitialSearch();
+    }
     // the results are written before the hint's promise settles, but Orama
     // answers later than Lunr
     for (let i = 0; i < 500 && !hint.innerText; i++) {
       await new Promise((resolve) => setTimeout(resolve, 10));
     }
     assert.ok(hint.innerText, `no answer for "${term}"\n${logged.join('\n')}`);
-    // the results follow the hint in the same turn
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    // the results follow the hint in the same turn, those of another search
+    // shortly after
+    await new Promise((resolve) => setTimeout(resolve, Array.isArray(term) ? 100 : 0));
     assert.deepStrictEqual(logged, [], 'the search wrote to the console');
     return {
       hint: hint.innerText,
@@ -211,6 +214,9 @@ write(siteDir, 'content/en/plain.md', '---\ntitle: Birds\n---\nOne of them is th
 write(siteDir, 'content/en/none.md', `---\ntitle: Walrus\n${relevance(0)}---\nAll about the walrus.\n`);
 write(siteDir, 'content/en/sections.md', ['---', 'title: Vehicles', '---', 'A bicycle, a tram and a truck 🚚🚚🚚.', '## Tram', 'It runs on rails &#xE000; in a city.', '## 2 Bicycles', 'It has pedals.', '## `Truck`', 'It carries goods.', '## Über Ships', 'They float.'].join('\n\n') + '\n');
 
+// a paragraph without a space in it
+write(siteDir, 'content/ja/long.md', `---\ntitle: "4"\n---\n${'鳥が空を飛ぶ。'.repeat(4000)}\n`);
+
 const lunr = buildSite(siteDir, 'site', 'lunr', true);
 
 for (const [lang, { finds }] of Object.entries(languages)) {
@@ -242,8 +248,24 @@ await check('a word like no other finds nothing', async () => {
   assert.deepStrictEqual(answer, { hint: 'none', results: [] });
 });
 
+await check('a long paragraph without spaces is shown without delay', async () => {
+  const search = searchPage(lunr, 'ja');
+  await search('東京');
+  const start = performance.now();
+  const { results } = await search('鳥');
+  const took = Math.round(performance.now() - start);
+  assert.ok(results[0]?.page.endsWith('/long/'), `found ${results.map((r) => r.page).join(', ') || 'nothing'}`);
+  assert.ok(took < 1000, `it took ${took} ms`);
+  // the words next to it, not the whole paragraph
+  assert.ok(results[0].context.length < 20, `it was shown as "${results[0].context}"`);
+});
+
 for (const adapter of ['lunr', 'orama']) {
   const search = adapter == 'lunr' ? english : searchPage(buildSite(siteDir, 'site', adapter, true), 'en');
+
+  await check(`${adapter} lists the results of the latest search only`, async () => {
+    assert.deepStrictEqual(pagesOf(await search(['tram', 'penguin', 'penguin'])), ['plain', 'low']);
+  });
 
   await check(`${adapter} ranks a page by its relevance`, async () => {
     assert.deepStrictEqual(pagesOf(await search('penguin')), ['plain', 'low']);
