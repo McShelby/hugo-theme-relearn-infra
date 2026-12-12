@@ -29,7 +29,7 @@ When deciding where a file goes, ask whether a person installing the theme needs
 ## Running things
 
 ```bash
-npm test                     # checks, SBOM, then the cases; see README.md for flags
+npm test                     # checks, SBOM, search, then the cases; see README.md for flags
 npm run screenshots
 npm run screenshots -- --only=demo,shortcodes/tabs   # the named shots only
 ```

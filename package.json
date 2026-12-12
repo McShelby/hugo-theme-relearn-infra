@@ -7,13 +7,14 @@
     "test-hugo": "tools/test-hugo/index.js"
   },
   "scripts": {
-    "test": "prettier --check . && node tests/checks.js && node tools/sbom/index.js && node tests/golden.js",
-    "test:update": "prettier --write . && node tests/checks.js && node tools/sbom/index.js --update && node tests/golden.js --update",
+    "test": "prettier --check . && node tests/checks.js && node tools/sbom/index.js && node tests/search.js && node tests/golden.js",
+    "test:update": "prettier --write . && node tests/checks.js && node tools/sbom/index.js --update && node tests/search.js && node tests/golden.js --update",
     "format": "prettier --check .",
     "format:update": "prettier --write .",
     "checks": "node tests/checks.js",
     "sbom": "node tools/sbom/index.js",
     "sbom:update": "node tools/sbom/index.js --update",
+    "search": "node tests/search.js",
     "golden": "node tests/golden.js",
     "golden:update": "node tests/golden.js --update",
     "screenshots": "node tools/screenshots/index.js",

@@ -68,6 +68,7 @@ RELEARN_THEME_DIR=/path/to/theme npm test
 | `runner/snapshot.js` | golden-file comparison |
 | `tests/golden.js` | the golden-file CLI |
 | `tests/checks.js` | checks on the runner and on the theme's dependency declaration |
+| `tests/search.js` | checks on what the theme's search finds |
 | `tests/cases/` | what to build, and how deeply to check it |
 | `tests/sites/` | content and configuration, one directory per site |
 | `tests/axes/` | configuration dimensions, one directory per value |
@@ -93,6 +94,7 @@ npm run test:update                       # everything, rewriting what it can
 npm run format                            # the formatting alone
 npm run checks                            # the runner checks alone
 npm run sbom                              # the theme's SBOM alone
+npm run search                            # the search checks alone
 npm run golden                            # the cases alone
 node tests/golden.js --build=minimal      # one case, or one build inside it
 node tests/golden.js --hugo=min           # the theme's declared minimum version
