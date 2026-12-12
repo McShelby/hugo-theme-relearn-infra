@@ -112,7 +112,7 @@ const hero = [
 ];
 
 // Example images some pages of the docs show, written next to the page's
-// `_index.en.md`; twice the pixels, so they stay sharp on high density screens
+// `index.en.md`; twice the pixels, so they stay sharp on high density screens
 const examples = [
   ...[{ file: 'effect-callout-default.png' }, { file: 'effect-callout-light.png', effects: ['callout-light'] }].map(({ file, effects }) => ({
     name: 'shortcodes/callout',
