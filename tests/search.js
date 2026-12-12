@@ -22,6 +22,8 @@ import { resolveThemeDir } from '../runner/paths.js';
 
 const themeDir = resolveThemeDir();
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'relearn-search-'));
+// also if a build fails
+process.on('exit', () => fs.rmSync(tmp, { recursive: true, force: true }));
 const hugo = process.argv.find((a) => a.startsWith('--hugo='))?.slice('--hugo='.length) ?? 'path';
 
 let failed = 0;
@@ -217,6 +219,16 @@ write(siteDir, 'content/en/sections.md', ['---', 'title: Vehicles', '---', 'A bi
 // a paragraph without a space in it
 write(siteDir, 'content/ja/long.md', `---\ntitle: "4"\n---\n${'鳥が空を飛ぶ。'.repeat(4000)}\n`);
 
+// words a search knows only as the end of another one, each with a similar one
+write(siteDir, 'content/de/ending.md', '---\ntitle: "4"\n---\nDer Datenschutz ist wichtig.\n');
+write(siteDir, 'content/de/similar.md', '---\ntitle: "5"\n---\nEin Schatz auf der Insel.\n');
+
+// the base path and the name of the home page belong to no page
+const uglyDir = path.join(tmp, 'ugly');
+write(uglyDir, 'hugo.toml', "baseURL = 'http://localhost/base/'\nuglyURLs = true\n");
+write(uglyDir, 'content/_index.md', '---\ntitle: "1"\n---\n');
+write(uglyDir, 'content/folder/_index.md', '---\ntitle: "2"\n---\n');
+
 const lunr = buildSite(siteDir, 'site', 'lunr', true);
 
 for (const [lang, { finds }] of Object.entries(languages)) {
@@ -246,6 +258,25 @@ await check('a typo finds the word it was meant as, and tells so', async () => {
 await check('a word like no other finds nothing', async () => {
   const answer = await english('zzyzx');
   assert.deepStrictEqual(answer, { hint: 'none', results: [] });
+});
+
+await check('a word found at the end of another one is no typo', async () => {
+  const answer = await searchPage(lunr, 'de')('schutz');
+  assert.deepStrictEqual(pagesOf(answer), ['ending']);
+  assert.ok(answer.hint.startsWith('found'), `it was answered by "${answer.hint}"`);
+});
+
+await check('a pasted key is answered without delay', async () => {
+  const start = performance.now();
+  await english('abcdefghij'.repeat(20));
+  const took = Math.round(performance.now() - start);
+  assert.ok(took < 1000, `it took ${took} ms`);
+});
+
+await check('the base path of a site with uglyURLs is no word of its pages', async () => {
+  const search = searchPage(buildSite(uglyDir, 'ugly', 'lunr', true), 'en');
+  assert.strictEqual((await search('folder')).results.length, 1);
+  assert.deepStrictEqual((await search('base')).results, []);
 });
 
 await check('a long paragraph without spaces is shown without delay', async () => {
@@ -349,8 +380,6 @@ await check('every section a result of the docs leads to exists', async () => {
     }
   }
 });
-
-fs.rmSync(tmp, { recursive: true, force: true });
 
 console.log('');
 console.log(failed ? `${failed} check(s) failed` : 'all checks passed');
