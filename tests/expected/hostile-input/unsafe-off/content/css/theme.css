@@ -3479,7 +3479,7 @@ span.math:has(math[display='block'], .katex-display) {
 
 .searchhint {
   margin-top: 1rem;
-  height: 1.5rem;
+  min-height: 1.5rem;
 }
 
 #R-sidebar .autocomplete-suggestions {
@@ -3499,6 +3499,18 @@ span.math:has(math[display='block'], .katex-display) {
 #R-sidebar .autocomplete-suggestions > .autocomplete-suggestion > .breadcrumbs {
   /* don't show breadcrumbs in sidebar search */
   display: none;
+}
+
+.autocomplete-suggestion.autocomplete-more {
+  /* the way to all results is no result of its own */
+  border-top: 1px solid color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 40%, transparent);
+  font-style: italic;
+}
+
+.autocomplete-suggestion.autocomplete-meant {
+  /* another term to search for is no result of its own */
+  border-bottom: 1px solid color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 40%, transparent);
+  font-style: italic;
 }
 
 #R-searchresults .autocomplete-suggestion {

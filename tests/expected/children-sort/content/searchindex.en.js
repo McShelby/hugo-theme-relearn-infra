@@ -3,6 +3,63 @@ var relearn_searchindex = [
     "breadcrumb": "Children Sort",
     "content": "One listing per documented sort value, over the same four pages. Each block carries the criterion in its class, so the order below a class either matches that criterion or the sort did not happen.\nsort expected order auto, default, weight Bravo, Alpha, Delta, Charlie title Alpha, Bravo, Charlie, Delta date Delta, Charlie, Bravo, Alpha modifieddate Charlie, Delta, Alpha, Bravo publishdate Bravo, Delta, Alpha, Charlie expirydate Alpha, Charlie, Bravo, Delta length Delta, Bravo, Charlie, Alpha auto Bravo Alpha Delta Charlie default Bravo Alpha Delta Charlie weight Bravo Alpha Delta Charlie title Alpha Bravo Charlie Delta date Delta Charlie Bravo Alpha modifieddate Charlie Delta Alpha Bravo publishdate Bravo Delta Alpha Charlie expirydate Alpha Charlie Bravo Delta length Delta Bravo Charlie Alpha nested sort applies to every level it descends into, not only the first. Bravo’s own two children are weighted against their titles, so a level that kept the default order reads Zulu before Alpha.\nAlpha Bravo Alpha Zulu Charlie Delta card A card template is handed the sort it was listed under, so sortprobe can print it back. Reaching that template at all is what shows cardtemplate arrived with it.\nAlpha template=sortprobe sort= Bravo template=sortprobe sort= Charlie template=sortprobe sort= Delta template=sortprobe sort=",
     "description": "One listing per documented sort value, over the same four pages. Each block carries the criterion in its class, so the order below a class either matches that criterion or the sort did not happen.\nsort expected order auto, default, weight Bravo, Alpha, Delta, Charlie title Alpha, Bravo, Charlie, Delta date Delta, Charlie, Bravo, Alpha modifieddate Charlie, Delta, Alpha, Bravo publishdate Bravo, Delta, Alpha, Charlie expirydate Alpha, Charlie, Bravo, Delta length Delta, Bravo, Charlie, Alpha auto Bravo Alpha Delta Charlie default Bravo Alpha Delta Charlie weight Bravo Alpha Delta Charlie title Alpha Bravo Charlie Delta date Delta Charlie Bravo Alpha modifieddate Charlie Delta Alpha Bravo publishdate Bravo Delta Alpha Charlie expirydate Alpha Charlie Bravo Delta length Delta Bravo Charlie Alpha nested sort applies to every level it descends into, not only the first. Bravo’s own two children are weighted against their titles, so a level that kept the default order reads Zulu before Alpha.",
+    "sections": [
+      {
+        "id": "auto",
+        "start": 496,
+        "title": "auto"
+      },
+      {
+        "id": "default",
+        "start": 527,
+        "title": "default"
+      },
+      {
+        "id": "weight",
+        "start": 561,
+        "title": "weight"
+      },
+      {
+        "id": "title",
+        "start": 594,
+        "title": "title"
+      },
+      {
+        "id": "date",
+        "start": 626,
+        "title": "date"
+      },
+      {
+        "id": "modifieddate",
+        "start": 657,
+        "title": "modifieddate"
+      },
+      {
+        "id": "publishdate",
+        "start": 696,
+        "title": "publishdate"
+      },
+      {
+        "id": "expirydate",
+        "start": 734,
+        "title": "expirydate"
+      },
+      {
+        "id": "length",
+        "start": 771,
+        "title": "length"
+      },
+      {
+        "id": "nested",
+        "start": 804,
+        "title": "nested"
+      },
+      {
+        "id": "card",
+        "start": 1038,
+        "title": "card"
+      }
+    ],
     "tags": [],
     "title": "Sorted",
     "uri": "/sorted/index.html"

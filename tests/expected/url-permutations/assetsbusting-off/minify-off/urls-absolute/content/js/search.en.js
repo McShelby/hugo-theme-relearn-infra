@@ -21,6 +21,16 @@
             - insert the list into the closest ancestor of the input matching selectorToInsert
         McShelby/hugo-theme-relearn#1355
             - limit the height of the list to the visible part of the window below it
+        McShelby/hugo-theme-relearn#490
+            - keep the suggestions under the term they were asked for, and show them only while it is still in the box
+            - ask for a term even if one of its beginnings had no suggestions
+            - keep the suggestions of a term named like a member of an object, like "constructor"
+            - ask for suggestions on input as well, for text coming without a key let go of
+            - leave a click with another button or a modifier key to the browser, eg. to open a suggestion in a new tab
+            - keep the term in the box if the chosen suggestion brings no value of its own
+            - don't show suggestions coming in after the box was left
+            - forget the suggestions shown once there are none for the term in the box, so UP and DOWN don't bring them back
+            - add onUpdate, telling that the suggestions shown changed
 
     Copyright (c) 2014 Simon Steinberger / Pixabay
     GitHub: https://github.com/Pixabay/JavaScript-autoComplete
@@ -66,7 +76,8 @@ var autoComplete = (function(){
                 var re = new RegExp("(" + search.split(' ').join('|') + ")", "gi");
                 return '<div class="autocomplete-suggestion" data-val="' + item + '">' + item.replace(re, "<b>$1</b>") + '</div>';
             },
-            onSelect: function(e, term, item){}
+            onSelect: function(e, term, item){},
+            onUpdate: function(term){}
         };
         for (var k in options) { if (options.hasOwnProperty(k)) o[k] = options[k]; }
 
@@ -81,7 +92,8 @@ var autoComplete = (function(){
 
             that.autocompleteAttr = that.getAttribute('autocomplete');
             that.setAttribute('autocomplete', 'off');
-            that.cache = {};
+            // without a prototype, as a term may be named like one of its members
+            that.cache = Object.create(null);
             that.last_val = '';
 
             // the input and its suggestions are a combobox and its list
@@ -97,6 +109,10 @@ var autoComplete = (function(){
                 that.sc.style.display = 'none';
                 that.setAttribute('aria-expanded', 'false');
                 that.removeAttribute('aria-activedescendant');
+            };
+            var clear = function(){
+                that.sc.innerHTML = '';
+                hide();
             };
             var select = function(el){
                 el.className += ' selected';
@@ -177,9 +193,10 @@ var autoComplete = (function(){
             }, that.sc);
 
             live('autocomplete-suggestion', 'mousedown', function(e){
+                if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
                 if (hasClass(this, 'autocomplete-suggestion')) { // else outside click
                     var v = this.getAttribute('data-val');
-                    that.value = v;
+                    if (v !== null) that.value = v;
                     o.onSelect(e, v, this);
                     hide();
                 }
@@ -195,9 +212,11 @@ var autoComplete = (function(){
             };
             addEvent(that, 'blur', that.blurHandler);
 
-            var suggest = function(data){
-                var val = that.value;
+            var suggest = function(data, val){
+                // an answer belongs to the term it was asked for, which may no longer be in the box
+                if (val === undefined) val = that.value;
                 that.cache[val] = data;
+                if (val != that.value || that !== document.activeElement) return;
                 if (data.length && val.length >= o.minChars) {
                     var s = '';
                     for (var i=0;i<data.length;i++) s += o.renderItem(data[i], val);
@@ -212,7 +231,8 @@ var autoComplete = (function(){
                     that.updateSC(0);
                 }
                 else
-                    hide();
+                    clear();
+                o.onUpdate(val);
             }
 
             that.keydownHandler = function(e){
@@ -258,6 +278,8 @@ var autoComplete = (function(){
                         // if no overlay is open, we want to remove the search term and also
                         // want other listeners to recognize it
                         that.value = '';
+                        clear();
+                        o.onUpdate('');
                     }
                 }
                 // enter
@@ -276,23 +298,23 @@ var autoComplete = (function(){
                         if (val != that.last_val) {
                             that.last_val = val;
                             clearTimeout(that.timer);
-                            if (o.cache) {
-                                if (val in that.cache) { suggest(that.cache[val]); return; }
-                                // no requests if previous suggestions were empty
-                                for (var i=1; i<val.length-o.minChars; i++) {
-                                    var part = val.slice(0, val.length-i);
-                                    if (part in that.cache && !that.cache[part].length) { suggest([]); return; }
-                                }
-                            }
-                            that.timer = setTimeout(function(){ o.source(val, suggest) }, o.delay);
+                            // a longer term may find what one of its beginnings didn't, by a similar spelling
+                            if (o.cache && val in that.cache) { suggest(that.cache[val]); return; }
+                            that.timer = setTimeout(function(){ o.source(val, function(data){ suggest(data, val); }) }, o.delay);
                         }
                     } else {
                         that.last_val = val;
-                        hide();
+                        clear();
+                        o.onUpdate(val);
                     }
                 }
             };
             addEvent(that, 'keyup', that.keyupHandler);
+            // text can come without a key let go of: committed by an input method, pasted by mouse or dictated;
+            // only what the reader does, not a value a script sets, like the term of the last search on page load;
+            // a box emptied by a script has no suggestions anymore, though
+            that.inputHandler = function(e){ if (e.isTrusted || !that.value) that.keyupHandler(e); };
+            addEvent(that, 'input', that.inputHandler);
 
             that.focusHandler = function(e){
                 that.last_val = '\n';
@@ -312,6 +334,7 @@ var autoComplete = (function(){
                 removeEvent(that, 'focus', that.focusHandler);
                 removeEvent(that, 'keydown', that.keydownHandler);
                 removeEvent(that, 'keyup', that.keyupHandler);
+                removeEvent(that, 'input', that.inputHandler);
                 if (that.autocompleteAttr)
                     that.setAttribute('autocomplete', that.autocompleteAttr);
                 else
@@ -341,7 +364,7 @@ var autoComplete = (function(){
 ;
 window.relearn = window.relearn || {};
 window.relearn.search = window.relearn.search || {};
-window.relearn.search.config = {"contentLangs":["en"]};
+window.relearn.search.config = {"contentLangs":["en"],"home":"/subdir/"};
 
 ;
 /*
@@ -389,20 +412,378 @@ Each array item needs the following layout:
 ````
 {
     index: string, // optional, id of the page in the search index
+    score: number, // optional, how well the page matches; higher is better, and only comparable between results of the same search
     matches: string[], // optional, array of found terms; will be used to show an excerpt of the content positioned at the term
+    marks: string[], // optional, the words found in the page's title and content, as they are written there; used to mark the words on the pages, and for the excerpt where the term itself isn't found as a word
     page: {
         breadcrumb: string,
         title: string,
         uri: string,
         content: string,
-        tags: string[]
+        tags: string[],
+        sections: { id: string, title: string, start: number }[] // optional, the headings of the page and where they start in the content, counted in characters; used to lead to the best matching one
     }
 }
 ````
+
+## suggest()
+
+Optional. Offers another term if a word of the search term was most likely a typo.
+
+### Parameters
+
+term: string // the search term that was typed in by the user
+
+### Returns
+
+Must return the term to offer, or null.
 */
 
 (function () {
-  let lunrIndex, pagesIndex;
+  // searchSetup holds what a search term runs through: the tokenizer of the
+  // index, all steps of the search, and those for a wildcard term
+  let lunrIndex, pagesIndex, searchSetup;
+
+  // Lunr warns about every function added to a pipeline it doesn't know by a
+  // label, and not every language file registers all of its own
+  function register(fn, label) {
+    if (!fn.label) {
+      lunr.Pipeline.registerFunction(fn, label);
+    }
+    return fn;
+  }
+
+  // languages whose readers often type words without their accents, but whose
+  // language file doesn't fold them in its pipelines before lunr-languages 2.0;
+  // to be removed with that version
+  var foldedLangs = ['es', 'hu', 'it', 'pl', 'pt', 'ro', 'tr'];
+
+  // stands in for the folding a language file lacks: adds a copy without
+  // accents of every word with accents to the index, so a term typed without
+  // them finds the word; the word itself stays, as the stemmer needs its accents
+  // to find its stem; composed again, so scripts that decompose without accents,
+  // like Hangul, come out as they went in
+  function foldAccents(token) {
+    var word = token.toString();
+    var folded = word
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .normalize('NFC')
+      // letters of their own in Unicode, but typed without their mark as well
+      .replace(/ł/g, 'l')
+      .replace(/ı/g, 'i');
+    return folded == word
+      ? token
+      : [
+          token,
+          token.clone(function () {
+            return folded;
+          }),
+        ];
+  }
+
+  // what the file of a language sets up: its letters, its tokenizer and its
+  // steps; lunr.multiLanguage of lunr-languages would only take trimmer,
+  // stopword filter and stemmer by name and drop everything else, so we read
+  // them from the language's own setup and combine the languages ourselves
+  function languageSteps(lang) {
+    var steps = { stopwords: [], index: [], search: [], stemmers: [] };
+    if (lang == 'en') {
+      // English is built into Lunr and has no file of its own
+      steps.letters = '\\w';
+      steps.stopwords.push(lunr.stopWordFilter);
+      steps.stemmers.push(lunr.stemmer);
+      return steps;
+    }
+    var plugin = lunr[lang];
+    steps.letters = plugin.wordCharacters;
+    // languages without spaces between their words, like Japanese
+    steps.tokenizer = typeof plugin.tokenizer == 'function' ? plugin.tokenizer : null;
+    // the plugin sets up a stand-in that only collects what it adds, as a
+    // pipeline of Lunr warns about every function the language file didn't
+    // register, and has no accessor for its functions
+    var collector = function () {
+      var fns = [];
+      return {
+        fns: fns,
+        reset: function () {
+          fns.length = 0;
+        },
+        add: function () {
+          fns.push.apply(fns, arguments);
+        },
+      };
+    };
+    var setup = { pipeline: collector(), searchPipeline: collector() };
+    plugin.call(setup);
+    ['index', 'search'].forEach(function (kind) {
+      var fns = kind == 'index' ? setup.pipeline.fns : setup.searchPipeline.fns;
+      fns.forEach(function (fn, i) {
+        // before it is added to a pipeline, which would warn
+        register(fn, 'relearn-' + lang + '-' + kind + '-' + i);
+        if (fn === plugin.trimmer) {
+          // replaced by the trimmer shared by all content languages
+        } else if (fn === plugin.stopWordFilter) {
+          // filtering what is searched for finds nothing more
+          kind == 'index' && steps.stopwords.push(fn);
+        } else if (fn === plugin.stemmer) {
+          // the search takes the stemmers of the index, as a stem the index
+          // holds can only be found by a stemmed term
+          kind == 'index' && steps.stemmers.push(fn);
+        } else {
+          steps[kind].push(fn);
+        }
+      });
+    });
+    if (foldedLangs.indexOf(lang) >= 0) {
+      if (typeof plugin.accentFold != 'function') {
+        steps.index.push(register(foldAccents, 'relearn-foldAccents'));
+      } else if (steps.index.indexOf(plugin.accentFold) < 0) {
+        // the folding Spanish offers but doesn't use itself goes into both
+        // pipelines, as lunr-languages documents it
+        register(plugin.accentFold, 'relearn-' + lang + '-accentFold');
+        steps.index.push(plugin.accentFold);
+        steps.search.push(plugin.accentFold);
+      }
+    }
+    return steps;
+  }
+
+  // lunr-languages expects every language in Unicode NFC; per word, after the
+  // tokenizer recorded where the word is, so positions keep pointing into the
+  // text as written
+  // Hugo writes an apostrophe as typed into the text as a typographic one,
+  // like in the French "l’élève"; readers type the one of their keyboard
+  var apostrophe = new RegExp(String.fromCharCode(0x2019), 'g');
+  function nfc(token) {
+    return token.update(function (s) {
+      return s.normalize('NFC').replace(apostrophe, "'");
+    });
+  }
+
+  // Lunr lowercases the Turkish "İ" into an "i" with a dot above, which no
+  // one types and which takes a character more, shifting the positions of all
+  // words after it; in Turkish its lowercase is a plain "i", which is what an
+  // "I" lowercases into
+  function plainI(obj) {
+    if (obj == null) {
+      return obj;
+    }
+    if (Array.isArray(obj)) {
+      return obj.map(plainI);
+    }
+    return obj.toString().replace(/İ/g, 'I');
+  }
+
+  function chain(fns, token, i, tokens) {
+    return fns.reduce(function (t, fn) {
+      return t && fn(t, i, tokens);
+    }, token);
+  }
+
+  // the index holds every word as written and as its stem, so a term typed so
+  // far still finds the word, as Lunr doesn't stem wildcard terms
+  function wordAndStem(stemmers, label) {
+    return register(function (token, i, tokens) {
+      var stem = chain(stemmers, token.clone(), i, tokens);
+      return !stem || stem.toString() == token.toString() ? token : [token, stem];
+    }, label);
+  }
+
+  // all stemmers of a search in one function, so a wildcard term can skip the
+  // stemming by leaving out just that one
+  function stemOnly(stemmers, label) {
+    return register(function (token, i, tokens) {
+      return chain(stemmers, token, i, tokens);
+    }, label);
+  }
+
+  // the words of a page's path within the site, without the base path of the
+  // site, the folder of its language or version, and the "index.html" of a
+  // page bundle
+  function pathOf(page) {
+    var uri = page.uri || '';
+    var home = window.relearn.search.config.home || '/';
+    if (uri.indexOf(home) == 0) {
+      uri = uri.slice(home.length);
+    }
+    return uri.replace(/(^|\/)index\.html$|\.html$/, '').replace(/[/._-]+/g, ' ');
+  }
+
+  // the parts of a name written as one word, like "editURL", "Table.sortable"
+  // or "search.adapter.params", each at its position, so a search for its
+  // parts finds it; not those of one or two letters, as in "IDs" or "KaTeX",
+  // which would find every word starting or ending with them
+  var compound = /[._:/]\p{L}|\p{Ll}\p{Lu}|\p{Lu}\p{Lu}\p{Ll}/u;
+  var part = /\p{Lu}+(?=\p{Lu}[\p{Ll}\p{M}])|\p{Lu}?[\p{Ll}\p{M}]+|\p{Lu}+|\p{N}+/gu;
+  function subwords(obj, tokens) {
+    if (obj == null || Array.isArray(obj)) {
+      return [];
+    }
+    var text = obj.toString();
+    var parts = [];
+    tokens.forEach(function (t) {
+      var p = t.metadata && t.metadata.position;
+      if (!p) {
+        return;
+      }
+      var word = text.slice(p[0], p[0] + p[1]);
+      if (!compound.test(word)) {
+        return;
+      }
+      var found = [];
+      for (var m = part.exec(word); m; m = part.exec(word)) {
+        found.push(m);
+      }
+      part.lastIndex = 0;
+      if (found.length < 2) {
+        return;
+      }
+      found.forEach(function (m) {
+        if (m[0].length < 3) {
+          return;
+        }
+        var metadata = Object.assign({}, t.metadata, { position: [p[0] + m.index, m[0].length] });
+        parts.push(new lunr.Token(m[0].toLowerCase(), metadata));
+      });
+    });
+    return parts;
+  }
+
+  // the default tokenizer, plus the words the tokenizers of languages without
+  // spaces between their words find; the same as lunr-languages merges them in
+  // lunr.multi.js; some of these tokenizers, like Hindi's, return plain strings,
+  // which the steps can't change, so they become tokens
+  function mergedTokenizer(tokenizers) {
+    return function (obj, metadata) {
+      obj = plainI(obj);
+      var tokens = lunr.tokenizer(obj, metadata);
+      tokens = tokens.concat(subwords(obj, tokens));
+      if (!tokenizers.length) {
+        return tokens;
+      }
+      var runs = tokens.slice();
+      var seen = Object.create(null);
+      tokens.forEach(function (t) {
+        seen[t.toString()] = true;
+      });
+      // the tokenizers of Japanese and Chinese count positions in the text
+      // without its leading whitespace, like an ideographic space indenting a
+      // paragraph; the default tokenizer and the marks count in the whole text
+      var lead = Array.isArray(obj) || obj == null ? 0 : obj.toString().match(/^\s*/)[0].length;
+      // where the words of the languages are, in the order they start
+      var located = [];
+      tokenizers.forEach(function (tokenizer) {
+        tokenizer(obj, metadata).forEach(function (t) {
+          t = typeof t == 'string' ? new lunr.Token(t, Object.assign({}, metadata)) : t;
+          var p = t.metadata && t.metadata.position;
+          if (p) {
+            if (lead) {
+              p = t.metadata.position = [p[0] + lead, p[1]];
+            }
+            located.push([p[0], p[0] + p[1]]);
+          }
+          if (!seen[t.toString()]) {
+            seen[t.toString()] = true;
+            tokens.push(t);
+          }
+        });
+      });
+      // the default tokenizer takes all text between two spaces as one word,
+      // for Japanese a whole paragraph; where a language's tokenizer finds
+      // other words in it, it stays in the index, but without its position it
+      // gives no mark, which would cover the whole paragraph; a run the
+      // language finds as one word keeps it, as that word was merged into it
+      if (located.length) {
+        located.sort(function (a, b) {
+          return a[0] - b[0];
+        });
+        var next = 0;
+        runs.forEach(function (t) {
+          var p = t.metadata && t.metadata.position;
+          if (!p) {
+            return;
+          }
+          var start = p[0];
+          var end = p[0] + p[1];
+          while (next < located.length && located[next][0] < start) {
+            next++;
+          }
+          var inside = false;
+          for (var i = next; i < located.length && located[i][0] < end; i++) {
+            if (located[i][0] == start && located[i][1] == end) {
+              return;
+            }
+            inside = inside || located[i][1] <= end;
+          }
+          if (inside) {
+            delete t.metadata.position;
+          }
+        });
+      }
+      return tokens;
+    };
+  }
+
+  function setupPipelines(builder, contentLangs, steps) {
+    var langs = contentLangs.join('-');
+    // one trimmer for all content languages, as the trimmer of one language
+    // would cut off the letters of another
+    var trimmer = register(
+      lunr.trimmerSupport.generateTrimmer(
+        steps
+          .map(function (s) {
+            return s.letters;
+          })
+          .join('')
+      ),
+      'relearn-trimmer-' + langs
+    );
+    // the steps of all languages, each only once
+    var all = function (name) {
+      return steps
+        .reduce(function (fns, s) {
+          return fns.concat(s[name]);
+        }, [])
+        .filter(function (fn, i, fns) {
+          return fns.indexOf(fn) == i;
+        });
+    };
+    var stopwords = all('stopwords');
+    var stemmers = all('stemmers');
+    // NFC first, so the trimmer already sees the letters it knows
+    var normalize = register(nfc, 'relearn-nfc');
+    var index = [normalize, trimmer].concat(stopwords, all('index'));
+    // the index keeps every word as written, which only misses the stemming; so
+    // does a wildcard term, as it is a word as typed so far
+    var written = [normalize, trimmer].concat(all('search'));
+    var search = written;
+    if (stemmers.length) {
+      index = index.concat(wordAndStem(stemmers, 'relearn-stemmer-index-' + langs));
+      search = written.concat(stemOnly(stemmers, 'relearn-stemmer-search-' + langs));
+    }
+    builder.pipeline.reset();
+    builder.pipeline.add.apply(builder.pipeline, index);
+    builder.searchPipeline.reset();
+    builder.searchPipeline.add.apply(builder.searchPipeline, search);
+    var wildcard = new lunr.Pipeline();
+    wildcard.add.apply(wildcard, written);
+    // the same for the index and what is searched for, so both split words alike
+    builder.tokenizer = mergedTokenizer(
+      steps
+        .map(function (s) {
+          return s.tokenizer;
+        })
+        .filter(Boolean)
+    );
+    searchSetup = {
+      tokenizer: builder.tokenizer,
+      all: builder.searchPipeline,
+      wildcard: wildcard,
+      // the words the index leaves out
+      stopwords: stopwords,
+    };
+  }
 
   function init() {
     var contentLangs = window.relearn.search.config.contentLangs;
@@ -414,8 +795,11 @@ Each array item needs the following layout:
       pagesIndex = index;
       // Set up Lunr by declaring the fields we use
       // Also provide their boost level for the ranking
+      var steps = contentLangs.map(languageSteps);
       lunrIndex = lunr(function () {
-        this.use(lunr.multiLanguage.apply(null, contentLangs));
+        setupPipelines(this, contentLangs, steps);
+        // where each word is, so a result tells the words as they are written
+        this.metadataWhitelist = ['position'];
         this.ref('index');
         this.field('title', {
           boost: 15,
@@ -426,9 +810,20 @@ Each array item needs the following layout:
         this.field('content', {
           boost: 5,
         });
-
-        this.pipeline.remove(lunr.stemmer);
-        this.searchPipeline.remove(lunr.stemmer);
+        this.field('description', {
+          boost: 5,
+        });
+        // the sections a page is in, by the titles of its breadcrumb and by the
+        // words of its path within the site, like "releasenotes"
+        this.field('breadcrumb', {
+          boost: 10,
+        });
+        this.field('address', {
+          boost: 10,
+          extractor: function (page) {
+            return pathOf(page);
+          },
+        });
 
         // Feed Lunr with each file and let index them
         pagesIndex.forEach(function (page, idx) {
@@ -458,58 +853,325 @@ Each array item needs the following layout:
     }
   }
 
-  function search(term) {
-    function searchPatterns(word) {
-      // for short words high amounts of typos doesn't make sense
-      // for long words we allow less typos because this largely increases search time
-      var typos = [
-        { len: -1, typos: 1 },
-        { len: 60, typos: 2 },
-        { len: 40, typos: 3 },
-        { len: 20, typos: 4 },
-        { len: 16, typos: 3 },
-        { len: 12, typos: 2 },
-        { len: 8, typos: 1 },
-        { len: 4, typos: 0 },
-      ];
-      var patterns = [word + '^100', word + '*^10', '*' + word + '^10'];
-      // typos are only of interest for a word that isn't found as written;
-      // otherwise similar words bury the hits that were asked for
-      if (!lunrIndex.search(patterns.join(' ')).length) {
-        patterns.push(
-          word +
-            '~' +
-            typos.reduce(function (a, c, i) {
-              return word.length < c.len ? c : a;
-            }).typos +
-            '^1'
-        );
-      }
-      return patterns;
-    }
+  // the words a step leaves of a token; a step may change it, add further ones
+  // or drop it
+  function words(pipeline, token) {
+    return pipeline.run([token.clone()]).filter(function (t) {
+      return t && t.toString();
+    });
+  }
 
-    // Find the item in our index corresponding to the Lunr one to have more info
-    // Remove Lunr special search characters: https://lunrjs.com/guides/searching.html
+  // the words of a page the index terms of a result were found at, as they are
+  // written there; the steps may have changed a term into one the page doesn't
+  // hold, like a stem or a word without its accents; tags are indexed as a list,
+  // which Lunr records no positions for; only the index terms related to what
+  // was searched for give marks, all if not told which
+  function marks(page, metadata, related) {
+    // without a prototype, as a word may be named like one of its members
+    var found = Object.create(null);
+    Object.keys(metadata).forEach(function (term) {
+      if (related && !related(term)) {
+        return;
+      }
+      ['title', 'content'].forEach(function (field) {
+        var text = page[field] || '';
+        ((metadata[term][field] || {}).position || []).forEach(function (p) {
+          // a word added by a language's tokenizer may have no position
+          if (!p) {
+            return;
+          }
+          // a position covers everything between two separators, punctuation
+          // around the word included
+          var word = text.slice(p[0], p[0] + p[1]).replace(/^[^\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, '');
+          if (word) {
+            found[word] = true;
+          }
+        });
+      });
+    });
+    return Object.keys(found);
+  }
+
+  function query(clauses) {
+    return lunrIndex.query(function (q) {
+      clauses.forEach(function (c) {
+        q.term(c.term, Object.assign({ usePipeline: false }, c.options));
+      });
+    });
+  }
+
+  // how far apart two words are: letters inserted, deleted or replaced, and
+  // two neighbours swapped, the most common typo, counting as one
+  function distance(a, b) {
+    var d = [];
+    for (var i = 0; i <= a.length; i++) {
+      d[i] = [i];
+    }
+    for (var j = 0; j <= b.length; j++) {
+      d[0][j] = j;
+    }
+    for (i = 1; i <= a.length; i++) {
+      for (j = 1; j <= b.length; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) {
+          d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+        }
+      }
+    }
+    return d[a.length][b.length];
+  }
+
+  // a letter without its accents, so a word typed without them, like the
+  // Turkish "sehir", still starts with the letter of "şehir"
+  function base(letter) {
+    return (letter || '').normalize('NFD').replace(/\p{M}/gu, '');
+  }
+
+  // on how many pages a word of the index is
+  function pagesWith(term) {
+    var fields = lunrIndex.invertedIndex[term] || {};
+    var refs = Object.create(null);
+    Object.keys(fields).forEach(function (field) {
+      if (field != '_index') {
+        Object.keys(fields[field]).forEach(function (ref) {
+          refs[ref] = true;
+        });
+      }
+    });
+    return Object.keys(refs).length;
+  }
+
+  // the word of the index a word found nowhere was most likely meant as: one
+  // typo for a word of four letters, two from eight on; starting with the same
+  // letter, as a typo there is rare and more likely another word; the fewest
+  // typos, and of those the word on the most pages; no word is as long as an
+  // address or a key pasted, for which looking up all spellings takes seconds
+  function correction(word) {
+    var allowed = word.length > 30 ? 0 : word.length >= 8 ? 2 : word.length >= 4 ? 1 : 0;
+    if (!allowed) {
+      return null;
+    }
+    var candidates = lunrIndex.tokenSet.intersect(lunr.TokenSet.fromFuzzyString(word, allowed)).toArray();
+    // two neighbours swapped are one typo, which Lunr counts as two
+    for (var i = 0; i + 1 < word.length; i++) {
+      var swapped = word.slice(0, i) + word[i + 1] + word[i] + word.slice(i + 2);
+      if (lunrIndex.invertedIndex[swapped]) {
+        candidates.push(swapped);
+      }
+    }
+    var best = null;
+    candidates.forEach(function (c) {
+      if (c == word || Math.abs(c.length - word.length) > allowed) {
+        return;
+      }
+      var d = distance(word, c);
+      var swappedFirst = d == 1 && c[0] == word[1] && c[1] == word[0];
+      if (d > allowed || (base(c[0]) != base(word[0]) && !swappedFirst)) {
+        return;
+      }
+      var n = pagesWith(c);
+      if (!best || d < best.d || (d == best.d && (n > best.n || (n == best.n && c < best.c)))) {
+        best = { c: c, d: d, n: n };
+      }
+    });
+    return best && best.c;
+  }
+
+  // the query is built term by term, so Lunr's query syntax has no meaning,
+  // except for a hyphen that separates words; as long as the term as typed, so
+  // the positions are the same
+  function plainTerm(term) {
+    return term.replace(/[*:^~+-]/g, ' ');
+  }
+
+  // a word of a language without spaces between its words, like Japanese, is
+  // the whole run, found by its parts, not by itself
+  var spaceless = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
+
+  // what to search for to find a word; Lunr skips the search pipeline for
+  // wildcard terms, so we run the steps ourselves: the word as written gets all
+  // of them but the stemming, its stem all of them
+  function clausesOf(token) {
+    var written = words(searchSetup.wildcard, token);
+    var texts = written.map(String);
+    var stems = words(searchSetup.all, token).filter(function (stem) {
+      return texts.indexOf(stem.toString()) < 0;
+    });
+    // the word as written first, then other forms of it, then words starting
+    // with it
+    var clauses = written
+      .map(function (word) {
+        return { term: word, options: { boost: 100 } };
+      })
+      .concat(
+        stems.map(function (stem) {
+          return { term: stem, options: { boost: 50 } };
+        }),
+        written.map(function (word) {
+          return { term: word, options: { boost: 10, wildcard: lunr.Query.wildcard.TRAILING } };
+        })
+      );
+    // words ending with it, like "workflow" for "flow", are the costliest to
+    // look up; a run without spaces is split into many words, most of them
+    // short, so these only get them if there is nothing else
+    if (!spaceless.test(texts.join()) || !query(clauses).length) {
+      clauses = clauses.concat(
+        written.map(function (word) {
+          return { term: word, options: { boost: 10, wildcard: lunr.Query.wildcard.LEADING } };
+        })
+      );
+    }
+    return {
+      written: texts,
+      // the word as written and its stems, without the words starting with it
+      exact: texts.concat(stems.map(String)),
+      // the words the index leaves out, like "the" or "how"; searched for, as a
+      // word typed so far may start another one, but neither counted nor taken
+      // for a typo
+      stop: !!texts.length && !!searchSetup.stopwords.length && !chain(searchSetup.stopwords, new lunr.Token(texts[0], {}), 0, []),
+      clauses: clauses,
+    };
+  }
+
+  // a word of the index may be a stem, like the French "elev"; this is the word
+  // as a page writes it, of those the closest to what was typed
+  function writtenAs(term, typed) {
+    var fold = function (s) {
+      return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+    };
+    var found = query([{ term: term, options: {} }])
+      .slice(0, 10)
+      .reduce(function (a, result) {
+        return a.concat(
+          marks(pagesIndex[result.ref], result.matchData.metadata, function (t) {
+            return t == term;
+          })
+        );
+      }, []);
+    if (!found.length || found.indexOf(term) >= 0) {
+      return term;
+    }
+    return found.reduce(function (a, w) {
+      return distance(fold(typed), fold(w)) < distance(fold(typed), fold(a)) ? w : a;
+    });
+  }
+
+  // the term with each word found nowhere replaced by the one it was most
+  // likely meant as, or null; the search itself only finds what was typed, so a
+  // wrong guess does no harm
+  function suggest(term) {
+    if (!window.lunr || !lunrIndex) {
+      return null;
+    }
+    var text = plainI(plainTerm(term));
+    // a name written as one word, like "toString", is no typo if its parts are
+    // words of the index
+    var isName = function (token) {
+      var parts = subwords(text, [token]);
+      return (
+        !!parts.length &&
+        parts.every(function (part) {
+          return clausesOf(part).exact.some(function (form) {
+            return lunrIndex.invertedIndex[form];
+          });
+        })
+      );
+    };
+    var suggestion = lunr
+      .tokenizer(text)
+      // from the end on, so a word of another length doesn't move the next one
+      .reverse()
+      .reduce(function (s, token) {
+        var word = clausesOf(token);
+        var typed = word.written[0];
+        if (!typed || word.stop || spaceless.test(typed) || query(word.clauses).length || isName(token)) {
+          return s;
+        }
+        var meant = correction(typed);
+        var start = token.metadata.position[0];
+        return meant ? s.slice(0, start) + writtenAs(meant, typed) + s.slice(start + token.metadata.position[1]) : s;
+      }, term);
+    return suggestion == term ? null : suggestion;
+  }
+
+  function search(term) {
     if (!window.lunr || !lunrIndex) {
       return [];
     }
-    term = term.replace(/[*:^~+-]/g, ' ');
-    var searchTerm = lunr
-      .tokenizer(term)
-      .reduce(function (a, token) {
-        return a.concat(searchPatterns(token.str));
-      }, [])
-      .join(' ');
-    return !searchTerm || !lunrIndex
-      ? []
-      : lunrIndex.search(searchTerm).map(function (result) {
-          return { index: result.ref, matches: [term, ...Object.keys(result.matchData.metadata)], page: pagesIndex[result.ref] };
-        });
+    term = plainTerm(term);
+    var groups = searchSetup.tokenizer(term).map(clausesOf);
+    var clauses = groups.reduce(function (a, g) {
+      return a.concat(g.clauses);
+    }, []);
+    if (!clauses.length) {
+      return [];
+    }
+    // a search for several words lists every page holding any of them, so the
+    // pages holding more of them rank higher; the share of the words a page
+    // holds weighs in squared, so a page lacking some drops below the
+    // threshold, unless it matches well otherwise, like by another form of a
+    // word the stemmer doesn't take for the same; words found nowhere don't
+    // count
+    var held = Object.create(null);
+    var counted = 0;
+    groups.forEach(function (g) {
+      if (g.stop) {
+        return;
+      }
+      var found = query(g.clauses);
+      if (!found.length) {
+        return;
+      }
+      counted++;
+      found.forEach(function (r) {
+        held[r.ref] = (held[r.ref] || 0) + 1;
+      });
+    });
+    var results = query(clauses)
+      .map(function (result) {
+        // a page found only by the words starting with a stopword holds none
+        // of the words counted
+        var share = counted ? (held[result.ref] || 0) / counted : 1;
+        return Object.assign({}, result, { score: result.score * share * share, share: share });
+      })
+      .sort(function (a, b) {
+        return b.score - a.score;
+      });
+    // pages matching hardly at all compared to the best one only bury it in a
+    // long list; a short one stays as it is, as the page describing a thing in
+    // detail may name it only once in a long text, like a variant in the list
+    // of all variants, and rank behind the short release notes naming it; but
+    // only pages holding every word fill it up, not those holding some, like
+    // every page of the changelog for "tome changelog"
+    var least = results.length ? results[0].score * 0.2 : 0;
+    results = results.filter(function (result, i) {
+      return (i < 10 && result.share == 1) || result.score >= least;
+    });
+    // the forms searched for
+    var forms = clauses.map(function (c) {
+      return c.term.toString();
+    });
+    var related = function (term) {
+      return forms.some(function (form) {
+        return term.indexOf(form) >= 0;
+      });
+    };
+    return results.map(function (result) {
+      var page = pagesIndex[result.ref];
+      var metadata = result.matchData.metadata;
+      return {
+        index: result.ref,
+        score: result.score,
+        matches: [term, ...Object.keys(metadata)],
+        marks: marks(page, metadata, related),
+        page: page,
+      };
+    });
   }
 
   window.relearn = window.relearn ?? {};
   window.relearn.search = window.relearn.search ?? {};
-  window.relearn.search.adapter = { init, search };
+  window.relearn.search.adapter = { init, search, suggest };
 })();
 
 ;
@@ -522,8 +1184,6 @@ Each array item needs the following layout:
 
 ;
 !function(r,i){"function"==typeof define&&define.amd?define(i):"object"==typeof exports?module.exports=i():i()(r.lunr)}(this,function(){return function(r){r.stemmerSupport={Among:function(r,i,t,e){if(this.toCharArray=function(r){for(var i=r.length,t=new Array(i),e=0;e<i;e++)t[e]=r.charCodeAt(e);return t},!r&&""!=r||!i&&0!=i||!t)throw"Bad Among initialisation: s:"+r+", substring_i: "+i+", result: "+t;this.s_size=r.length,this.s=this.toCharArray(r),this.substring_i=i,this.result=t,this.method=e},SnowballProgram:function(){var r;return{bra:0,ket:0,limit:0,cursor:0,limit_backward:0,setCurrent:function(i){r=i,this.cursor=0,this.limit=i.length,this.limit_backward=0,this.bra=this.cursor,this.ket=this.limit},getCurrent:function(){var i=r;return r=null,i},in_grouping:function(i,t,e){if(this.cursor<this.limit){var s=r.charCodeAt(this.cursor);if(s<=e&&s>=t&&(s-=t,i[s>>3]&1<<(7&s)))return this.cursor++,!0}return!1},in_grouping_b:function(i,t,e){if(this.cursor>this.limit_backward){var s=r.charCodeAt(this.cursor-1);if(s<=e&&s>=t&&(s-=t,i[s>>3]&1<<(7&s)))return this.cursor--,!0}return!1},out_grouping:function(i,t,e){if(this.cursor<this.limit){var s=r.charCodeAt(this.cursor);if(s>e||s<t)return this.cursor++,!0;if(s-=t,!(i[s>>3]&1<<(7&s)))return this.cursor++,!0}return!1},out_grouping_b:function(i,t,e){if(this.cursor>this.limit_backward){var s=r.charCodeAt(this.cursor-1);if(s>e||s<t)return this.cursor--,!0;if(s-=t,!(i[s>>3]&1<<(7&s)))return this.cursor--,!0}return!1},eq_s:function(i,t){if(this.limit-this.cursor<i)return!1;for(var e=0;e<i;e++)if(r.charCodeAt(this.cursor+e)!=t.charCodeAt(e))return!1;return this.cursor+=i,!0},eq_s_b:function(i,t){if(this.cursor-this.limit_backward<i)return!1;for(var e=0;e<i;e++)if(r.charCodeAt(this.cursor-i+e)!=t.charCodeAt(e))return!1;return this.cursor-=i,!0},find_among:function(i,t){for(var e=0,s=t,n=this.cursor,u=this.limit,o=0,a=0,c=!1;;){for(var h=e+(s-e>>1),l=0,f=o<a?o:a,d=i[h],p=f;p<d.s_size;p++){if(n+f==u){l=-1;break}if(l=r.charCodeAt(n+f)-d.s[p])break;f++}if(l<0?(s=h,a=f):(e=h,o=f),s-e<=1){if(e>0||s==e||c)break;c=!0}}for(;;){var d=i[e];if(o>=d.s_size){if(this.cursor=n+d.s_size,!d.method)return d.result;var m=d.method();if(this.cursor=n+d.s_size,m)return d.result}if((e=d.substring_i)<0)return 0}},find_among_b:function(i,t){for(var e=0,s=t,n=this.cursor,u=this.limit_backward,o=0,a=0,c=!1;;){for(var h=e+(s-e>>1),l=0,f=o<a?o:a,d=i[h],p=d.s_size-1-f;p>=0;p--){if(n-f==u){l=-1;break}if(l=r.charCodeAt(n-1-f)-d.s[p])break;f++}if(l<0?(s=h,a=f):(e=h,o=f),s-e<=1){if(e>0||s==e||c)break;c=!0}}for(;;){var d=i[e];if(o>=d.s_size){if(this.cursor=n-d.s_size,!d.method)return d.result;var m=d.method();if(this.cursor=n-d.s_size,m)return d.result}if((e=d.substring_i)<0)return 0}},replace_s:function(i,t,e){var s=e.length-(t-i),n=r.substring(0,i),u=r.substring(t);return r=n+e+u,this.limit+=s,this.cursor>=t?this.cursor+=s:this.cursor>i&&(this.cursor=i),s},slice_check:function(){if(this.bra<0||this.bra>this.ket||this.ket>this.limit||this.limit>r.length)throw"faulty slice operation"},slice_from:function(r){this.slice_check(),this.replace_s(this.bra,this.ket,r)},slice_del:function(){this.slice_from("")},insert:function(r,i,t){var e=this.replace_s(r,i,t);r<=this.bra&&(this.bra+=e),r<=this.ket&&(this.ket+=e)},slice_to:function(){return this.slice_check(),r.substring(this.bra,this.ket)},eq_v_b:function(r){return this.eq_s_b(r.length,r)}}},addQueryParserWildcardNormalizer:function(r,i){if(r.Index&&r.Index.prototype&&r.Index.prototype.query&&r.QueryParser&&r.QueryParser.parseTerm&&r.QueryLexer){this.queryParserWildcardNormalizers||(this.queryParserWildcardNormalizers=[]);for(var t=0;t<this.queryParserWildcardNormalizers.length;t++)if(this.queryParserWildcardNormalizers[t].label===i.label)return;if(this.queryParserWildcardNormalizers.push(i),!this.queryParserWildcardNormalizerApplied){var e=this,s=r.Index.prototype.query,n=r.QueryParser.parseTerm;r.Index.prototype.query=function(r){var i=this;return s.call(this,function(t){return t._lunrLanguagesSearchPipeline=i.pipeline,r.call(this,t)})},r.QueryParser.parseTerm=function(i){var t=i.consumeLexeme;i.consumeLexeme=function(){var s=t.call(i);return s&&s.type===r.QueryLexer.TERM&&-1!==s.str.indexOf("*")?{type:s.type,str:e.applyQueryParserWildcardNormalizers(s.str,i.query),start:s.start,end:s.end}:s};try{return n(i)}finally{i.consumeLexeme=t}},this.queryParserWildcardNormalizerApplied=!0}}},applyQueryParserWildcardNormalizers:function(r,i){for(var t=this.queryParserWildcardNormalizers||[],e=i&&i._lunrLanguagesSearchPipeline,s=0;s<t.length;s++)e&&!this.pipelineContainsFunction(e,t[s].pipelineFunctionLabel)||(r=t[s](r));return r},pipelineContainsFunction:function(r,i){if(!i)return!0;if(!r._stack)return!1;for(var t=0;t<r._stack.length;t++)if(r._stack[t].label===i)return!0;return!1}},r.trimmerSupport={generateTrimmer:function(r){var i=r+"0-9",t=new RegExp("^[^"+i+"]+"),e=new RegExp("[^"+i+"]+$");return function(r){return"function"==typeof r.update?r.update(function(r){return r.replace(t,"").replace(e,"")}):r.replace(t,"").replace(e,"")}}}}});
-;
-!function(e,t){"function"==typeof define&&define.amd?define(t):"object"==typeof exports?module.exports=t():t()(e.lunr)}(this,function(){return function(e){e.multiLanguage=function(){for(var t=Array.prototype.slice.call(arguments),r=t.join("-"),i="",n=[],o=[],s=[],p="2"==e.version[0],u=e.tokenizer,h=0;h<t.length;++h)"en"==t[h]?(i+="\\w",n.unshift(e.stopWordFilter),n.push(e.stemmer),o.push(e.stemmer)):(i+=e[t[h]].wordCharacters,e[t[h]].stopWordFilter&&n.unshift(e[t[h]].stopWordFilter),e[t[h]].stemmer&&(n.push(e[t[h]].stemmer),o.push(e[t[h]].stemmer)),e[t[h]].tokenizer&&s.push(e[t[h]].tokenizer));var l=e.trimmerSupport.generateTrimmer(i);if(e.Pipeline.registerFunction(l,"lunr-multi-trimmer-"+r),n.unshift(l),s.length>0){var a=function(e,t){for(var r=u(e,t),i={},n=0;n<r.length;n++)i[r[n].toString()]=!0;for(var n=0;n<s.length;n++)for(var o=s[n](e,t),p=0;p<o.length;p++){var h=o[p],l=h.toString();i[l]||(i[l]=!0,r.push(h))}return r};e.tokenizer.registerFunction&&e.tokenizer.registerFunction(a,"lunr-multi-tokenizer-"+r)}return function(){this.pipeline.reset(),this.pipeline.add.apply(this.pipeline,n),a&&(p?this.tokenizer=a:(e.tokenizer&&(e.tokenizer=a),this.tokenizerFn&&(this.tokenizerFn=a))),this.searchPipeline&&(this.searchPipeline.reset(),this.searchPipeline.add.apply(this.searchPipeline,o))}}}});
 ;
 /*!
  * Lunr languages, `English` language
@@ -545,6 +1205,47 @@ Each array item needs the following layout:
 
   function escapeRegex(string) {
     return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  // of two words starting alike, a regex takes the one it is given first
+  function longestFirst(words) {
+    return words.slice().sort(function (a, b) {
+      return b.length - a.length;
+    });
+  }
+
+  // the words all results were found at, for marking them on the pages; the
+  // engine may have found a word by another form than the one typed; a word
+  // holding one of the words typed is marked by that already
+  function rememberMarks(value, results) {
+    if (!window.relearn.setSearchMarks) {
+      return false;
+    }
+    // split like the page splits them for marking
+    var typed = value
+      .toLowerCase()
+      .split(' ')
+      .filter(function (word) {
+        return word.trim() != '';
+      });
+    // once each, but as written, as lowercasing may change a letter into ones
+    // a match ignoring case doesn't take for it, like the Turkish "İ"
+    // without a prototype, as a word may be named like one of its members
+    var marks = Object.create(null);
+    results.forEach(function (item) {
+      (item.marks || []).forEach(function (mark) {
+        var key = mark.toLowerCase();
+        if (
+          !(key in marks) &&
+          !typed.some(function (word) {
+            return key.indexOf(word) >= 0;
+          })
+        ) {
+          marks[key] = mark;
+        }
+      });
+    });
+    return window.relearn.setSearchMarks(value, Object.values(marks));
   }
 
   // the searchinput of the dedicated search page; its form may be copied into
@@ -598,7 +1299,6 @@ Each array item needs the following layout:
       return;
     }
     var value = input.value;
-    executeSearch(value);
 
     // add a new entry to the history after the user
     // changed the term; this does not reload the page
@@ -609,16 +1309,21 @@ Each array item needs the following layout:
       var state = window.history.state || {};
       state = Object.assign({}, typeof state === 'object' ? state : {});
       url.searchParams.set('search-by', value);
-      state.search = url.toString();
       // with normal pages, this is handled by the 'pagehide' event, but this
       // doesn't fire in case of pushState, so we have to do the same thing
       // here, too; we only need a simplified version of transferScrollToHistory
-      // as the scroll position can be directly taken from the content element
+      // as the scroll position can be directly taken from the content element;
+      // it belongs to the entry we leave, not to the new one
       state.contentScrollTop = +elc.scrollTop;
+      window.history.replaceState(state, '');
+      delete state.contentScrollTop;
+      state.search = url.toString();
       var scrollPositionKey = window.relearn.absBaseUri + '/scroll-position/' + document.querySelector('body').dataset.origin;
       window.history.pushState(state, '', url);
       window.sessionStorage.removeItem(scrollPositionKey);
     }
+
+    executeSearch(value);
   };
 
   function executeHistorySearch(event) {
@@ -628,40 +1333,148 @@ Each array item needs the following layout:
       state = Object.assign({}, typeof state === 'object' ? state : {});
       if (state.search) {
         var url = new URL(state.search);
-        if (url.searchParams.has('search-by')) {
-          var search = url.searchParams.get('search-by');
+        // the search page may have been opened without a term
+        var search = url.searchParams.get('search-by') || '';
 
-          // we have to insert the old search term into the inputs
-          var inputs = document.querySelectorAll('input.search-by');
-          inputs.forEach(function (e) {
-            e.value = search;
-            e.dispatchEvent(new Event('input'));
-          });
+        // we have to insert the old search term into the inputs
+        var inputs = document.querySelectorAll('input.search-by');
+        inputs.forEach(function (e) {
+          e.value = search;
+          e.dispatchEvent(new Event('input'));
+        });
 
-          // recreate the last search results and eventually
-          // restore the previous scrolling position
-          executeSearch(search);
-        }
+        // recreate the last search results and eventually
+        // restore the previous scrolling position
+        executeSearch(search);
       }
     }
   }
 
+  // the section of a page that matches best, as `id` and `text`; without an
+  // `id`, it is the page itself, with the content before its first section
+  function bestSection(item) {
+    var page = item.page;
+    var content = page.content || '';
+    var words = ((item.matches || [])[0] || '').split(/\s+/).filter(Boolean);
+    if (!page.sections || !page.sections.length || !words.length) {
+      return null;
+    }
+    var starting = function (words) {
+      return new RegExp('(?<![\\p{L}\\p{M}\\p{N}])(?:' + longestFirst(words).map(escapeRegex).join('|') + ')', 'giu');
+    };
+    // one regex per word typed; the ones the page doesn't hold as typed were
+    // found by another form, so the words found stand in for them
+    var missing = false;
+    var res = words.reduce(function (res, word) {
+      var re = starting([word]);
+      var held = (page.title + ' ' + content).search(re) >= 0;
+      missing = missing || !held;
+      return held ? res.concat(re) : res;
+    }, []);
+    if (missing && item.marks && item.marks.length) {
+      res.push(starting(item.marks));
+    }
+    if (!res.length) {
+      return null;
+    }
+    // the index counts characters, a string of JavaScript counts those beyond
+    // the basic plane, like emojis, twice
+    var chars = /[\uD800-\uDFFF]/.test(content) ? Array.from(content) : null;
+    var text = function (start, end) {
+      return chars ? chars.slice(start, end).join('') : content.slice(start, end);
+    };
+    var count = function (re, s) {
+      return (s.match(re) || []).length;
+    };
+    var best = null;
+    [{ title: page.title, start: 0 }].concat(page.sections).forEach(function (section, i, all) {
+      var body = text(section.start, i + 1 < all.length ? all[i + 1].start : undefined);
+      var inTitle = 0;
+      var score = res.reduce(function (score, re) {
+        var titled = count(re, section.title);
+        inTitle += titled;
+        // a section doesn't need to repeat what the title of its page says
+        return score + (titled ? 10 : count(re, page.title) ? 8 : 0) + Math.min(count(re, body), 5) / 2;
+      }, 0);
+      // a title of nothing but the words is what was asked for
+      score += (5 * Math.min(inTitle, res.length)) / Math.max(section.title.split(/\s+/).length, res.length);
+      if (!best || score > best.score) {
+        best = { id: section.id, text: body, score: score };
+      }
+    });
+    return best;
+  }
+
+  // splits a text into its words, also in languages without spaces between them
+  var segmenter = new Intl.Segmenter(undefined, { granularity: 'word' });
+
+  // the content around the words found, or nothing if none of them is in there
+  function excerpt(item, content) {
+    // the index template of a site may leave it out
+    content = content || '';
+    var matches = item.matches || [];
+    var marks = item.marks || [];
+    var find = function (words, bordered) {
+      words = words.filter(Boolean);
+      if (!words.length) {
+        return null;
+      }
+      var pattern = '(?:' + longestFirst(words).map(escapeRegex).join('|') + ')';
+      if (bordered) {
+        // each as a word of its own; \b only knows the letters of English, so the
+        // letters of all scripts are looked at instead
+        pattern = '(?<![\\p{L}\\p{M}\\p{N}])' + pattern + '(?![\\p{L}\\p{M}\\p{N}])';
+      }
+      return content.match(new RegExp(pattern, 'iu'));
+    };
+    // the term as typed first, so a term of several words is shown where they
+    // stand together, then the words as they are written in the content; languages
+    // without spaces between their words have no border to a word; the further
+    // matches come last, as they may be forms of a word only the engine knows, or
+    // a whole paragraph without spaces
+    var typed = matches.slice(0, 1);
+    var match = find(typed, true) || find(marks, true) || find(marks, false) || find(matches.slice(1), true) || find(typed, false);
+    if (!match) {
+      return '';
+    }
+    // two words to each side of it; only the text nearby is split into words
+    var numContextWords = 2;
+    var reach = 100;
+    var start = match.index;
+    var end = start + match[0].length;
+    var from = Math.max(start - reach, 0);
+    Array.from(segmenter.segment(content.slice(from, start)))
+      .filter(function (segment) {
+        return segment.isWordLike;
+      })
+      .slice(-numContextWords)
+      .slice(0, 1)
+      .forEach(function (segment) {
+        start = from + segment.index;
+      });
+    Array.from(segmenter.segment(content.slice(end, end + reach)))
+      .filter(function (segment) {
+        return segment.isWordLike;
+      })
+      .slice(0, numContextWords)
+      .slice(-1)
+      .forEach(function (segment) {
+        end += segment.index + segment.segment.length;
+      });
+    return content.slice(start, end).replace(/\s+/g, ' ');
+  }
+
   function renderItem(item) {
     var page = item.page;
-    var context = [];
-    if (item.matches && item.matches.length) {
-      var numContextWords = 2;
-      var contextPattern = '(?:\\S+ +){0,' + numContextWords + '}\\S*\\b(?:' + escapeRegex(item.matches[0]) + ')\\b\\S*(?: +\\S+){0,' + numContextWords + '}';
-      context = page.content.match(new RegExp(contextPattern, 'i'));
-      if (!context) {
-        item.matches.shift();
-        var contextPattern = '(?:\\S+ +){0,' + numContextWords + '}\\S*\\b(?:' + item.matches.map(escapeRegex).join('|') + ')\\b\\S*(?: +\\S+){0,' + numContextWords + '}';
-        context = page.content.match(new RegExp(contextPattern, 'i'));
-      }
-    }
+    var section = bestSection(item);
+    // the excerpt is taken from where the result leads to, if the words are there
+    var contents = section ? [section.text, page.content] : [page.content];
+    var context = contents.reduce(function (context, content) {
+      return context || excerpt(item, content);
+    }, '');
     var divsuggestion = document.createElement('a');
     divsuggestion.className = 'autocomplete-suggestion';
-    divsuggestion.setAttribute('href', window.relearn.relBaseUri + page.uri);
+    divsuggestion.setAttribute('href', window.relearn.relBaseUri + page.uri + (section && section.id ? '#' + section.id : ''));
     var divlink = document.createElement('span');
     divlink.className = 'link';
     divlink.innerText = page.title;
@@ -681,7 +1494,7 @@ Each array item needs the following layout:
     if (context) {
       var divcontext = document.createElement('div');
       divcontext.className = 'context';
-      divcontext.innerText = context || '';
+      divcontext.innerText = context;
       divsuggestion.appendChild(divcontext);
     }
     return divsuggestion;
@@ -698,6 +1511,59 @@ Each array item needs the following layout:
     });
   }
 
+  // what a search found
+  function resultHint(value, results) {
+    if (!results.length) {
+      return resolvePlaceholders(window.T_No_results_found, [value]);
+    }
+    return resolvePlaceholders(window.T_N_results_found, [value, results.length]);
+  }
+
+  // the term a typo was most likely meant as, if the adapter knows; it is only
+  // offered, as the reader may have meant what was typed
+  function suggestionFor(value) {
+    var adapter = window.relearn.search.adapter;
+    return (adapter.suggest && adapter.suggest(value)) || null;
+  }
+
+  function renderSuggestion(suggestion, url) {
+    var link = document.createElement('a');
+    if (url) {
+      url = new URL(url);
+      url.searchParams.set('search-by', suggestion);
+      link.setAttribute('href', url.toString());
+    }
+    link.innerText = resolvePlaceholders(window.T_Did_you_mean, [suggestion]);
+    return link;
+  }
+
+  // a search box suggests the best pages only, and leads to the search page
+  // for all of them
+  var maxSuggestions = 10;
+
+  // Chinese, Japanese and Korean write many words with two characters, other
+  // scripts need a third letter before suggestions make sense
+  var shortWords = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+  function tooShort(term) {
+    return term.trim().length < (shortWords.test(term) ? 2 : 3);
+  }
+
+  function renderMore(item) {
+    var more = document.createElement('a');
+    more.className = 'autocomplete-suggestion autocomplete-more';
+    more.setAttribute('href', item.href);
+    more.innerText = item.text;
+    return more;
+  }
+
+  // chosen, it is searched for in the box
+  function renderMeant(item) {
+    var meant = renderSuggestion(item.meant, item.page);
+    meant.className = 'autocomplete-suggestion autocomplete-meant';
+    meant.setAttribute('data-search-by', item.meant);
+    return meant;
+  }
+
   // how many suggestions there are is told without having to look at them
   function initStatus(list) {
     var status = document.createElement('div');
@@ -707,7 +1573,11 @@ Each array item needs the following layout:
     return status;
   }
 
+  // how many searches were started on the search page
+  var searches = 0;
+
   function executeSearch(value) {
+    var current = ++searches;
     var input = getSearchinput();
 
     var results = document.querySelector('#R-searchresults');
@@ -728,16 +1598,33 @@ Each array item needs the following layout:
       requestSearchEngine();
       await searchEngineReady;
       var a = await window.relearn.search.adapter.search(value);
+      if (current != searches) {
+        // a newer search lists its own results
+        return;
+      }
+      if (value.length) {
+        hint.innerText = resultHint(value, a);
+        var suggestion = suggestionFor(value);
+        if (suggestion) {
+          hint.innerText += ' – ';
+          hint.appendChild(renderSuggestion(suggestion, window.location));
+        }
+      }
       if (a.length) {
-        hint.innerText = resolvePlaceholders(window.T_N_results_found, [value, a.length]);
         a.forEach(function (item) {
           results.appendChild(renderItem(item));
         });
-        window.relearn.markSearch();
-      } else if (value.length) {
-        hint.innerText = resolvePlaceholders(window.T_No_results_found, [value]);
+        // new marks mark the page again, the results included
+        if (!rememberMarks(value, a)) {
+          window.relearn.markSearch();
+        }
       }
-      input.focus();
+      // the index may take a while, and the reader may be typing elsewhere by
+      // now, like in the search box of the menu
+      var active = document.activeElement;
+      if (!active || active.form == input.form || !active.matches('input, textarea, select')) {
+        input.focus();
+      }
 
       // if we are initiating search because of a browser history
       // operation, we have to restore the scrolling postion the
@@ -775,28 +1662,63 @@ Each array item needs the following layout:
       // has its head start while the term is still typed
       box.addEventListener('focus', requestSearchEngine, { once: true });
       var status = null;
+      // what was found for each term, as the box keeps the suggestions of a term
+      // typed before; without a prototype, as a term may be named like one of
+      // its members
+      var hints = Object.create(null);
+      // the search page the box leads to, if there is one
+      var page = box.form && box.form.getAttribute('action') ? box.form.action : null;
       new autoComplete({
         /* selector for the search box element */
         selectorToInsert: 'search:has(.searchbox)',
         selector: box,
+        minChars: 2,
         /* source is the callback to perform the search */
         source: async function (term, response) {
+          if (tooShort(term)) {
+            response([]);
+            return;
+          }
           requestSearchEngine();
           await searchEngineReady;
           let a = await window.relearn.search.adapter.search(term);
-          response(a);
+          hints[term] = resultHint(term, a);
+          var shown = a;
+          if (page && a.length > maxSuggestions) {
+            var url = new URL(page);
+            url.searchParams.set('search-by', term);
+            shown = a.slice(0, maxSuggestions).concat({ more: true, href: url.toString(), text: hints[term] });
+          }
+          var suggestion = suggestionFor(term);
+          if (suggestion) {
+            shown = [{ meant: suggestion, page: page }].concat(shown);
+            hints[term] += ' ' + resolvePlaceholders(window.T_Did_you_mean, [suggestion]);
+          }
+          response(shown);
+          rememberMarks(term, a);
+        },
+        /* onUpdate callback fires when the suggestions of the term in the box are shown, or there are none */
+        onUpdate: function (term) {
           if (status) {
-            status.innerText = resolvePlaceholders(a.length ? window.T_N_results_found : window.T_No_results_found, [term, a.length]);
+            status.innerText = hints[term] || '';
           }
         },
         /* renderItem displays individual search results */
         renderItem: function (item, _term) {
-          return renderItem(item).outerHTML;
+          return (item.meant ? renderMeant(item) : item.more ? renderMore(item) : renderItem(item)).outerHTML;
         },
         /* onSelect callback fires when a search suggestion is chosen */
         onSelect: function (e, term, item) {
-          location.href = item.getAttribute('href');
           e.preventDefault();
+          var meant = item.getAttribute('data-search-by');
+          if (meant) {
+            box.value = meant;
+            box.dispatchEvent(new Event('input'));
+            // once the list of the term typed is closed
+            setTimeout(box.focusHandler, 50, {});
+            return;
+          }
+          location.href = item.getAttribute('href');
         },
       });
       if (box.sc) {
