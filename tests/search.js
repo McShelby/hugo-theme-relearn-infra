@@ -210,12 +210,17 @@ for (const [lang, { heading, text }] of Object.entries(languages)) {
   write(siteDir, `content/${lang}/page.md`, `---\ntitle: "2"\n---\n${filler}\n\n## ${heading}\n\n${text}\n`);
   write(siteDir, `content/${lang}/other.md`, `---\ntitle: "3"\n---\n${filler}\n`);
 }
+// all sections are left out, unless one tells otherwise
+config += "[[cascade]]\n[cascade.target]\nkind = 'section'\n[cascade.params.search]\nexclude = true\n";
 write(siteDir, 'hugo.toml', config);
 
-const relevance = (value) => `params:\n  search:\n    relevance: ${value}\n`;
-write(siteDir, 'content/en/low.md', `---\ntitle: Penguin\n${relevance(0.01)}---\nAll about the penguin.\n`);
+const exclude = (value) => `params:\n  search:\n    exclude: ${value}\n`;
+write(siteDir, 'content/en/titled.md', '---\ntitle: Penguin\n---\nAll about the penguin.\n');
 write(siteDir, 'content/en/plain.md', '---\ntitle: Birds\n---\nOne of them is the penguin.\n');
-write(siteDir, 'content/en/none.md', `---\ntitle: Walrus\n${relevance(0)}---\nAll about the walrus.\n`);
+write(siteDir, 'content/en/excluded.md', `---\ntitle: Walrus\n${exclude(true)}---\nAll about the walrus.\n`);
+write(siteDir, 'content/en/section/_index.md', '---\ntitle: Walruses\n---\nAll about the walrus.\n');
+write(siteDir, 'content/en/section/page.md', '---\ntitle: Seal\n---\nNo walrus.\n');
+write(siteDir, 'content/en/kept/_index.md', `---\ntitle: Mammals\n${exclude(false)}---\nThe walrus is one.\n`);
 write(siteDir, 'content/en/sections.md', ['---', 'title: Vehicles', '---', 'A bicycle, a tram and a truck 🚚🚚🚚.', '## Tram', 'It runs on rails &#xE000; in a city.', '## 2 Bicycles', 'It has pedals.', '## `Truck`', 'It carries goods.', '## Über Ships', 'They float.'].join('\n\n') + '\n');
 
 // a paragraph without a space in it
@@ -322,15 +327,16 @@ for (const adapter of ['lunr', 'orama']) {
   const search = adapter == 'lunr' ? english : searchPage(buildSite(siteDir, 'site', adapter, true), 'en');
 
   await check(`${adapter} lists the results of the latest search only`, async () => {
-    assert.deepStrictEqual(pagesOf(await search(['tram', 'penguin', 'penguin'])), ['plain', 'low']);
+    assert.deepStrictEqual(pagesOf(await search(['tram', 'penguin', 'penguin'])), ['titled', 'plain']);
   });
 
-  await check(`${adapter} ranks a page by its relevance`, async () => {
-    assert.deepStrictEqual(pagesOf(await search('penguin')), ['plain', 'low']);
+  await check(`${adapter} ranks a page with the word in its title first`, async () => {
+    assert.deepStrictEqual(pagesOf(await search('penguin')), ['titled', 'plain']);
   });
 
-  await check(`${adapter} leaves out a page of no relevance`, async () => {
-    assert.ok(!pagesOf(await search('walrus')).includes('none'));
+  await check(`${adapter} leaves out excluded pages`, async () => {
+    const pages = (await search('walrus')).results.map((r) => r.page.replace(/^\/en\//, '')).sort();
+    assert.deepStrictEqual(pages, ['kept/', 'section/page/']);
   });
 
   await check(`${adapter} leads to the section that matches best`, async () => {
@@ -369,14 +375,13 @@ const docs = {
   'math': ['shortcodes/math/'],
   'image effects': ['authoring/linking/imageeffects/', 'configuration/customization/imageeffects/'],
   'multilingual': ['configuration/sitemanagement/multilingual/'],
-  // the release notes rank low on purpose, unless asked for by their section
   'releasenotes': ['introduction/releasenotes/'],
   'badge': ['shortcodes/badge/'],
   'openapi': ['shortcodes/openapi/'],
   'quickstart': ['introduction/quickstart/'],
   'topbar': ['configuration/customization/topbar/'],
   'dark mode': ['configuration/branding/colors/'],
-  'print': ['configuration/sitemanagement/outputformats/'],
+  'print output': ['configuration/sitemanagement/outputformats/'],
   'favicon': ['configuration/branding/logo/'],
   'link effects': ['authoring/linking/linkeffects/', 'configuration/customization/linkeffects/'],
   'include': ['shortcodes/include/'],
