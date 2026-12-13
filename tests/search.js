@@ -116,7 +116,7 @@ function searchPage(siteDir, lang) {
     },
     T_No_results_found: 'none',
     T_N_results_found: 'found {1}',
-    T_Corrected_results_found: 'corrected to {2}',
+    T_Did_you_mean: '{0}',
     relearn: { relBasePath: '.', relBaseUri: '', absBaseUri: '', markSearch() {} },
   };
   window.window = window;
@@ -126,6 +126,7 @@ function searchPage(siteDir, lang) {
 
   return async (term) => {
     list.children = [];
+    hint.children = [];
     window.relearn.isSearchInterfaceReady = true;
     for (const typed of [term].flat()) {
       input.value = typed;
@@ -142,7 +143,8 @@ function searchPage(siteDir, lang) {
     await new Promise((resolve) => setTimeout(resolve, Array.isArray(term) ? 100 : 0));
     assert.deepStrictEqual(logged, [], 'the search wrote to the console');
     return {
-      hint: hint.innerText,
+      hint: hint.innerText.replace(/ – $/, ''),
+      suggestion: hint.children[0]?.innerText,
       results: list.children.map((a) => ({
         page: a.attributes.href.split('#')[0].replace(/index\.html$/, ''),
         section: a.attributes.href.split('#')[1] ?? '',
@@ -256,33 +258,39 @@ const pagesOf = ({ results }) => results.map((r) => r.page.replace(/^.*\/(?=[^/]
 
 const english = searchPage(lunr, 'en');
 
-await check('a typo finds the word it was meant as, and tells so', async () => {
-  const answer = await english('pengiun');
-  assert.deepStrictEqual(pagesOf(answer), ['plain', 'low']);
-  assert.strictEqual(answer.hint, 'corrected to penguin');
+await check('a typo suggests the word it was meant as', async () => {
+  assert.deepStrictEqual(await english('pengiun'), { hint: 'none', suggestion: 'penguin', results: [] });
+  const answer = await english('pengiun tram');
+  assert.ok(answer.results.length, 'the other word found nothing');
+  assert.strictEqual(answer.suggestion, 'penguin tram');
+  assert.strictEqual((await english('penguin')).suggestion, undefined);
 });
 
 await check('a word like no other finds nothing', async () => {
   const answer = await english('zzyzx');
-  assert.deepStrictEqual(answer, { hint: 'none', results: [] });
+  assert.deepStrictEqual(answer, { hint: 'none', suggestion: undefined, results: [] });
 });
 
 await check('a word found at the end of another one is no typo', async () => {
   const answer = await searchPage(lunr, 'de')('schutz');
   assert.deepStrictEqual(pagesOf(answer), ['ending']);
-  assert.ok(answer.hint.startsWith('found'), `it was answered by "${answer.hint}"`);
+  assert.strictEqual(answer.suggestion, undefined);
+});
+
+await check('the pieces of a short name are no words', async () => {
+  assert.deepStrictEqual((await english('IDs')).results, []);
 });
 
 await check('a name written as one word is searched for by its parts', async () => {
   const answer = await english('toString');
   assert.deepStrictEqual(pagesOf(answer), ['string']);
-  assert.ok(answer.hint.startsWith('found'), `it was answered by "${answer.hint}"`);
+  assert.strictEqual(answer.suggestion, undefined);
 });
 
-await check('a correction keeps the other words as typed', async () => {
+await check('a suggestion keeps the other words as typed', async () => {
   const search = searchPage(lunr, 'tr');
-  assert.strictEqual((await search('İzmir merkzei')).hint, 'corrected to İzmir merkezi');
-  assert.strictEqual((await search('İzmri merkezi')).hint, 'corrected to İzmir merkezi');
+  assert.strictEqual((await search('İzmir merkzei')).suggestion, 'İzmir merkezi');
+  assert.strictEqual((await search('İzmri merkezi')).suggestion, 'İzmir merkezi');
 });
 
 await check('a pasted key is answered without delay', async () => {
