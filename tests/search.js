@@ -223,6 +223,13 @@ write(siteDir, 'content/ja/long.md', `---\ntitle: "4"\n---\n${'鳥が空を飛�
 write(siteDir, 'content/de/ending.md', '---\ntitle: "4"\n---\nDer Datenschutz ist wichtig.\n');
 write(siteDir, 'content/de/similar.md', '---\ntitle: "5"\n---\nEin Schatz auf der Insel.\n');
 
+// the words of a name written as one, and a word similar to all of it
+write(siteDir, 'content/en/string.md', '---\ntitle: Strings\n---\nA string of pearls.\n');
+write(siteDir, 'content/en/testing.md', '---\ntitle: Testing\n---\nAll about testing.\n');
+
+// a letter that is longer in lowercase, in front of other words
+write(siteDir, 'content/tr/merkez.md', '---\ntitle: "4"\n---\nİzmir merkezi.\n');
+
 // the base path and the name of the home page belong to no page
 const uglyDir = path.join(tmp, 'ugly');
 write(uglyDir, 'hugo.toml', "baseURL = 'http://localhost/base/'\nuglyURLs = true\n");
@@ -264,6 +271,18 @@ await check('a word found at the end of another one is no typo', async () => {
   const answer = await searchPage(lunr, 'de')('schutz');
   assert.deepStrictEqual(pagesOf(answer), ['ending']);
   assert.ok(answer.hint.startsWith('found'), `it was answered by "${answer.hint}"`);
+});
+
+await check('a name written as one word is searched for by its parts', async () => {
+  const answer = await english('toString');
+  assert.deepStrictEqual(pagesOf(answer), ['string']);
+  assert.ok(answer.hint.startsWith('found'), `it was answered by "${answer.hint}"`);
+});
+
+await check('a correction keeps the other words as typed', async () => {
+  const search = searchPage(lunr, 'tr');
+  assert.strictEqual((await search('İzmir merkzei')).hint, 'corrected to İzmir merkezi');
+  assert.strictEqual((await search('İzmri merkezi')).hint, 'corrected to İzmir merkezi');
 });
 
 await check('a pasted key is answered without delay', async () => {
