@@ -11,7 +11,10 @@ section carry the tags `harbor`, `sea` and `drift-ice`:
 - `sea` has no content file at all.
 
 The taxonomy and term pages themselves render their listings through the same
-shortcode, with the defaults below, and are part of this site's output too.
+shortcode and are part of this site's output too. Their front matter, set in
+`tags/_index.md`, orders them differently from the defaults below, which a
+listing by `pageref` keeps, as it ignores the front matter of the page it
+names.
 
 ## A taxonomy page
 

@@ -3,7 +3,7 @@
   <channel>
     <title>Pages</title>
     <link>/index.html</link>
-    <description>One section per kind of question a listing has to answer.&#xA;Text - expressions over strings: the title fields, front matter parameters, the text functions, grouping, ordering, filtering and limit. Dates - the four date fields and a date in front matter, the date functions, and the order the resulting groups fall into. Layout - the tree a listing is taken from, the displays that render it, and the listing shape: columns, headinglevel, description, breadcrumb, axis and pageref. Front matter - parameters set in params.pages and by cascade, and what a call does to them. Terms - taxonomy and term pages, and the titles they are listed by. Legacy - the deprecated children shortcode, and the pages call it names as its replacement. Invalid - every expression and parameter the shortcode refuses, and the warning it refuses it with. Values - values that are not plain text: a missing weight, zero, padding, lists and maps, and numbers and text mixed in one key. Each section’s fixtures are shaped for its own question and stay deliberately plain otherwise, so that a listing that comes out wrong is visible as wrong.</description>
+    <description>One section per kind of question a listing has to answer.&#xA;Text - expressions over strings: the title fields, front matter parameters, the text functions, grouping, ordering, filtering and limit. Dates - the four date fields and a date in front matter, the date functions, and the order the resulting groups fall into. Layout - the tree a listing is taken from, the displays that render it, and the listing shape: columns, headinglevel, description, breadcrumb, axis and pageref. Front matter - parameters set in params.pages and by cascade, and what a call does to them. Terms - taxonomy and term pages, and the titles they are listed by. Ordersectionsby - the order auto follows on a page that sets ordersectionsby. Invalid - every expression and parameter the shortcode refuses, and the warning it refuses it with. Values - values that are not plain text: a missing weight, zero, padding, lists and maps, and numbers and text mixed in one key. Each section’s fixtures are shaped for its own question and stay deliberately plain otherwise, so that a listing that comes out wrong is visible as wrong.</description>
     <generator>Hugo</generator>
     <language>en</language>
     <lastBuildDate>Tue, 14 Sep 2027 00:00:00 +0000</lastBuildDate>
@@ -41,14 +41,14 @@
       <link>/terms/index.html</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>/terms/index.html</guid>
-      <description>Taxonomy and term pages, listed from here by pageref. The pages of the text section carry the tags harbor, sea and drift-ice:&#xA;harbor has a content file titled Harbour and linked as Port, drift-ice has a content file without a title, sea has no content file at all. The taxonomy and term pages themselves render their listings through the same shortcode, with the defaults below, and are part of this site’s output too.</description>
+      <description>Taxonomy and term pages, listed from here by pageref. The pages of the text section carry the tags harbor, sea and drift-ice:&#xA;harbor has a content file titled Harbour and linked as Port, drift-ice has a content file without a title, sea has no content file at all. The taxonomy and term pages themselves render their listings through the same shortcode and are part of this site’s output too. Their front matter, set in tags/_index.md, orders them differently from the defaults below, which a listing by pageref keeps, as it ignores the front matter of the page it names.</description>
     </item>
     <item>
-      <title>Legacy</title>
-      <link>/legacy/index.html</link>
+      <title>Ordersectionsby</title>
+      <link>/ordersectionsby/index.html</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>/legacy/index.html</guid>
-      <description>The deprecated children shortcode, now a translation into pages. Three children - Aft, Bow, a branch with one page, and Keel, hidden - weighted in the reverse of their titles, so an order by title and one by weight disagree.&#xA;Every call here warns on the console and names the pages call it was translated into. The site’s warnings.txt lists each of those messages in full, so the warning is the assertion: a translation that changed would fail the suite until the baseline is brought along with it.</description>
+      <guid>/ordersectionsby/index.html</guid>
+      <description>orderby=auto, the default, follows the ordersectionsby of the page listed from. Three children - Aft, Bow, a branch with one page, and Keel, hidden - weighted in the reverse of their titles, so an order by title and one by weight disagree.&#xA;auto follows ordersectionsby This page sets ordersectionsby = &#39;title&#39;, so Aft comes before Bow.</description>
     </item>
     <item>
       <title>Invalid</title>

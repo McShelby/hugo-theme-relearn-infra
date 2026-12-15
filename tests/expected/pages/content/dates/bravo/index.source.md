@@ -1,6 +1,6 @@
 ---
 date: '2022-01-20'
-expiryDate: '2090-06-15'
+expiryDate: '2090-01-01'
 lastmod: '2024-07-19'
 publishDate: '2018-11-30'
 title: Bravo

@@ -44,6 +44,13 @@ Two, Two A, Two B.
 
 {{% pages levels="2" flatten="true" orderby="linktitle" %}}
 
+### levels=2, orderby=weight desc
+
+Not flattened, every level is ordered on its own: Three, Two, One, and below
+Two, Two B before Two A.
+
+{{% pages levels="2" orderby="weight desc" %}}
+
 ### levels=2, limit=2
 
 `limit` counts the first level only: One and Two, and Two keeps both of its

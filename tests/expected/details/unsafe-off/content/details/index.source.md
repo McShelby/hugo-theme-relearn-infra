@@ -173,6 +173,10 @@ A paragraph with **markup** and {{< nested >}}.
 
 - Another list item.
 
+### From a template
+
+{{< detailscall summary="From a template" >}}
+
 ## Footnotes
 
 ### Reference inside, definition outside

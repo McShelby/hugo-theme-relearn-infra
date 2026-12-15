@@ -811,952 +811,962 @@ var relearn_searchindex = [
   },
   {
     "breadcrumb": "Pages",
-    "content": "Expressions over dates. Nine children, Alpha through India.\nThe four date fields are set decades apart on purpose - date in 2020-2023, lastmod in 2024-2027, publishDate in 2018-2021, expiryDate in 2090-2093 - so no two fields can produce the same set of groups. India has none of them.\nWithin the five pages that share a date year, lastmod ranks them in the exact reverse of their date order. Ordering inside a group is therefore the one place where naming the wrong field cannot pass for the right one.\nEvery listing here sets headinglevel=\"4\".\nWhich date field a group is keyed by date | year Four years: 2020, 2021 with five pages, 2022 and 2023. India has no date, so it forms the last group, Other, rather than a group for the year one.\n2020 Golf 2021 Alpha Charlie Delta Echo Foxtrot 2022 Bravo 2023 Hotel Other India lastmod | year A different decade, and a different partition: 2024, 2025, 2026 and 2027 hold two pages each.\n2024 Bravo Foxtrot 2025 Echo Golf 2026 Delta Hotel 2027 Alpha Charlie Other India publishdate | year 2018 through 2021, and Golf moves from the earliest group to the latest.\n2018 Alpha Bravo 2019 Charlie Delta 2020 Echo Foxtrot 2021 Golf Hotel Other India expirydate | year 2090 through 2093. These are far enough out that the site has to build expired and future pages alike, which is what its config says.\n2090 Alpha Bravo 2091 Charlie Delta 2092 Echo Foxtrot 2093 Golf Hotel Other India params.released | year A date held as text in a front matter parameter rather than in one of Hugo’s own fields; the date functions read it as a date. Echo and India have none.\n2019 Alpha Bravo 2020 Charlie Delta 2021 Foxtrot 2022 Golf Hotel Other Echo India Date functions month The month number without a year, so pages from different years merge: Alpha and Bravo both fall into 1.\n1 Alpha Bravo 2 Charlie 3 Golf 6 Delta 7 Hotel 9 Echo Foxtrot Other India month, labelled by name The same partition, headed by the month’s name. The groups keep calendar order, because they are ordered by the month number and not by the heading.\nJanuary Alpha Bravo February Charlie March Golf June Delta July Hotel September Echo Foxtrot Other India day 1 Delta Hotel 15 Charlie Echo Foxtrot Golf 20 Alpha Bravo Other India weekday ISO numbering, Monday 1 through Sunday 7. Charlie is the only Monday, Delta the only Tuesday, Bravo the only Thursday, Hotel the only Saturday, Golf the only Sunday, and Alpha, Echo and Foxtrot are Wednesdays.\n1 Charlie 2 Delta 3 Alpha Echo Foxtrot 4 Bravo 6 Hotel 7 Golf Other India weekday, labelled by name Alphabetically the names would read Monday, Saturday, Sunday, Thursday, Tuesday, Wednesday - which is not the week. The groups keep the week’s order.\nMonday Charlie Tuesday Delta Wednesday Alpha Echo Foxtrot Thursday Bravo Saturday Hotel Sunday Golf Other India format - a date as display text A groupby ending in format is keyed by the formatted text but ordered by the parts of the date the layout shows, in calendar order.\nformat :date_long The locale’s long form, a token only Hugo’s own function understands. Almost every page gets a group of its own; Echo and Foxtrot share a day.\nMarch 15, 2020 Golf January 20, 2021 Alpha February 15, 2021 Charlie June 1, 2021 Delta September 15, 2021 Echo Foxtrot January 20, 2022 Bravo July 1, 2023 Hotel Other India format :date_medium A second localized token, to show the tokens are read as tokens rather than copied through as literal text.\nMar 15, 2020 Golf Jan 20, 2021 Alpha Feb 15, 2021 Charlie Jun 1, 2021 Delta Sep 15, 2021 Echo Foxtrot Jan 20, 2022 Bravo Jul 1, 2023 Hotel Other India format 2006-01 Year and month. The 2021 group of five splits into January, February, June and September, the last holding Echo and Foxtrot.\n2020-03 Golf 2021-01 Alpha 2021-02 Charlie 2021-06 Delta 2021-09 Echo Foxtrot 2022-01 Bravo 2023-07 Hotel Other India format January The month name alone, keyed by text, merging months across years. The layout shows only the month, so the groups read January to September in calendar order, whatever the year of their pages. Has to match date | month labelled by name above.\nJanuary Alpha Bravo February Charlie March Golf June Delta July Hotel September Echo Foxtrot Other India format Monday The weekday name alone: the week’s order, Monday first, as for date | weekday labelled by name above.\nMonday Charlie Tuesday Delta Wednesday Alpha Echo Foxtrot Thursday Bravo Saturday Hotel Sunday Golf Other India format 2. January The day and month, pooled across years: Alpha’s and Bravo’s 20th of January share a group ahead of Charlie’s 15th of February.\n20. January Alpha Bravo 15. February Charlie 15. March Golf 1. June Delta 1. July Hotel 15. September Echo Foxtrot Other India format January 2006 A layout with a space, taken as one argument. January 2021 precedes March 2020 alphabetically and follows it chronologically; the listing has to read chronologically.\nMarch 2020 Golf January 2021 Alpha February 2021 Charlie June 2021 Delta September 2021 Echo Foxtrot January 2022 Bravo July 2023 Hotel Other India format 2006 January The same groups with the two halves swapped. Has to come in the same order as the listing above.\n2020 March Golf 2021 January Alpha 2021 February Charlie 2021 June Delta 2021 September Echo Foxtrot 2022 January Bravo 2023 July Hotel Other India grouporder - the order of the groups desc 2023 first, Other still last. The 2021 group holds five pages, so this also shows that reversing the groups does not reach inside them.\n2023 Hotel 2022 Bravo 2021 Alpha Charlie Delta Echo Foxtrot 2020 Golf Other India desc on formatted months Reversing groups whose text order is not their order.\nJuly 2023 Hotel January 2022 Bravo September 2021 Echo Foxtrot June 2021 Delta February 2021 Charlie January 2021 Alpha March 2020 Golf Other India orderby - the order of pages inside a group The 2021 group holds Alpha, Charlie, Delta, Echo and Foxtrot, which is where an order inside a group is visible.\ndate Alpha in January, Charlie in February, Delta in June, then Echo and Foxtrot in September.\n2020 Golf 2021 Alpha Charlie Delta Echo Foxtrot 2022 Bravo 2023 Hotel Other India date desc The same group order, the pages inside reversed.\n2020 Golf 2021 Echo Foxtrot Delta Charlie Alpha 2022 Bravo 2023 Hotel Other India lastmod Ordering by one date field while grouping by another. lastmod ranks the 2021 pages in reverse of their date order, so this reads Foxtrot, Echo, Delta, Charlie, Alpha - a listing that quietly ordered by date instead could not.\n2020 Golf 2021 Foxtrot Echo Delta Charlie Alpha 2022 Bravo 2023 Hotel Other India date | month An expression as order, not only a field. Echo and Foxtrot tie in September, and India, having no date, comes last.\nAlpha Bravo Charlie Golf Delta Hotel Echo Foxtrot India date | format ‘2. January’ A format orders by the parts of the date its layout shows, here day and month whatever the year: Alpha and Bravo on the 20th of January first, then Charlie, Golf, Delta, Hotel, Echo and Foxtrot, and India, having no date, last.\nAlpha Bravo Charlie Golf Delta Hotel Echo Foxtrot India date | format ‘January 2, 2006’ desc A layout with a comma, delimited so the comma does not end the expression: the full date, newest first.\nHotel Bravo Echo Foxtrot Delta Charlie Alpha Golf India where on dates date \u003e= 2021-06-01 Dates compare as dates. India, having no date, is not kept.\nBravo Delta Echo Foxtrot Hotel date != 2021-09-15 Every page but Echo and Foxtrot - India included, as a missing value matches !=.\nAlpha Bravo Charlie Delta Golf Hotel India flatten over dates An archive: the whole tree as one list, grouped by year and month, the newest group and the newest page first.\n2023-07 Hotel 2022-01 Bravo 2021-09 Echo Foxtrot 2021-06 Delta 2021-02 Charlie 2021-01 Alpha 2020-03 Golf Other India",
+    "content": "Expressions over dates. Nine children, Alpha through India.\nThe four date fields are set decades apart on purpose - date in 2020-2023, lastmod in 2024-2027, publishDate in 2018-2021, expiryDate in 2090-2093 - so no two fields can produce the same set of groups. India has none of them.\nWithin the five pages that share a date year, lastmod ranks them in the exact reverse of their date order. Ordering inside a group is therefore the one place where naming the wrong field cannot pass for the right one.\npublishDate ranks all pages like their weight, while expiryDate ranks the two pages of each year in reverse of it, so an order by either field reads differently from the other and from the default.\nEvery listing here sets headinglevel=\"4\".\nWhich date field a group is keyed by date | year Four years: 2020, 2021 with five pages, 2022 and 2023. India has no date, so it forms the last group, Other, rather than a group for the year one.\n2020 Golf 2021 Alpha Charlie Delta Echo Foxtrot 2022 Bravo 2023 Hotel Other India lastmod | year A different decade, and a different partition: 2024, 2025, 2026 and 2027 hold two pages each.\n2024 Bravo Foxtrot 2025 Echo Golf 2026 Delta Hotel 2027 Alpha Charlie Other India publishdate | year 2018 through 2021, and Golf moves from the earliest group to the latest.\n2018 Alpha Bravo 2019 Charlie Delta 2020 Echo Foxtrot 2021 Golf Hotel Other India expirydate | year 2090 through 2093. These are far enough out that the site has to build expired and future pages alike, which is what its config says.\n2090 Alpha Bravo 2091 Charlie Delta 2092 Echo Foxtrot 2093 Golf Hotel Other India params.released | year A date held as text in a front matter parameter rather than in one of Hugo’s own fields; the date functions read it as a date. Echo and India have none.\n2019 Alpha Bravo 2020 Charlie Delta 2021 Foxtrot 2022 Golf Hotel Other Echo India Date functions month The month number without a year, so pages from different years merge: Alpha and Bravo both fall into 1.\n1 Alpha Bravo 2 Charlie 3 Golf 6 Delta 7 Hotel 9 Echo Foxtrot Other India month, labelled by name The same partition, headed by the month’s name. The groups keep calendar order, because they are ordered by the month number and not by the heading.\nJanuary Alpha Bravo February Charlie March Golf June Delta July Hotel September Echo Foxtrot Other India day 1 Delta Hotel 15 Charlie Echo Foxtrot Golf 20 Alpha Bravo Other India weekday ISO numbering, Monday 1 through Sunday 7. Charlie is the only Monday, Delta the only Tuesday, Bravo the only Thursday, Hotel the only Saturday, Golf the only Sunday, and Alpha, Echo and Foxtrot are Wednesdays.\n1 Charlie 2 Delta 3 Alpha Echo Foxtrot 4 Bravo 6 Hotel 7 Golf Other India weekday, labelled by name Alphabetically the names would read Monday, Saturday, Sunday, Thursday, Tuesday, Wednesday - which is not the week. The groups keep the week’s order.\nMonday Charlie Tuesday Delta Wednesday Alpha Echo Foxtrot Thursday Bravo Saturday Hotel Sunday Golf Other India format - a date as display text A groupby ending in format is keyed by the formatted text but ordered by the parts of the date the layout shows, in calendar order.\nformat :date_long The locale’s long form, a token only Hugo’s own function understands. Almost every page gets a group of its own; Echo and Foxtrot share a day.\nMarch 15, 2020 Golf January 20, 2021 Alpha February 15, 2021 Charlie June 1, 2021 Delta September 15, 2021 Echo Foxtrot January 20, 2022 Bravo July 1, 2023 Hotel Other India format :date_medium A second localized token, to show the tokens are read as tokens rather than copied through as literal text.\nMar 15, 2020 Golf Jan 20, 2021 Alpha Feb 15, 2021 Charlie Jun 1, 2021 Delta Sep 15, 2021 Echo Foxtrot Jan 20, 2022 Bravo Jul 1, 2023 Hotel Other India format 2006-01 Year and month. The 2021 group of five splits into January, February, June and September, the last holding Echo and Foxtrot.\n2020-03 Golf 2021-01 Alpha 2021-02 Charlie 2021-06 Delta 2021-09 Echo Foxtrot 2022-01 Bravo 2023-07 Hotel Other India format January The month name alone, keyed by text, merging months across years. The layout shows only the month, so the groups read January to September in calendar order, whatever the year of their pages. Has to match date | month labelled by name above.\nJanuary Alpha Bravo February Charlie March Golf June Delta July Hotel September Echo Foxtrot Other India format Monday The weekday name alone: the week’s order, Monday first, as for date | weekday labelled by name above.\nMonday Charlie Tuesday Delta Wednesday Alpha Echo Foxtrot Thursday Bravo Saturday Hotel Sunday Golf Other India format 2. January The day and month, pooled across years: Alpha’s and Bravo’s 20th of January share a group ahead of Charlie’s 15th of February.\n20. January Alpha Bravo 15. February Charlie 15. March Golf 1. June Delta 1. July Hotel 15. September Echo Foxtrot Other India format January 2006 A layout with a space, taken as one argument. January 2021 precedes March 2020 alphabetically and follows it chronologically; the listing has to read chronologically.\nMarch 2020 Golf January 2021 Alpha February 2021 Charlie June 2021 Delta September 2021 Echo Foxtrot January 2022 Bravo July 2023 Hotel Other India format 2006 January The same groups with the two halves swapped. Has to come in the same order as the listing above.\n2020 March Golf 2021 January Alpha 2021 February Charlie 2021 June Delta 2021 September Echo Foxtrot 2022 January Bravo 2023 July Hotel Other India grouporder - the order of the groups desc 2023 first, Other still last. The 2021 group holds five pages, so this also shows that reversing the groups does not reach inside them.\n2023 Hotel 2022 Bravo 2021 Alpha Charlie Delta Echo Foxtrot 2020 Golf Other India desc on formatted months Reversing groups whose text order is not their order.\nJuly 2023 Hotel January 2022 Bravo September 2021 Echo Foxtrot June 2021 Delta February 2021 Charlie January 2021 Alpha March 2020 Golf Other India orderby - the order of pages inside a group The 2021 group holds Alpha, Charlie, Delta, Echo and Foxtrot, which is where an order inside a group is visible.\ndate Alpha in January, Charlie in February, Delta in June, then Echo and Foxtrot in September.\n2020 Golf 2021 Alpha Charlie Delta Echo Foxtrot 2022 Bravo 2023 Hotel Other India date desc The same group order, the pages inside reversed.\n2020 Golf 2021 Echo Foxtrot Delta Charlie Alpha 2022 Bravo 2023 Hotel Other India lastmod Ordering by one date field while grouping by another. lastmod ranks the 2021 pages in reverse of their date order, so this reads Foxtrot, Echo, Delta, Charlie, Alpha - a listing that quietly ordered by date instead could not.\n2020 Golf 2021 Foxtrot Echo Delta Charlie Alpha 2022 Bravo 2023 Hotel Other India publishdate desc Over all pages, and reversed, as publishDate ranks them like their weight: Hotel down to Alpha, where a listing that quietly fell back to the default would read Alpha up to Hotel. India, having no date, comes last.\nHotel Golf Foxtrot Echo Delta Charlie Bravo Alpha India expirydate Over all pages: Bravo, Alpha, Delta, Charlie, Foxtrot, Echo, Hotel, Golf, and India, having no date, last.\nBravo Alpha Delta Charlie Foxtrot Echo Hotel Golf India date | month An expression as order, not only a field. Echo and Foxtrot tie in September, and India, having no date, comes last.\nAlpha Bravo Charlie Golf Delta Hotel Echo Foxtrot India date | format ‘2. January’ A format orders by the parts of the date its layout shows, here day and month whatever the year: Alpha and Bravo on the 20th of January first, then Charlie, Golf, Delta, Hotel, Echo and Foxtrot, and India, having no date, last.\nAlpha Bravo Charlie Golf Delta Hotel Echo Foxtrot India date | format ‘January 2, 2006’ desc A layout with a comma, delimited so the comma does not end the expression: the full date, newest first.\nHotel Bravo Echo Foxtrot Delta Charlie Alpha Golf India where on dates date \u003e= 2021-06-01 Dates compare as dates. India, having no date, is not kept.\nBravo Delta Echo Foxtrot Hotel date != 2021-09-15 Every page but Echo and Foxtrot - India included, as a missing value matches !=.\nAlpha Bravo Charlie Delta Golf Hotel India flatten over dates An archive: the whole tree as one list, grouped by year and month, the newest group and the newest page first.\n2023-07 Hotel 2022-01 Bravo 2021-09 Echo Foxtrot 2021-06 Delta 2021-02 Charlie 2021-01 Alpha 2020-03 Golf Other India",
     "description": "Expressions over dates. Nine children, Alpha through India.\nThe four date fields are set decades apart on purpose - date in 2020-2023, lastmod in 2024-2027, publishDate in 2018-2021, expiryDate in 2090-2093 - so no two fields can produce the same set of groups. India has none of them.\nWithin the five pages that share a date year, lastmod ranks them in the exact reverse of their date order. Ordering inside a group is therefore the one place where naming the wrong field cannot pass for the right one.",
     "sections": [
       {
         "id": "which-date-field-a-group-is-keyed-by",
-        "start": 546,
+        "start": 744,
         "title": "Which date field a group is keyed by"
       },
       {
         "id": "date--year",
-        "start": 583,
+        "start": 781,
         "title": "date | year"
       },
       {
         "id": "2020",
-        "start": 742,
+        "start": 940,
         "title": "2020"
       },
       {
         "id": "2021",
-        "start": 752,
+        "start": 950,
         "title": "2021"
       },
       {
         "id": "2022",
-        "start": 790,
+        "start": 988,
         "title": "2022"
       },
       {
         "id": "2023",
-        "start": 801,
+        "start": 999,
         "title": "2023"
       },
       {
         "id": "other",
-        "start": 812,
+        "start": 1010,
         "title": "Other"
       },
       {
         "id": "lastmod--year",
-        "start": 824,
+        "start": 1022,
         "title": "lastmod | year"
       },
       {
         "id": "2024",
-        "start": 933,
+        "start": 1131,
         "title": "2024"
       },
       {
         "id": "2025",
-        "start": 952,
+        "start": 1150,
         "title": "2025"
       },
       {
         "id": "2026",
-        "start": 967,
+        "start": 1165,
         "title": "2026"
       },
       {
         "id": "2027",
-        "start": 984,
+        "start": 1182,
         "title": "2027"
       },
       {
         "id": "other-1",
-        "start": 1003,
+        "start": 1201,
         "title": "Other"
       },
       {
         "id": "publishdate--year",
-        "start": 1015,
+        "start": 1213,
         "title": "publishdate | year"
       },
       {
         "id": "2018",
-        "start": 1107,
+        "start": 1305,
         "title": "2018"
       },
       {
         "id": "2019",
-        "start": 1124,
+        "start": 1322,
         "title": "2019"
       },
       {
         "id": "2020-1",
-        "start": 1143,
+        "start": 1341,
         "title": "2020"
       },
       {
         "id": "2021-1",
-        "start": 1161,
+        "start": 1359,
         "title": "2021"
       },
       {
         "id": "other-2",
-        "start": 1177,
+        "start": 1375,
         "title": "Other"
       },
       {
         "id": "expirydate--year",
-        "start": 1189,
+        "start": 1387,
         "title": "expirydate | year"
       },
       {
         "id": "2090",
-        "start": 1341,
+        "start": 1539,
         "title": "2090"
       },
       {
         "id": "2091",
-        "start": 1358,
+        "start": 1556,
         "title": "2091"
       },
       {
         "id": "2092",
-        "start": 1377,
+        "start": 1575,
         "title": "2092"
       },
       {
         "id": "2093",
-        "start": 1395,
+        "start": 1593,
         "title": "2093"
       },
       {
         "id": "other-3",
-        "start": 1411,
+        "start": 1609,
         "title": "Other"
       },
       {
         "id": "paramsreleased--year",
-        "start": 1423,
+        "start": 1621,
         "title": "params.released | year"
       },
       {
         "id": "2019-1",
-        "start": 1599,
+        "start": 1797,
         "title": "2019"
       },
       {
         "id": "2020-2",
-        "start": 1616,
+        "start": 1814,
         "title": "2020"
       },
       {
         "id": "2021-2",
-        "start": 1635,
+        "start": 1833,
         "title": "2021"
       },
       {
         "id": "2022-1",
-        "start": 1648,
+        "start": 1846,
         "title": "2022"
       },
       {
         "id": "other-4",
-        "start": 1664,
+        "start": 1862,
         "title": "Other"
       },
       {
         "id": "date-functions",
-        "start": 1681,
+        "start": 1879,
         "title": "Date functions"
       },
       {
         "id": "month",
-        "start": 1696,
+        "start": 1894,
         "title": "month"
       },
       {
         "id": "1",
-        "start": 1806,
+        "start": 2004,
         "title": "1"
       },
       {
         "id": "2",
-        "start": 1820,
+        "start": 2018,
         "title": "2"
       },
       {
         "id": "3",
-        "start": 1830,
+        "start": 2028,
         "title": "3"
       },
       {
         "id": "6",
-        "start": 1837,
+        "start": 2035,
         "title": "6"
       },
       {
         "id": "7",
-        "start": 1845,
+        "start": 2043,
         "title": "7"
       },
       {
         "id": "9",
-        "start": 1853,
+        "start": 2051,
         "title": "9"
       },
       {
         "id": "other-5",
-        "start": 1868,
+        "start": 2066,
         "title": "Other"
       },
       {
         "id": "month-labelled-by-name",
-        "start": 1880,
+        "start": 2078,
         "title": "month, labelled by name"
       },
       {
         "id": "january",
-        "start": 2053,
+        "start": 2251,
         "title": "January"
       },
       {
         "id": "february",
-        "start": 2073,
+        "start": 2271,
         "title": "February"
       },
       {
         "id": "march",
-        "start": 2090,
+        "start": 2288,
         "title": "March"
       },
       {
         "id": "june",
-        "start": 2101,
+        "start": 2299,
         "title": "June"
       },
       {
         "id": "july",
-        "start": 2112,
+        "start": 2310,
         "title": "July"
       },
       {
         "id": "september",
-        "start": 2123,
+        "start": 2321,
         "title": "September"
       },
       {
         "id": "other-6",
-        "start": 2146,
+        "start": 2344,
         "title": "Other"
       },
       {
         "id": "day",
-        "start": 2158,
+        "start": 2356,
         "title": "day"
       },
       {
         "id": "1-1",
-        "start": 2162,
+        "start": 2360,
         "title": "1"
       },
       {
         "id": "15",
-        "start": 2176,
+        "start": 2374,
         "title": "15"
       },
       {
         "id": "20",
-        "start": 2205,
+        "start": 2403,
         "title": "20"
       },
       {
         "id": "other-7",
-        "start": 2220,
+        "start": 2418,
         "title": "Other"
       },
       {
         "id": "weekday",
-        "start": 2232,
+        "start": 2430,
         "title": "weekday"
       },
       {
         "id": "1-2",
-        "start": 2450,
+        "start": 2648,
         "title": "1"
       },
       {
         "id": "2-1",
-        "start": 2460,
+        "start": 2658,
         "title": "2"
       },
       {
         "id": "3-1",
-        "start": 2468,
+        "start": 2666,
         "title": "3"
       },
       {
         "id": "4",
-        "start": 2489,
+        "start": 2687,
         "title": "4"
       },
       {
         "id": "6-1",
-        "start": 2497,
+        "start": 2695,
         "title": "6"
       },
       {
         "id": "7-1",
-        "start": 2505,
+        "start": 2703,
         "title": "7"
       },
       {
         "id": "other-8",
-        "start": 2512,
+        "start": 2710,
         "title": "Other"
       },
       {
         "id": "weekday-labelled-by-name",
-        "start": 2524,
+        "start": 2722,
         "title": "weekday, labelled by name"
       },
       {
         "id": "monday",
-        "start": 2700,
+        "start": 2898,
         "title": "Monday"
       },
       {
         "id": "tuesday",
-        "start": 2715,
+        "start": 2913,
         "title": "Tuesday"
       },
       {
         "id": "wednesday",
-        "start": 2729,
+        "start": 2927,
         "title": "Wednesday"
       },
       {
         "id": "thursday",
-        "start": 2758,
+        "start": 2956,
         "title": "Thursday"
       },
       {
         "id": "saturday",
-        "start": 2773,
+        "start": 2971,
         "title": "Saturday"
       },
       {
         "id": "sunday",
-        "start": 2788,
+        "start": 2986,
         "title": "Sunday"
       },
       {
         "id": "other-9",
-        "start": 2800,
+        "start": 2998,
         "title": "Other"
       },
       {
         "id": "format---a-date-as-display-text",
-        "start": 2812,
+        "start": 3010,
         "title": "format - a date as display text"
       },
       {
         "id": "format-date_long",
-        "start": 2976,
+        "start": 3174,
         "title": "format :date_long"
       },
       {
         "id": "march-15-2020",
-        "start": 3137,
+        "start": 3335,
         "title": "March 15, 2020"
       },
       {
         "id": "january-20-2021",
-        "start": 3157,
+        "start": 3355,
         "title": "January 20, 2021"
       },
       {
         "id": "february-15-2021",
-        "start": 3180,
+        "start": 3378,
         "title": "February 15, 2021"
       },
       {
         "id": "june-1-2021",
-        "start": 3206,
+        "start": 3404,
         "title": "June 1, 2021"
       },
       {
         "id": "september-15-2021",
-        "start": 3225,
+        "start": 3423,
         "title": "September 15, 2021"
       },
       {
         "id": "january-20-2022",
-        "start": 3257,
+        "start": 3455,
         "title": "January 20, 2022"
       },
       {
         "id": "july-1-2023",
-        "start": 3280,
+        "start": 3478,
         "title": "July 1, 2023"
       },
       {
         "id": "other-10",
-        "start": 3299,
+        "start": 3497,
         "title": "Other"
       },
       {
         "id": "format-date_medium",
-        "start": 3311,
+        "start": 3509,
         "title": "format :date_medium"
       },
       {
         "id": "mar-15-2020",
-        "start": 3439,
+        "start": 3637,
         "title": "Mar 15, 2020"
       },
       {
         "id": "jan-20-2021",
-        "start": 3457,
+        "start": 3655,
         "title": "Jan 20, 2021"
       },
       {
         "id": "feb-15-2021",
-        "start": 3476,
+        "start": 3674,
         "title": "Feb 15, 2021"
       },
       {
         "id": "jun-1-2021",
-        "start": 3497,
+        "start": 3695,
         "title": "Jun 1, 2021"
       },
       {
         "id": "sep-15-2021",
-        "start": 3515,
+        "start": 3713,
         "title": "Sep 15, 2021"
       },
       {
         "id": "jan-20-2022",
-        "start": 3541,
+        "start": 3739,
         "title": "Jan 20, 2022"
       },
       {
         "id": "jul-1-2023",
-        "start": 3560,
+        "start": 3758,
         "title": "Jul 1, 2023"
       },
       {
         "id": "other-11",
-        "start": 3578,
+        "start": 3776,
         "title": "Other"
       },
       {
         "id": "format-2006-01",
-        "start": 3590,
+        "start": 3788,
         "title": "format 2006-01"
       },
       {
         "id": "2020-03",
-        "start": 3730,
+        "start": 3928,
         "title": "2020-03"
       },
       {
         "id": "2021-01",
-        "start": 3743,
+        "start": 3941,
         "title": "2021-01"
       },
       {
         "id": "2021-02",
-        "start": 3757,
+        "start": 3955,
         "title": "2021-02"
       },
       {
         "id": "2021-06",
-        "start": 3773,
+        "start": 3971,
         "title": "2021-06"
       },
       {
         "id": "2021-09",
-        "start": 3787,
+        "start": 3985,
         "title": "2021-09"
       },
       {
         "id": "2022-01",
-        "start": 3808,
+        "start": 4006,
         "title": "2022-01"
       },
       {
         "id": "2023-07",
-        "start": 3822,
+        "start": 4020,
         "title": "2023-07"
       },
       {
         "id": "other-12",
-        "start": 3836,
+        "start": 4034,
         "title": "Other"
       },
       {
         "id": "format-january",
-        "start": 3848,
+        "start": 4046,
         "title": "format January"
       },
       {
         "id": "january-1",
-        "start": 4105,
+        "start": 4303,
         "title": "January"
       },
       {
         "id": "february-1",
-        "start": 4125,
+        "start": 4323,
         "title": "February"
       },
       {
         "id": "march-1",
-        "start": 4142,
+        "start": 4340,
         "title": "March"
       },
       {
         "id": "june-1",
-        "start": 4153,
+        "start": 4351,
         "title": "June"
       },
       {
         "id": "july-1",
-        "start": 4164,
+        "start": 4362,
         "title": "July"
       },
       {
         "id": "september-1",
-        "start": 4175,
+        "start": 4373,
         "title": "September"
       },
       {
         "id": "other-13",
-        "start": 4198,
+        "start": 4396,
         "title": "Other"
       },
       {
         "id": "format-monday",
-        "start": 4210,
+        "start": 4408,
         "title": "format Monday"
       },
       {
         "id": "monday-1",
-        "start": 4326,
+        "start": 4524,
         "title": "Monday"
       },
       {
         "id": "tuesday-1",
-        "start": 4341,
+        "start": 4539,
         "title": "Tuesday"
       },
       {
         "id": "wednesday-1",
-        "start": 4355,
+        "start": 4553,
         "title": "Wednesday"
       },
       {
         "id": "thursday-1",
-        "start": 4384,
+        "start": 4582,
         "title": "Thursday"
       },
       {
         "id": "saturday-1",
-        "start": 4399,
+        "start": 4597,
         "title": "Saturday"
       },
       {
         "id": "sunday-1",
-        "start": 4414,
+        "start": 4612,
         "title": "Sunday"
       },
       {
         "id": "other-14",
-        "start": 4426,
+        "start": 4624,
         "title": "Other"
       },
       {
         "id": "format-2-january",
-        "start": 4438,
+        "start": 4636,
         "title": "format 2. January"
       },
       {
         "id": "20-january",
-        "start": 4583,
+        "start": 4781,
         "title": "20. January"
       },
       {
         "id": "15-february",
-        "start": 4607,
+        "start": 4805,
         "title": "15. February"
       },
       {
         "id": "15-march",
-        "start": 4628,
+        "start": 4826,
         "title": "15. March"
       },
       {
         "id": "1-june",
-        "start": 4643,
+        "start": 4841,
         "title": "1. June"
       },
       {
         "id": "1-july",
-        "start": 4657,
+        "start": 4855,
         "title": "1. July"
       },
       {
         "id": "15-september",
-        "start": 4671,
+        "start": 4869,
         "title": "15. September"
       },
       {
         "id": "other-15",
-        "start": 4698,
+        "start": 4896,
         "title": "Other"
       },
       {
         "id": "format-january-2006",
-        "start": 4710,
+        "start": 4908,
         "title": "format January 2006"
       },
       {
         "id": "march-2020",
-        "start": 4897,
+        "start": 5095,
         "title": "March 2020"
       },
       {
         "id": "january-2021",
-        "start": 4913,
+        "start": 5111,
         "title": "January 2021"
       },
       {
         "id": "february-2021",
-        "start": 4932,
+        "start": 5130,
         "title": "February 2021"
       },
       {
         "id": "june-2021",
-        "start": 4954,
+        "start": 5152,
         "title": "June 2021"
       },
       {
         "id": "september-2021",
-        "start": 4970,
+        "start": 5168,
         "title": "September 2021"
       },
       {
         "id": "january-2022",
-        "start": 4998,
+        "start": 5196,
         "title": "January 2022"
       },
       {
         "id": "july-2023",
-        "start": 5017,
+        "start": 5215,
         "title": "July 2023"
       },
       {
         "id": "other-16",
-        "start": 5033,
+        "start": 5231,
         "title": "Other"
       },
       {
         "id": "format-2006-january",
-        "start": 5045,
+        "start": 5243,
         "title": "format 2006 January"
       },
       {
         "id": "2020-march",
-        "start": 5162,
+        "start": 5360,
         "title": "2020 March"
       },
       {
         "id": "2021-january",
-        "start": 5178,
+        "start": 5376,
         "title": "2021 January"
       },
       {
         "id": "2021-february",
-        "start": 5197,
+        "start": 5395,
         "title": "2021 February"
       },
       {
         "id": "2021-june",
-        "start": 5219,
+        "start": 5417,
         "title": "2021 June"
       },
       {
         "id": "2021-september",
-        "start": 5235,
+        "start": 5433,
         "title": "2021 September"
       },
       {
         "id": "2022-january",
-        "start": 5263,
+        "start": 5461,
         "title": "2022 January"
       },
       {
         "id": "2023-july",
-        "start": 5282,
+        "start": 5480,
         "title": "2023 July"
       },
       {
         "id": "other-17",
-        "start": 5298,
+        "start": 5496,
         "title": "Other"
       },
       {
         "id": "grouporder---the-order-of-the-groups",
-        "start": 5310,
+        "start": 5508,
         "title": "grouporder - the order of the groups"
       },
       {
         "id": "desc",
-        "start": 5347,
+        "start": 5545,
         "title": "desc"
       },
       {
         "id": "2023-1",
-        "start": 5488,
+        "start": 5686,
         "title": "2023"
       },
       {
         "id": "2022-2",
-        "start": 5499,
+        "start": 5697,
         "title": "2022"
       },
       {
         "id": "2021-3",
-        "start": 5510,
+        "start": 5708,
         "title": "2021"
       },
       {
         "id": "2020-3",
-        "start": 5548,
+        "start": 5746,
         "title": "2020"
       },
       {
         "id": "other-18",
-        "start": 5558,
+        "start": 5756,
         "title": "Other"
       },
       {
         "id": "desc-on-formatted-months",
-        "start": 5570,
+        "start": 5768,
         "title": "desc on formatted months"
       },
       {
         "id": "july-2023-1",
-        "start": 5649,
+        "start": 5847,
         "title": "July 2023"
       },
       {
         "id": "january-2022-1",
-        "start": 5665,
+        "start": 5863,
         "title": "January 2022"
       },
       {
         "id": "september-2021-1",
-        "start": 5684,
+        "start": 5882,
         "title": "September 2021"
       },
       {
         "id": "june-2021-1",
-        "start": 5712,
+        "start": 5910,
         "title": "June 2021"
       },
       {
         "id": "february-2021-1",
-        "start": 5728,
+        "start": 5926,
         "title": "February 2021"
       },
       {
         "id": "january-2021-1",
-        "start": 5750,
+        "start": 5948,
         "title": "January 2021"
       },
       {
         "id": "march-2020-1",
-        "start": 5769,
+        "start": 5967,
         "title": "March 2020"
       },
       {
         "id": "other-19",
-        "start": 5785,
+        "start": 5983,
         "title": "Other"
       },
       {
         "id": "orderby---the-order-of-pages-inside-a-group",
-        "start": 5797,
+        "start": 5995,
         "title": "orderby - the order of pages inside a group"
       },
       {
         "id": "date",
-        "start": 5954,
+        "start": 6152,
         "title": "date"
       },
       {
         "id": "2020-4",
-        "start": 6049,
+        "start": 6247,
         "title": "2020"
       },
       {
         "id": "2021-4",
-        "start": 6059,
+        "start": 6257,
         "title": "2021"
       },
       {
         "id": "2022-3",
-        "start": 6097,
+        "start": 6295,
         "title": "2022"
       },
       {
         "id": "2023-2",
-        "start": 6108,
+        "start": 6306,
         "title": "2023"
       },
       {
         "id": "other-20",
-        "start": 6119,
+        "start": 6317,
         "title": "Other"
       },
       {
         "id": "date-desc",
-        "start": 6131,
+        "start": 6329,
         "title": "date desc"
       },
       {
         "id": "2020-5",
-        "start": 6190,
+        "start": 6388,
         "title": "2020"
       },
       {
         "id": "2021-5",
-        "start": 6200,
+        "start": 6398,
         "title": "2021"
       },
       {
         "id": "2022-4",
-        "start": 6238,
+        "start": 6436,
         "title": "2022"
       },
       {
         "id": "2023-3",
-        "start": 6249,
+        "start": 6447,
         "title": "2023"
       },
       {
         "id": "other-21",
-        "start": 6260,
+        "start": 6458,
         "title": "Other"
       },
       {
         "id": "lastmod",
-        "start": 6272,
+        "start": 6470,
         "title": "lastmod"
       },
       {
         "id": "2020-6",
-        "start": 6506,
+        "start": 6704,
         "title": "2020"
       },
       {
         "id": "2021-6",
-        "start": 6516,
+        "start": 6714,
         "title": "2021"
       },
       {
         "id": "2022-5",
-        "start": 6554,
+        "start": 6752,
         "title": "2022"
       },
       {
         "id": "2023-4",
-        "start": 6565,
+        "start": 6763,
         "title": "2023"
       },
       {
         "id": "other-22",
-        "start": 6576,
+        "start": 6774,
         "title": "Other"
       },
       {
+        "id": "publishdate-desc",
+        "start": 6786,
+        "title": "publishdate desc"
+      },
+      {
+        "id": "expirydate",
+        "start": 7074,
+        "title": "expirydate"
+      },
+      {
         "id": "date--month",
-        "start": 6588,
+        "start": 7248,
         "title": "date | month"
       },
       {
         "id": "date--format-2-january",
-        "start": 6773,
+        "start": 7433,
         "title": "date | format ‘2. January’"
       },
       {
         "id": "date--format-january-2-2006-desc",
-        "start": 7084,
+        "start": 7744,
         "title": "date | format ‘January 2, 2006’ desc"
       },
       {
         "id": "where-on-dates",
-        "start": 7281,
+        "start": 7941,
         "title": "where on dates"
       },
       {
         "id": "date--2021-06-01",
-        "start": 7296,
+        "start": 7956,
         "title": "date \u003e= 2021-06-01"
       },
       {
         "id": "date--2021-09-15",
-        "start": 7406,
+        "start": 8066,
         "title": "date != 2021-09-15"
       },
       {
         "id": "flatten-over-dates",
-        "start": 7549,
+        "start": 8209,
         "title": "flatten over dates"
       },
       {
         "id": "2023-07-1",
-        "start": 7679,
+        "start": 8339,
         "title": "2023-07"
       },
       {
         "id": "2022-01-1",
-        "start": 7693,
+        "start": 8353,
         "title": "2022-01"
       },
       {
         "id": "2021-09-1",
-        "start": 7707,
+        "start": 8367,
         "title": "2021-09"
       },
       {
         "id": "2021-06-1",
-        "start": 7728,
+        "start": 8388,
         "title": "2021-06"
       },
       {
         "id": "2021-02-1",
-        "start": 7742,
+        "start": 8402,
         "title": "2021-02"
       },
       {
         "id": "2021-01-1",
-        "start": 7758,
+        "start": 8418,
         "title": "2021-01"
       },
       {
         "id": "2020-03-1",
-        "start": 7772,
+        "start": 8432,
         "title": "2020-03"
       },
       {
         "id": "other-23",
-        "start": 7785,
+        "start": 8445,
         "title": "Other"
       }
     ],
@@ -1766,7 +1776,7 @@ var relearn_searchindex = [
   },
   {
     "breadcrumb": "Pages",
-    "content": "The tree a listing is taken from, and what a display makes of it. Three children - One, a leaf; Two, a branch with two pages under it; and Three, a branch with one - so a second level exists to be shown or withheld. A fourth, Four, is a hidden branch with one page under it, and absent from every listing that does not ask for hidden pages.\nlevels and flatten - the tree levels=1 The default: the children only.\nOne Two Three levels=2 The children and their children, as a tree. Four is hidden, so Four A is missing as well, although it is not hidden itself.\nOne Two Two A Two B Three Three A levels=2, hidden=true Four and Four A join the tree.\nOne Two Two A Two B Three Three A Four Four A levels=2, flatten=true The same pages as one list, in tree order: each branch directly followed by the pages below it.\nOne Two Two A Two B Three Three A levels=2, flatten=true, orderby=linktitle Flattened pages are ordered together, not level by level: One, Three, Three A, Two, Two A, Two B.\nOne Three Three A Two Two A Two B levels=2, limit=2 limit counts the first level only: One and Two, and Two keeps both of its pages.\nOne Two Two A Two B levels=2, flatten=true, limit=2 Flattened, every page counts: One and Two, without the pages below Two.\nOne Two kind - which kind of page is kept kind=leaf In a tree a page not kept takes the pages below it along, so of the children only One remains.\nOne kind=leaf, flatten=true Flattened, every page is kept or dropped on its own: One, Two A, Two B and Three A.\nOne Two A Two B Three A kind=branch Two and Three, without the leaves below them.\nTwo Three display - how the pages are rendered Each at levels=2, so the second level has to be shown the display’s way.\ntree Nested, levels shown by indentation.\nOne Two Two A Two B Three Three A headings One list of headings, levels shown by heading size.\nOne Two Two A Two B Three Three A sections A heading per page of the first level, a tree of the pages below it.\nOne Two Two A Two B Three Three A sections at levels=1 Headings only, as there is nothing below them to list.\nOne Two Three list One list, levels not shown.\nOne Two Two A Two B Three Three A cards A card per page, levels not shown.\nOne Two Two A Two B Three Three A cards, grouped The group heading has to be HTML here, as a markdown heading would show as text inside the cards’ HTML.\nguide One Three reference Two An unknown display Falls back to tree and says so on the console, rather than aborting the build.\nOne Two Three columns columns reaches the markup as a class on the list, so what a listing here asserts is the class rather than the rendering.\nDefault One column, and no columnize class at all.\nOne Two Three columns=1 One column named explicitly. Has to match the default.\nOne Two Three columns=3 One Two Three columns=5 The documented maximum.\nOne Two Three columns=9 Above the maximum, so clamped to 5.\nOne Two Three columns=0 Below the minimum, so clamped to 1.\nOne Two Three cards default Cards default to three columns.\nOne Two Three cards, columns=2 One Two Three headinglevel Default, grouped The group headings arrive at level 2.\nguide One Three reference Two headinglevel=4, grouped guide One Three reference Two headings, ungrouped The page headings start at the given level.\nOne Two Two A Two B Three Three A headings, grouped The page headings start one level below the group heading.\nguide One Three Three A reference Two Two A Two B headinglevel=9 Above the maximum, so clamped to 6.\nguide One Three reference Two description and breadcrumb description=true One\nA leaf directly under the section.\nTwo\nA branch with two children of its own.\nTwo A\nSecond level, first page.\nTwo B\nSecond level, second page.\nThree\nA branch with one child.\nThree A\nThe only page below Three.\nbreadcrumb=true One\nPages \u003e Layout\nTwo\nPages \u003e Layout\nTwo A\nPages \u003e Layout \u003e Two\nTwo B\nPages \u003e Layout \u003e Two\nThree\nPages \u003e Layout\nThree A\nPages \u003e Layout \u003e Three\nBoth, as a list One\nPages \u003e Layout\nA leaf directly under the section.\nTwo\nPages \u003e Layout\nA branch with two children of its own.\nTwo A\nPages \u003e Layout \u003e Two\nSecond level, first page.\nTwo B\nPages \u003e Layout \u003e Two\nSecond level, second page.\nThree\nPages \u003e Layout\nA branch with one child.\nThree A\nPages \u003e Layout \u003e Three\nThe only page below Three.\nBoth, as headings One Pages \u003e Layout\nA leaf directly under the section.\nTwo Pages \u003e Layout\nA branch with two children of its own.\nTwo A Pages \u003e Layout \u003e Two\nSecond level, first page.\nTwo B Pages \u003e Layout \u003e Two\nSecond level, second page.\nThree Pages \u003e Layout\nA branch with one child.\nThree A Pages \u003e Layout \u003e Three\nThe only page below Three.\nimage=false on cards One A leaf directly under the section. Two A branch with two children of its own. Three A branch with one child. axis and pageref - where the pages come from pageref A relative reference: the children of Two.\nTwo A Two B pageref, absolute The same page by its absolute path.\nTwo A Two B axis=siblings The other children of Two’s parent: One and Three.\nOne Three axis=ancestors Up from Two A: Two, then this section.\nTwo Layout axis=ancestors, levels=1 Just the parent.\nTwo params and cardtemplate The debug card template dumps what it receives, so this is where params arriving next to the theme’s own keys is visible.\nTwo A All Parameter\n{ \"action\": \"\", \"color\": \"\", \"content\": \"\", \"href\": \"/layout/two/two-a/index.html\", \"hrefattributes\": { \"class\": \"\", \"download\": false, \"href\": \"/layout/two/two-a/index.html\", \"target\": false }, \"icon\": \"\", \"image\": \"\", \"imagealt\": \"\", \"onclick\": \"\", \"page\": \"/layout/two\", \"params\": { \"depth\": 1, \"description\": false, \"flavor\": \"custom\", \"level\": 1, \"page\": \"/layout/two/two-a\", \"showhidden\": false }, \"style\": \"filled\", \"template\": \"debug\", \"title\": \"Two A\" } Two B All Parameter\n{ \"action\": \"\", \"color\": \"\", \"content\": \"\", \"href\": \"/layout/two/two-b/index.html\", \"hrefattributes\": { \"class\": \"\", \"download\": false, \"href\": \"/layout/two/two-b/index.html\", \"target\": false }, \"icon\": \"\", \"image\": \"\", \"imagealt\": \"\", \"onclick\": \"\", \"page\": \"/layout/two\", \"params\": { \"depth\": 1, \"description\": false, \"flavor\": \"custom\", \"level\": 1, \"page\": \"/layout/two/two-b\", \"showhidden\": false }, \"style\": \"filled\", \"template\": \"debug\", \"title\": \"Two B\" }",
+    "content": "The tree a listing is taken from, and what a display makes of it. Three children - One, a leaf; Two, a branch with two pages under it; and Three, a branch with one - so a second level exists to be shown or withheld. A fourth, Four, is a hidden branch with one page under it, and absent from every listing that does not ask for hidden pages.\nlevels and flatten - the tree levels=1 The default: the children only.\nOne Two Three levels=2 The children and their children, as a tree. Four is hidden, so Four A is missing as well, although it is not hidden itself.\nOne Two Two A Two B Three Three A levels=2, hidden=true Four and Four A join the tree.\nOne Two Two A Two B Three Three A Four Four A levels=2, flatten=true The same pages as one list, in tree order: each branch directly followed by the pages below it.\nOne Two Two A Two B Three Three A levels=2, flatten=true, orderby=linktitle Flattened pages are ordered together, not level by level: One, Three, Three A, Two, Two A, Two B.\nOne Three Three A Two Two A Two B levels=2, orderby=weight desc Not flattened, every level is ordered on its own: Three, Two, One, and below Two, Two B before Two A.\nThree Three A Two Two B Two A One levels=2, limit=2 limit counts the first level only: One and Two, and Two keeps both of its pages.\nOne Two Two A Two B levels=2, flatten=true, limit=2 Flattened, every page counts: One and Two, without the pages below Two.\nOne Two kind - which kind of page is kept kind=leaf In a tree a page not kept takes the pages below it along, so of the children only One remains.\nOne kind=leaf, flatten=true Flattened, every page is kept or dropped on its own: One, Two A, Two B and Three A.\nOne Two A Two B Three A kind=branch Two and Three, without the leaves below them.\nTwo Three display - how the pages are rendered Each at levels=2, so the second level has to be shown the display’s way.\ntree Nested, levels shown by indentation.\nOne Two Two A Two B Three Three A headings One list of headings, levels shown by heading size.\nOne Two Two A Two B Three Three A sections A heading per page of the first level, a tree of the pages below it.\nOne Two Two A Two B Three Three A sections at levels=1 Headings only, as there is nothing below them to list.\nOne Two Three list One list, levels not shown.\nOne Two Two A Two B Three Three A cards A card per page, levels not shown.\nOne Two Two A Two B Three Three A cards, grouped The group heading has to be HTML here, as a markdown heading would show as text inside the cards’ HTML.\nguide One Three reference Two An unknown display Falls back to tree and says so on the console, rather than aborting the build.\nOne Two Three columns columns reaches the markup as a class on the list, so what a listing here asserts is the class rather than the rendering.\nDefault One column, and no columnize class at all.\nOne Two Three columns=1 One column named explicitly. Has to match the default.\nOne Two Three columns=3 One Two Three columns=5 The documented maximum.\nOne Two Three columns=9 Above the maximum, so clamped to 5.\nOne Two Three columns=0 Below the minimum, so clamped to 1.\nOne Two Three cards default Cards default to three columns.\nOne Two Three cards, columns=2 One Two Three headinglevel Default, grouped The group headings arrive at level 2.\nguide One Three reference Two headinglevel=4, grouped guide One Three reference Two headings, ungrouped The page headings start at the given level.\nOne Two Two A Two B Three Three A headings, grouped The page headings start one level below the group heading.\nguide One Three Three A reference Two Two A Two B headinglevel=9 Above the maximum, so clamped to 6.\nguide One Three reference Two description and breadcrumb description=true One\nA leaf directly under the section.\nTwo\nA branch with two children of its own.\nTwo A\nSecond level, first page.\nTwo B\nSecond level, second page.\nThree\nA branch with one child.\nThree A\nThe only page below Three.\nbreadcrumb=true One\nPages \u003e Layout\nTwo\nPages \u003e Layout\nTwo A\nPages \u003e Layout \u003e Two\nTwo B\nPages \u003e Layout \u003e Two\nThree\nPages \u003e Layout\nThree A\nPages \u003e Layout \u003e Three\nBoth, as a list One\nPages \u003e Layout\nA leaf directly under the section.\nTwo\nPages \u003e Layout\nA branch with two children of its own.\nTwo A\nPages \u003e Layout \u003e Two\nSecond level, first page.\nTwo B\nPages \u003e Layout \u003e Two\nSecond level, second page.\nThree\nPages \u003e Layout\nA branch with one child.\nThree A\nPages \u003e Layout \u003e Three\nThe only page below Three.\nBoth, as headings One Pages \u003e Layout\nA leaf directly under the section.\nTwo Pages \u003e Layout\nA branch with two children of its own.\nTwo A Pages \u003e Layout \u003e Two\nSecond level, first page.\nTwo B Pages \u003e Layout \u003e Two\nSecond level, second page.\nThree Pages \u003e Layout\nA branch with one child.\nThree A Pages \u003e Layout \u003e Three\nThe only page below Three.\nimage=false on cards One A leaf directly under the section. Two A branch with two children of its own. Three A branch with one child. axis and pageref - where the pages come from pageref A relative reference: the children of Two.\nTwo A Two B pageref, absolute The same page by its absolute path.\nTwo A Two B axis=siblings The other children of Two’s parent: One and Three.\nOne Three axis=ancestors Up from Two A: Two, then this section.\nTwo Layout axis=ancestors, levels=1 Just the parent.\nTwo params and cardtemplate The debug card template dumps what it receives, so this is where params arriving next to the theme’s own keys is visible.\nTwo A All Parameter\n{ \"action\": \"\", \"color\": \"\", \"content\": \"\", \"href\": \"/layout/two/two-a/index.html\", \"hrefattributes\": { \"class\": \"\", \"download\": false, \"href\": \"/layout/two/two-a/index.html\", \"target\": false }, \"icon\": \"\", \"image\": \"\", \"imagealt\": \"\", \"onclick\": \"\", \"ordinal\": \"pages#42/0/0\", \"page\": \"/layout/two\", \"params\": { \"depth\": 1, \"description\": false, \"flavor\": \"custom\", \"level\": 1, \"page\": \"/layout/two/two-a\", \"showhidden\": false }, \"style\": \"filled\", \"template\": \"debug\", \"title\": \"Two A\" } Two B All Parameter\n{ \"action\": \"\", \"color\": \"\", \"content\": \"\", \"href\": \"/layout/two/two-b/index.html\", \"hrefattributes\": { \"class\": \"\", \"download\": false, \"href\": \"/layout/two/two-b/index.html\", \"target\": false }, \"icon\": \"\", \"image\": \"\", \"imagealt\": \"\", \"onclick\": \"\", \"ordinal\": \"pages#42/0/1\", \"page\": \"/layout/two\", \"params\": { \"depth\": 1, \"description\": false, \"flavor\": \"custom\", \"level\": 1, \"page\": \"/layout/two/two-b\", \"showhidden\": false }, \"style\": \"filled\", \"template\": \"debug\", \"title\": \"Two B\" }",
     "description": "The tree a listing is taken from, and what a display makes of it. Three children - One, a leaf; Two, a branch with two pages under it; and Three, a branch with one - so a second level exists to be shown or withheld. A fourth, Four, is a hidden branch with one page under it, and absent from every listing that does not ask for hidden pages.\nlevels and flatten - the tree levels=1 The default: the children only.",
     "sections": [
       {
@@ -1800,418 +1810,423 @@ var relearn_searchindex = [
         "title": "levels=2, flatten=true, orderby=linktitle"
       },
       {
-        "id": "levels2-limit2",
+        "id": "levels2-orderbyweight-desc",
         "start": 1019,
+        "title": "levels=2, orderby=weight desc"
+      },
+      {
+        "id": "levels2-limit2",
+        "start": 1185,
         "title": "levels=2, limit=2"
       },
       {
         "id": "levels2-flattentrue-limit2",
-        "start": 1138,
+        "start": 1304,
         "title": "levels=2, flatten=true, limit=2"
       },
       {
         "id": "kind---which-kind-of-page-is-kept",
-        "start": 1250,
+        "start": 1416,
         "title": "kind - which kind of page is kept"
       },
       {
         "id": "kindleaf",
-        "start": 1284,
+        "start": 1450,
         "title": "kind=leaf"
       },
       {
         "id": "kindleaf-flattentrue",
-        "start": 1393,
+        "start": 1559,
         "title": "kind=leaf, flatten=true"
       },
       {
         "id": "kindbranch",
-        "start": 1525,
+        "start": 1691,
         "title": "kind=branch"
       },
       {
         "id": "display---how-the-pages-are-rendered",
-        "start": 1593,
+        "start": 1759,
         "title": "display - how the pages are rendered"
       },
       {
         "id": "tree",
-        "start": 1703,
+        "start": 1869,
         "title": "tree"
       },
       {
         "id": "headings",
-        "start": 1779,
+        "start": 1945,
         "title": "headings"
       },
       {
         "id": "one",
-        "start": 1840,
+        "start": 2006,
         "title": "One"
       },
       {
         "id": "two",
-        "start": 1844,
+        "start": 2010,
         "title": "Two"
       },
       {
         "id": "two-a",
-        "start": 1848,
+        "start": 2014,
         "title": "Two A"
       },
       {
         "id": "two-b",
-        "start": 1854,
+        "start": 2020,
         "title": "Two B"
       },
       {
         "id": "three",
-        "start": 1860,
+        "start": 2026,
         "title": "Three"
       },
       {
         "id": "three-a",
-        "start": 1866,
+        "start": 2032,
         "title": "Three A"
       },
       {
         "id": "sections",
-        "start": 1874,
+        "start": 2040,
         "title": "sections"
       },
       {
         "id": "one-1",
-        "start": 1952,
+        "start": 2118,
         "title": "One"
       },
       {
         "id": "two-1",
-        "start": 1956,
+        "start": 2122,
         "title": "Two"
       },
       {
         "id": "three-1",
-        "start": 1972,
+        "start": 2138,
         "title": "Three"
       },
       {
         "id": "sections-at-levels1",
-        "start": 1986,
+        "start": 2152,
         "title": "sections at levels=1"
       },
       {
         "id": "one-2",
-        "start": 2062,
+        "start": 2228,
         "title": "One"
       },
       {
         "id": "two-2",
-        "start": 2066,
+        "start": 2232,
         "title": "Two"
       },
       {
         "id": "three-2",
-        "start": 2070,
+        "start": 2236,
         "title": "Three"
       },
       {
         "id": "list",
-        "start": 2076,
+        "start": 2242,
         "title": "list"
       },
       {
         "id": "cards",
-        "start": 2143,
+        "start": 2309,
         "title": "cards"
       },
       {
         "id": "cards-grouped",
-        "start": 2218,
+        "start": 2384,
         "title": "cards, grouped"
       },
       {
         "id": "guide",
-        "start": 2337,
+        "start": 2503,
         "title": "guide"
       },
       {
         "id": "reference",
-        "start": 2353,
+        "start": 2519,
         "title": "reference"
       },
       {
         "id": "an-unknown-display",
-        "start": 2367,
+        "start": 2533,
         "title": "An unknown display"
       },
       {
         "id": "columns",
-        "start": 2479,
+        "start": 2645,
         "title": "columns"
       },
       {
         "id": "default",
-        "start": 2609,
+        "start": 2775,
         "title": "Default"
       },
       {
         "id": "columns1",
-        "start": 2674,
+        "start": 2840,
         "title": "columns=1"
       },
       {
         "id": "columns3",
-        "start": 2753,
+        "start": 2919,
         "title": "columns=3"
       },
       {
         "id": "columns5",
-        "start": 2777,
+        "start": 2943,
         "title": "columns=5"
       },
       {
         "id": "columns9",
-        "start": 2825,
+        "start": 2991,
         "title": "columns=9"
       },
       {
         "id": "columns0",
-        "start": 2885,
+        "start": 3051,
         "title": "columns=0"
       },
       {
         "id": "cards-default",
-        "start": 2945,
+        "start": 3111,
         "title": "cards default"
       },
       {
         "id": "cards-columns2",
-        "start": 3005,
+        "start": 3171,
         "title": "cards, columns=2"
       },
       {
         "id": "headinglevel",
-        "start": 3036,
+        "start": 3202,
         "title": "headinglevel"
       },
       {
         "id": "default-grouped",
-        "start": 3049,
+        "start": 3215,
         "title": "Default, grouped"
       },
       {
         "id": "guide",
-        "start": 3104,
+        "start": 3270,
         "title": "guide"
       },
       {
         "id": "reference",
-        "start": 3120,
+        "start": 3286,
         "title": "reference"
       },
       {
         "id": "headinglevel4-grouped",
-        "start": 3134,
+        "start": 3300,
         "title": "headinglevel=4, grouped"
       },
       {
         "id": "guide-1",
-        "start": 3158,
+        "start": 3324,
         "title": "guide"
       },
       {
         "id": "reference-1",
-        "start": 3174,
+        "start": 3340,
         "title": "reference"
       },
       {
         "id": "headings-ungrouped",
-        "start": 3188,
+        "start": 3354,
         "title": "headings, ungrouped"
       },
       {
         "id": "one-3",
-        "start": 3252,
+        "start": 3418,
         "title": "One"
       },
       {
         "id": "two-3",
-        "start": 3256,
+        "start": 3422,
         "title": "Two"
       },
       {
         "id": "two-a-1",
-        "start": 3260,
+        "start": 3426,
         "title": "Two A"
       },
       {
         "id": "two-b-1",
-        "start": 3266,
+        "start": 3432,
         "title": "Two B"
       },
       {
         "id": "three-3",
-        "start": 3272,
+        "start": 3438,
         "title": "Three"
       },
       {
         "id": "three-a-1",
-        "start": 3278,
+        "start": 3444,
         "title": "Three A"
       },
       {
         "id": "headings-grouped",
-        "start": 3286,
+        "start": 3452,
         "title": "headings, grouped"
       },
       {
         "id": "guide-2",
-        "start": 3363,
+        "start": 3529,
         "title": "guide"
       },
       {
         "id": "one-4",
-        "start": 3369,
+        "start": 3535,
         "title": "One"
       },
       {
         "id": "three-4",
-        "start": 3373,
+        "start": 3539,
         "title": "Three"
       },
       {
         "id": "three-a-2",
-        "start": 3379,
+        "start": 3545,
         "title": "Three A"
       },
       {
         "id": "reference-2",
-        "start": 3387,
+        "start": 3553,
         "title": "reference"
       },
       {
         "id": "two-4",
-        "start": 3397,
+        "start": 3563,
         "title": "Two"
       },
       {
         "id": "two-a-2",
-        "start": 3401,
+        "start": 3567,
         "title": "Two A"
       },
       {
         "id": "two-b-2",
-        "start": 3407,
+        "start": 3573,
         "title": "Two B"
       },
       {
         "id": "headinglevel9",
-        "start": 3413,
+        "start": 3579,
         "title": "headinglevel=9"
       },
       {
         "id": "guide-3",
-        "start": 3464,
+        "start": 3630,
         "title": "guide"
       },
       {
         "id": "reference-3",
-        "start": 3480,
+        "start": 3646,
         "title": "reference"
       },
       {
         "id": "description-and-breadcrumb",
-        "start": 3494,
+        "start": 3660,
         "title": "description and breadcrumb"
       },
       {
         "id": "descriptiontrue",
-        "start": 3521,
+        "start": 3687,
         "title": "description=true"
       },
       {
         "id": "breadcrumbtrue",
-        "start": 3751,
+        "start": 3917,
         "title": "breadcrumb=true"
       },
       {
         "id": "both-as-a-list",
-        "start": 3911,
+        "start": 4077,
         "title": "Both, as a list"
       },
       {
         "id": "both-as-headings",
-        "start": 4250,
+        "start": 4416,
         "title": "Both, as headings"
       },
       {
         "id": "one-5",
-        "start": 4268,
+        "start": 4434,
         "title": "One"
       },
       {
         "id": "two-5",
-        "start": 4322,
+        "start": 4488,
         "title": "Two"
       },
       {
         "id": "two-a-3",
-        "start": 4380,
+        "start": 4546,
         "title": "Two A"
       },
       {
         "id": "two-b-3",
-        "start": 4433,
+        "start": 4599,
         "title": "Two B"
       },
       {
         "id": "three-5",
-        "start": 4487,
+        "start": 4653,
         "title": "Three"
       },
       {
         "id": "three-a-3",
-        "start": 4533,
+        "start": 4699,
         "title": "Three A"
       },
       {
         "id": "imagefalse-on-cards",
-        "start": 4591,
+        "start": 4757,
         "title": "image=false on cards"
       },
       {
         "id": "axis-and-pageref---where-the-pages-come-from",
-        "start": 4725,
+        "start": 4891,
         "title": "axis and pageref - where the pages come from"
       },
       {
         "id": "pageref",
-        "start": 4770,
+        "start": 4936,
         "title": "pageref"
       },
       {
         "id": "pageref-absolute",
-        "start": 4833,
+        "start": 4999,
         "title": "pageref, absolute"
       },
       {
         "id": "axissiblings",
-        "start": 4899,
+        "start": 5065,
         "title": "axis=siblings"
       },
       {
         "id": "axisancestors",
-        "start": 4974,
+        "start": 5140,
         "title": "axis=ancestors"
       },
       {
         "id": "axisancestors-levels1",
-        "start": 5039,
+        "start": 5205,
         "title": "axis=ancestors, levels=1"
       },
       {
         "id": "params-and-cardtemplate",
-        "start": 5085,
+        "start": 5251,
         "title": "params and cardtemplate"
       }
     ],
@@ -2281,102 +2296,102 @@ var relearn_searchindex = [
   },
   {
     "breadcrumb": "Pages",
-    "content": "Taxonomy and term pages, listed from here by pageref. The pages of the text section carry the tags harbor, sea and drift-ice:\nharbor has a content file titled Harbour and linked as Port, drift-ice has a content file without a title, sea has no content file at all. The taxonomy and term pages themselves render their listings through the same shortcode, with the defaults below, and are part of this site’s output too.\nA taxonomy page Defaults The defaults of the page listed from, not of this page: the terms, grouped by the letter of the title shown, in three columns. Harbor is listed as Port under P, with its page count.\nD Drift Ice (2) P Port (4) S Sea (4) groupby=\" \" The grouping reset: one list, ordered by the title shown.\nDrift Ice (2) Port (4) Sea (4) title | left 1 | upper A term’s title is its heading, Tag :: …, so every term falls under T. The letter index is keyed by linktitle for that reason.\nT Drift Ice (2) Port (4) Sea (4) A term page Defaults The term’s pages, grouped by letter, with breadcrumbs. Lantern is hidden but listed, as disableTagHiddenPages is not set.\nA Anchor\nPages \u003e Text\nAnchorage\nPages \u003e Text\nC Compass\nPages \u003e Text\nL Lantern\nPages \u003e Text\norderby=weight, groupby=\" \" Lantern\nPages \u003e Text\nAnchor\nPages \u003e Text\nAnchorage\nPages \u003e Text\nCompass\nPages \u003e Text\nA term without a content file B Beacon\nPages \u003e Text\nC Compass\nPages \u003e Text\nE Ember\nPages \u003e Text\nÖ Ösen\nPages \u003e Text",
-    "description": "Taxonomy and term pages, listed from here by pageref. The pages of the text section carry the tags harbor, sea and drift-ice:\nharbor has a content file titled Harbour and linked as Port, drift-ice has a content file without a title, sea has no content file at all. The taxonomy and term pages themselves render their listings through the same shortcode, with the defaults below, and are part of this site’s output too.",
+    "content": "Taxonomy and term pages, listed from here by pageref. The pages of the text section carry the tags harbor, sea and drift-ice:\nharbor has a content file titled Harbour and linked as Port, drift-ice has a content file without a title, sea has no content file at all. The taxonomy and term pages themselves render their listings through the same shortcode and are part of this site’s output too. Their front matter, set in tags/_index.md, orders them differently from the defaults below, which a listing by pageref keeps, as it ignores the front matter of the page it names.\nA taxonomy page Defaults The defaults of the page listed from, not of this page: the terms, grouped by the letter of the title shown, in three columns. Harbor is listed as Port under P, with its page count.\nD Drift Ice (2) P Port (4) S Sea (4) groupby=\" \" The grouping reset: one list, ordered by the title shown.\nDrift Ice (2) Port (4) Sea (4) title | left 1 | upper A term’s title is its heading, Tag :: …, so every term falls under T. The letter index is keyed by linktitle for that reason.\nT Drift Ice (2) Port (4) Sea (4) A term page Defaults The term’s pages, grouped by letter, with breadcrumbs. Lantern is hidden but listed, as disableTagHiddenPages is not set.\nA Anchor\nPages \u003e Text\nAnchorage\nPages \u003e Text\nC Compass\nPages \u003e Text\nL Lantern\nPages \u003e Text\norderby=weight, groupby=\" \" Lantern\nPages \u003e Text\nAnchor\nPages \u003e Text\nAnchorage\nPages \u003e Text\nCompass\nPages \u003e Text\nA term without a content file B Beacon\nPages \u003e Text\nC Compass\nPages \u003e Text\nE Ember\nPages \u003e Text\nÖ Ösen\nPages \u003e Text",
+    "description": "Taxonomy and term pages, listed from here by pageref. The pages of the text section carry the tags harbor, sea and drift-ice:\nharbor has a content file titled Harbour and linked as Port, drift-ice has a content file without a title, sea has no content file at all. The taxonomy and term pages themselves render their listings through the same shortcode and are part of this site’s output too. Their front matter, set in tags/_index.md, orders them differently from the defaults below, which a listing by pageref keeps, as it ignores the front matter of the page it names.",
     "sections": [
       {
         "id": "a-taxonomy-page",
-        "start": 419,
+        "start": 572,
         "title": "A taxonomy page"
       },
       {
         "id": "defaults",
-        "start": 435,
+        "start": 588,
         "title": "Defaults"
       },
       {
         "id": "d",
-        "start": 626,
+        "start": 779,
         "title": "D"
       },
       {
         "id": "p",
-        "start": 642,
+        "start": 795,
         "title": "P"
       },
       {
         "id": "s",
-        "start": 653,
+        "start": 806,
         "title": "S"
       },
       {
         "id": "groupby-",
-        "start": 663,
+        "start": 816,
         "title": "groupby=\" \""
       },
       {
         "id": "title--left-1--upper",
-        "start": 764,
+        "start": 917,
         "title": "title | left 1 | upper"
       },
       {
         "id": "t",
-        "start": 913,
+        "start": 1066,
         "title": "T"
       },
       {
         "id": "a-term-page",
-        "start": 946,
+        "start": 1099,
         "title": "A term page"
       },
       {
         "id": "defaults-1",
-        "start": 958,
+        "start": 1111,
         "title": "Defaults"
       },
       {
         "id": "a",
-        "start": 1089,
+        "start": 1242,
         "title": "A"
       },
       {
         "id": "c",
-        "start": 1134,
+        "start": 1287,
         "title": "C"
       },
       {
         "id": "l",
-        "start": 1157,
+        "start": 1310,
         "title": "L"
       },
       {
         "id": "orderbyweight-groupby-",
-        "start": 1180,
+        "start": 1333,
         "title": "orderby=weight, groupby=\" \""
       },
       {
         "id": "a-term-without-a-content-file",
-        "start": 1293,
+        "start": 1446,
         "title": "A term without a content file"
       },
       {
         "id": "b",
-        "start": 1323,
+        "start": 1476,
         "title": "B"
       },
       {
         "id": "c-1",
-        "start": 1345,
+        "start": 1498,
         "title": "C"
       },
       {
         "id": "e",
-        "start": 1368,
+        "start": 1521,
         "title": "E"
       },
       {
         "id": "ö",
-        "start": 1389,
+        "start": 1542,
         "title": "Ö"
       }
     ],
@@ -2386,133 +2401,18 @@ var relearn_searchindex = [
   },
   {
     "breadcrumb": "Pages",
-    "content": "The deprecated children shortcode, now a translation into pages. Three children - Aft, Bow, a branch with one page, and Keel, hidden - weighted in the reverse of their titles, so an order by title and one by weight disagree.\nEvery call here warns on the console and names the pages call it was translated into. The site’s warnings.txt lists each of those messages in full, so the warning is the assertion: a translation that changed would fail the suite until the baseline is brought along with it.\nThis page also sets ordersectionsby = 'name', the Learn theme’s spelling of title, which still orders by title but warns once as deprecated.\nOrdered by ordersectionsby A pages listing of its own: auto follows ordersectionsby, so Aft comes before Bow.\nAft Bow type Default Aft Bow type=list Aft Bow Inner type=flat Aft Bow Inner type=card Aft Bow type=group Grouped by the letter of the title shown. depth is not translated for type=group, as it was never honored there.\nA Aft B Bow sort sort=name The Learn theme’s spelling of title, translated into linktitle.\nAft Bow sort=modifieddate Aft Bow Other parameters showhidden=true Aft Bow Keel headingdepth=4 Aft Bow description and breadcrumb Aft\nPages \u003e Legacy\nFirst by title, last by weight.\nBow\nPages \u003e Legacy\nA branch, so depth has a second level to reach.\nstyle=h2 The deprecated predecessor of type=list, which warns about itself before the translation warns about the shortcode.\nAft Bow",
-    "description": "The deprecated children shortcode, now a translation into pages. Three children - Aft, Bow, a branch with one page, and Keel, hidden - weighted in the reverse of their titles, so an order by title and one by weight disagree.\nEvery call here warns on the console and names the pages call it was translated into. The site’s warnings.txt lists each of those messages in full, so the warning is the assertion: a translation that changed would fail the suite until the baseline is brought along with it.",
+    "content": "orderby=auto, the default, follows the ordersectionsby of the page listed from. Three children - Aft, Bow, a branch with one page, and Keel, hidden - weighted in the reverse of their titles, so an order by title and one by weight disagree.\nauto follows ordersectionsby This page sets ordersectionsby = 'title', so Aft comes before Bow.\nAft Bow",
+    "description": "orderby=auto, the default, follows the ordersectionsby of the page listed from. Three children - Aft, Bow, a branch with one page, and Keel, hidden - weighted in the reverse of their titles, so an order by title and one by weight disagree.\nauto follows ordersectionsby This page sets ordersectionsby = 'title', so Aft comes before Bow.",
     "sections": [
       {
-        "id": "ordered-by-ordersectionsby",
-        "start": 640,
-        "title": "Ordered by ordersectionsby"
-      },
-      {
-        "id": "type",
-        "start": 758,
-        "title": "type"
-      },
-      {
-        "id": "default",
-        "start": 763,
-        "title": "Default"
-      },
-      {
-        "id": "typelist",
-        "start": 779,
-        "title": "type=list"
-      },
-      {
-        "id": "aft",
-        "start": 789,
-        "title": "Aft"
-      },
-      {
-        "id": "bow",
-        "start": 793,
-        "title": "Bow"
-      },
-      {
-        "id": "inner",
-        "start": 797,
-        "title": "Inner"
-      },
-      {
-        "id": "typeflat",
-        "start": 803,
-        "title": "type=flat"
-      },
-      {
-        "id": "typecard",
-        "start": 827,
-        "title": "type=card"
-      },
-      {
-        "id": "typegroup",
-        "start": 845,
-        "title": "type=group"
-      },
-      {
-        "id": "a",
-        "start": 969,
-        "title": "A"
-      },
-      {
-        "id": "b",
-        "start": 975,
-        "title": "B"
-      },
-      {
-        "id": "sort",
-        "start": 981,
-        "title": "sort"
-      },
-      {
-        "id": "sortname",
-        "start": 986,
-        "title": "sort=name"
-      },
-      {
-        "id": "sortmodifieddate",
-        "start": 1068,
-        "title": "sort=modifieddate"
-      },
-      {
-        "id": "other-parameters",
-        "start": 1094,
-        "title": "Other parameters"
-      },
-      {
-        "id": "showhiddentrue",
-        "start": 1111,
-        "title": "showhidden=true"
-      },
-      {
-        "id": "headingdepth4",
-        "start": 1140,
-        "title": "headingdepth=4"
-      },
-      {
-        "id": "aft-1",
-        "start": 1155,
-        "title": "Aft"
-      },
-      {
-        "id": "bow-1",
-        "start": 1159,
-        "title": "Bow"
-      },
-      {
-        "id": "description-and-breadcrumb",
-        "start": 1163,
-        "title": "description and breadcrumb"
-      },
-      {
-        "id": "styleh2",
-        "start": 1308,
-        "title": "style=h2"
-      },
-      {
-        "id": "aft-2",
-        "start": 1433,
-        "title": "Aft"
-      },
-      {
-        "id": "bow-2",
-        "start": 1437,
-        "title": "Bow"
+        "id": "auto-follows-ordersectionsby",
+        "start": 240,
+        "title": "auto follows ordersectionsby"
       }
     ],
     "tags": [],
-    "title": "Legacy",
-    "uri": "/legacy/index.html"
+    "title": "Ordersectionsby",
+    "uri": "/ordersectionsby/index.html"
   },
   {
     "breadcrumb": "Pages",
@@ -3074,12 +2974,12 @@ var relearn_searchindex = [
     "uri": "/layout/four/four-a/index.html"
   },
   {
-    "breadcrumb": "Pages \u003e Legacy \u003e Bow",
+    "breadcrumb": "Pages \u003e Ordersectionsby \u003e Bow",
     "content": "The only page below Bow.",
     "description": "The only page below Bow.",
     "tags": [],
     "title": "Inner",
-    "uri": "/legacy/bow/inner/index.html"
+    "uri": "/ordersectionsby/bow/inner/index.html"
   },
   {
     "breadcrumb": "Pages \u003e Front Matter \u003e Nested",
@@ -3090,12 +2990,12 @@ var relearn_searchindex = [
     "uri": "/frontmatter/nested/inner-a/index.html"
   },
   {
-    "breadcrumb": "Pages \u003e Legacy",
+    "breadcrumb": "Pages \u003e Ordersectionsby",
     "content": "Hidden, and the lightest, so it only appears where showhidden asks for it.",
     "description": "Hidden, and the lightest, so it only appears where showhidden asks for it.",
     "tags": [],
     "title": "Keel",
-    "uri": "/legacy/keel/index.html"
+    "uri": "/ordersectionsby/keel/index.html"
   },
   {
     "breadcrumb": "Pages \u003e Layout",
@@ -3164,12 +3064,12 @@ var relearn_searchindex = [
     "uri": "/dates/bravo/index.html"
   },
   {
-    "breadcrumb": "Pages \u003e Legacy",
+    "breadcrumb": "Pages \u003e Ordersectionsby",
     "content": "A branch, so depth has a second level to reach.",
     "description": "A branch, so depth has a second level to reach.",
     "tags": [],
     "title": "Bow",
-    "uri": "/legacy/bow/index.html"
+    "uri": "/ordersectionsby/bow/index.html"
   },
   {
     "breadcrumb": "Pages \u003e Values",
@@ -3238,12 +3138,12 @@ var relearn_searchindex = [
     "uri": "/dates/charlie/index.html"
   },
   {
-    "breadcrumb": "Pages \u003e Legacy",
+    "breadcrumb": "Pages \u003e Ordersectionsby",
     "content": "First by title, last by weight.",
     "description": "First by title, last by weight.",
     "tags": [],
     "title": "Aft",
-    "uri": "/legacy/aft/index.html"
+    "uri": "/ordersectionsby/aft/index.html"
   },
   {
     "breadcrumb": "Pages \u003e Text",
@@ -3391,8 +3291,8 @@ var relearn_searchindex = [
   },
   {
     "breadcrumb": "",
-    "content": "One section per kind of question a listing has to answer.\nText - expressions over strings: the title fields, front matter parameters, the text functions, grouping, ordering, filtering and limit. Dates - the four date fields and a date in front matter, the date functions, and the order the resulting groups fall into. Layout - the tree a listing is taken from, the displays that render it, and the listing shape: columns, headinglevel, description, breadcrumb, axis and pageref. Front matter - parameters set in params.pages and by cascade, and what a call does to them. Terms - taxonomy and term pages, and the titles they are listed by. Legacy - the deprecated children shortcode, and the pages call it names as its replacement. Invalid - every expression and parameter the shortcode refuses, and the warning it refuses it with. Values - values that are not plain text: a missing weight, zero, padding, lists and maps, and numbers and text mixed in one key. Each section’s fixtures are shaped for its own question and stay deliberately plain otherwise, so that a listing that comes out wrong is visible as wrong.",
-    "description": "One section per kind of question a listing has to answer.\nText - expressions over strings: the title fields, front matter parameters, the text functions, grouping, ordering, filtering and limit. Dates - the four date fields and a date in front matter, the date functions, and the order the resulting groups fall into. Layout - the tree a listing is taken from, the displays that render it, and the listing shape: columns, headinglevel, description, breadcrumb, axis and pageref. Front matter - parameters set in params.pages and by cascade, and what a call does to them. Terms - taxonomy and term pages, and the titles they are listed by. Legacy - the deprecated children shortcode, and the pages call it names as its replacement. Invalid - every expression and parameter the shortcode refuses, and the warning it refuses it with. Values - values that are not plain text: a missing weight, zero, padding, lists and maps, and numbers and text mixed in one key. Each section’s fixtures are shaped for its own question and stay deliberately plain otherwise, so that a listing that comes out wrong is visible as wrong.",
+    "content": "One section per kind of question a listing has to answer.\nText - expressions over strings: the title fields, front matter parameters, the text functions, grouping, ordering, filtering and limit. Dates - the four date fields and a date in front matter, the date functions, and the order the resulting groups fall into. Layout - the tree a listing is taken from, the displays that render it, and the listing shape: columns, headinglevel, description, breadcrumb, axis and pageref. Front matter - parameters set in params.pages and by cascade, and what a call does to them. Terms - taxonomy and term pages, and the titles they are listed by. Ordersectionsby - the order auto follows on a page that sets ordersectionsby. Invalid - every expression and parameter the shortcode refuses, and the warning it refuses it with. Values - values that are not plain text: a missing weight, zero, padding, lists and maps, and numbers and text mixed in one key. Each section’s fixtures are shaped for its own question and stay deliberately plain otherwise, so that a listing that comes out wrong is visible as wrong.",
+    "description": "One section per kind of question a listing has to answer.\nText - expressions over strings: the title fields, front matter parameters, the text functions, grouping, ordering, filtering and limit. Dates - the four date fields and a date in front matter, the date functions, and the order the resulting groups fall into. Layout - the tree a listing is taken from, the displays that render it, and the listing shape: columns, headinglevel, description, breadcrumb, axis and pageref. Front matter - parameters set in params.pages and by cascade, and what a call does to them. Terms - taxonomy and term pages, and the titles they are listed by. Ordersectionsby - the order auto follows on a page that sets ordersectionsby. Invalid - every expression and parameter the shortcode refuses, and the warning it refuses it with. Values - values that are not plain text: a missing weight, zero, padding, lists and maps, and numbers and text mixed in one key. Each section’s fixtures are shaped for its own question and stay deliberately plain otherwise, so that a listing that comes out wrong is visible as wrong.",
     "tags": [],
     "title": "Pages",
     "uri": "/index.html"
@@ -3428,14 +3328,6 @@ var relearn_searchindex = [
     "tags": [],
     "title": "Tag :: Sea",
     "uri": "/tags/sea/index.html"
-  },
-  {
-    "breadcrumb": "Pages",
-    "content": "",
-    "description": "",
-    "tags": [],
-    "title": "Tags",
-    "uri": "/tags/index.html"
   },
   {
     "breadcrumb": "Pages \u003e Values",

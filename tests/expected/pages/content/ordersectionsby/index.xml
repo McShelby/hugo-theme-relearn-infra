@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Ordersectionsby :: Pages</title>
+    <link>/ordersectionsby/index.html</link>
+    <description>orderby=auto, the default, follows the ordersectionsby of the page listed from. Three children - Aft, Bow, a branch with one page, and Keel, hidden - weighted in the reverse of their titles, so an order by title and one by weight disagree.&#xA;auto follows ordersectionsby This page sets ordersectionsby = &#39;title&#39;, so Aft comes before Bow.</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <atom:link href="/ordersectionsby/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Keel</title>
+      <link>/ordersectionsby/keel/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/ordersectionsby/keel/index.html</guid>
+      <description>Hidden, and the lightest, so it only appears where showhidden asks for it.</description>
+    </item>
+    <item>
+      <title>Bow</title>
+      <link>/ordersectionsby/bow/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/ordersectionsby/bow/index.html</guid>
+      <description>A branch, so depth has a second level to reach.</description>
+    </item>
+    <item>
+      <title>Aft</title>
+      <link>/ordersectionsby/aft/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/ordersectionsby/aft/index.html</guid>
+      <description>First by title, last by weight.</description>
+    </item>
+  </channel>
+</rss>

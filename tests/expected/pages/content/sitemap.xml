@@ -17,7 +17,7 @@
     <loc>/terms/index.html</loc>
   </url>
   <url>
-    <loc>/legacy/index.html</loc>
+    <loc>/ordersectionsby/index.html</loc>
   </url>
   <url>
     <loc>/invalid/index.html</loc>
@@ -41,13 +41,13 @@
     <loc>/layout/four/four-a/index.html</loc>
   </url>
   <url>
-    <loc>/legacy/bow/inner/index.html</loc>
+    <loc>/ordersectionsby/bow/inner/index.html</loc>
   </url>
   <url>
     <loc>/frontmatter/nested/inner-a/index.html</loc>
   </url>
   <url>
-    <loc>/legacy/keel/index.html</loc>
+    <loc>/ordersectionsby/keel/index.html</loc>
   </url>
   <url>
     <loc>/layout/one/index.html</loc>
@@ -76,7 +76,7 @@
     <lastmod>2024-07-19T00:00:00+00:00</lastmod>
   </url>
   <url>
-    <loc>/legacy/bow/index.html</loc>
+    <loc>/ordersectionsby/bow/index.html</loc>
   </url>
   <url>
     <loc>/values/copper/index.html</loc>
@@ -105,7 +105,7 @@
     <lastmod>2027-01-08T00:00:00+00:00</lastmod>
   </url>
   <url>
-    <loc>/legacy/aft/index.html</loc>
+    <loc>/ordersectionsby/aft/index.html</loc>
   </url>
   <url>
     <loc>/text/anchor/index.html</loc>
@@ -172,9 +172,6 @@
   </url>
   <url>
     <loc>/tags/sea/index.html</loc>
-  </url>
-  <url>
-    <loc>/tags/index.html</loc>
   </url>
   <url>
     <loc>/values/zinc/index.html</loc>

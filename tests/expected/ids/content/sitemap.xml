@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>/chapter/first/index.html</loc>
+  </url>
+  <url>
+    <loc>/tabs/index.html</loc>
+  </url>
+  <url>
+    <loc>/boxes/index.html</loc>
+  </url>
+  <url>
+    <loc>/chapter/second/index.html</loc>
+  </url>
+  <url>
+    <loc>/images/index.html</loc>
+  </url>
+  <url>
+    <loc>/openapi/index.html</loc>
+  </url>
+  <url>
+    <loc>/chapter/index.html</loc>
+  </url>
+  <url>
+    <loc>/categories/index.html</loc>
+  </url>
+  <url>
+    <loc>/index.html</loc>
+  </url>
+  <url>
+    <loc>/tags/index.html</loc>
+  </url>
+</urlset>

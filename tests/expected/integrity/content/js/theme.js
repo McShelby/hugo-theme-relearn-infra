@@ -650,18 +650,10 @@ function initMermaid(update, attrs) {
     return yamlPart + dirPart + graph.content;
   };
 
-  // asked for all graphs before the first of them is changed, as the browser would have
-  // to lay out the whole page anew for each answer otherwise
-  var visibleGraphs = function (elements) {
-    return new Set(Array.from(elements).filter((element) => element.offsetParent !== null));
-  };
-
   var init_func = function (attrs) {
     var is_initialized = false;
     var theme = attrs.theme;
-    var elements = document.querySelectorAll('.mermaid');
-    var visible = visibleGraphs(elements);
-    elements.forEach(function (element) {
+    document.querySelectorAll('.mermaid').forEach(function (element) {
       var parse = parseGraph(decodeHTML(element.innerHTML));
 
       if (parse.yaml.theme) {
@@ -696,7 +688,7 @@ function initMermaid(update, attrs) {
       }
 
       element.innerHTML = graph;
-      if (visible.has(element)) {
+      if (element.offsetParent !== null) {
         element.classList.add('mermaid-render');
       }
       new_element.innerHTML = '<div class="mermaid-code">' + graph + '</div>' + element.outerHTML;
@@ -708,7 +700,6 @@ function initMermaid(update, attrs) {
   var update_func = function (attrs) {
     var is_initialized = false;
     var theme = attrs.theme;
-    var visible = visibleGraphs(document.querySelectorAll('.mermaid-container .mermaid'));
     document.querySelectorAll('.mermaid-container').forEach(function (e) {
       var element = e.querySelector('.mermaid');
       var code = e.querySelector('.mermaid-code');
@@ -722,7 +713,7 @@ function initMermaid(update, attrs) {
           return;
         }
       }
-      if (visible.has(element)) {
+      if (element.offsetParent !== null) {
         element.classList.add('mermaid-render');
       } else {
         element.classList.remove('mermaid-render');
@@ -1023,7 +1014,6 @@ function initOpenapi(update, attrs) {
   document.querySelectorAll('pre.sc-openapi-spec').forEach(function (pre) {
     var oc = document.createElement('div');
     oc.classList.add('sc-openapi-container');
-    oc.id = pre.id;
     for (var key in pre.dataset) {
       oc.dataset[key] = pre.dataset[key];
     }
@@ -2457,7 +2447,7 @@ function handleVersionSwitcher() {
   document.querySelectorAll('.R-versionswitcher select').forEach(function (select) {
     select.addEventListener('change', function (event) {
       const option = this.selectedOptions[0];
-      const url = option.dataset.url ?? (option.dataset.abs == 'true' ? '' : window.relearn.relBaseUri) + option.dataset.uri + window.relearn.path;
+      const url = option.dataset.url;
       this.value = this.querySelector('[data-selected]')?.value ?? select.value;
       window.location = url;
     });
@@ -3219,80 +3209,3 @@ function normalizeColor(c) {
   c = c.replace(/ +/g, ' ');
   return c;
 }
-
-function initVersionIndex(index) {
-  if (!index || !index.length) {
-    return;
-  }
-
-  document.querySelectorAll('.R-versionswitcher select').forEach(function (select) {
-    var preSelectedOption = select.querySelector('[data-selected]')?.cloneNode(true);
-
-    var selectedOption = null;
-    if (select.selectedIndex >= 0) {
-      selectedOption = select.options[select.selectedIndex].cloneNode(true);
-    }
-
-    // Remove all existing options
-    while (select.firstChild) {
-      select.removeChild(select.firstChild);
-    }
-
-    // Add all options from the index
-    index.forEach(function (version) {
-      // Create new option element
-      var option = document.createElement('option');
-      option.value = version.value;
-      option.dataset.abs = version.isAbs;
-      option.dataset.uri = version.baseURL;
-      option.dataset.identifier = version.identifier;
-      option.textContent = version.title;
-
-      // Add the option to the select
-      select.appendChild(option);
-    });
-
-    if (preSelectedOption) {
-      const option = select.querySelector(`option[value="${preSelectedOption.value}"]`);
-      if (!option) {
-        select.appendChild(preSelectedOption);
-      } else {
-        option.dataset.selected = '';
-      }
-    }
-    if (selectedOption) {
-      // Re-select the previously selected option if it exists
-      const option = select.querySelector(`option[value="${selectedOption.value}"]`);
-      if (!option) {
-        select.appendChild(selectedOption);
-      }
-      select.value = selectedOption.value;
-    } else if (select.options.length > 0) {
-      // If there was no selection before, select the first option
-      select.selectedIndex = 0;
-      return;
-    }
-  });
-}
-
-function initVersionJs() {
-  if (window.relearn.version_js_url) {
-    var js = document.createElement('script');
-    // we need to add a random number on each call to read this file fresh from the server;
-    // it may reside in a different Hugo instance and therefore we do not know when it changes
-    var url = new URL(window.relearn.version_js_url, window.location.href);
-    var randomNum = Math.floor(Math.random() * 1000000);
-    url.searchParams.set('v', randomNum.toString());
-    js.src = url.toString();
-    js.setAttribute('async', '');
-    js.addEventListener('load', function () {
-      initVersionIndex(relearn_versionindex);
-    });
-    js.addEventListener('error', function (e) {
-      console.error('Error getting version index file');
-    });
-    document.head.appendChild(js);
-  }
-}
-
-initVersionJs();

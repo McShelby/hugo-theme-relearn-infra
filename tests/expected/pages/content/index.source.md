@@ -14,8 +14,8 @@ One section per kind of question a listing has to answer.
 - **Front matter** - parameters set in `params.pages` and by `cascade`, and
   what a call does to them.
 - **Terms** - taxonomy and term pages, and the titles they are listed by.
-- **Legacy** - the deprecated `children` shortcode, and the `pages` call it
-  names as its replacement.
+- **Ordersectionsby** - the order `auto` follows on a page that sets
+  `ordersectionsby`.
 - **Invalid** - every expression and parameter the shortcode refuses, and the
   warning it refuses it with.
 - **Values** - values that are not plain text: a missing weight, zero,

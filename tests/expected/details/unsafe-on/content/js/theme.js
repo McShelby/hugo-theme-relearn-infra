@@ -28,10 +28,6 @@ var SCROLL_KEYS = [' ', 'PageUp', 'PageDown', 'End', 'Home', 'ArrowLeft', 'Arrow
 
 var elc = document.querySelector('#R-main');
 
-function regexEscape(s) {
-  return s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
-}
-
 // Toast notification system
 function showToast(message) {
   if (!message) return;
@@ -60,9 +56,15 @@ window.relearn.showToast = showToast;
 function initToast() {
   // in the top layer the toasts show above an enlarged graph or image too; the
   // container is shown for good, as a live region only tells of what changes
-  // once it is in the page
+  // once it is in the page. showing it waits for the first frame to be drawn, as
+  // until then it would force the layout of the whole page
   var container = document.querySelector('#toast-container');
-  container && container.showPopover();
+  container &&
+    requestAnimationFrame(function () {
+      setTimeout(function () {
+        container.showPopover();
+      });
+    });
 }
 
 // the latest hold is the one that keeps its element in place
@@ -584,6 +586,17 @@ function drawMermaid() {
   });
 }
 
+// YAML of graphs and specs is read by the rules of YAML 1.2, plus the merge keys
+// of YAML 1.1 that authors use to share parts of a document; text of nothing but
+// comments holds no document, which reads as an empty one
+function loadYaml(text) {
+  var docs = jsyaml.loadAll(text, { schema: jsyaml.CORE_SCHEMA.withTags(jsyaml.mergeTag) });
+  if (docs.length > 1) {
+    throw new jsyaml.YAMLException('expected a single document in the stream, but found more');
+  }
+  return docs[0] ?? {};
+}
+
 function initMermaid(update, attrs) {
   if (!window.relearn.themeUseMermaid) {
     return;
@@ -617,7 +630,7 @@ function initMermaid(update, attrs) {
     var dir = {};
     var content = graph;
     if (m && m.length == 4) {
-      yaml = m[YAML] ? jsyaml.load(m[YAML]) : yaml;
+      yaml = m[YAML] ? loadYaml(m[YAML]) : yaml;
       dir = m[INIT] ? JSON.parse('{ "init": ' + m[INIT]).init : dir;
       content = m[GRAPH] ? m[GRAPH] : content;
     }
@@ -637,18 +650,10 @@ function initMermaid(update, attrs) {
     return yamlPart + dirPart + graph.content;
   };
 
-  // asked for all graphs before the first of them is changed, as the browser would have
-  // to lay out the whole page anew for each answer otherwise
-  var visibleGraphs = function (elements) {
-    return new Set(Array.from(elements).filter((element) => element.offsetParent !== null));
-  };
-
   var init_func = function (attrs) {
     var is_initialized = false;
     var theme = attrs.theme;
-    var elements = document.querySelectorAll('.mermaid');
-    var visible = visibleGraphs(elements);
-    elements.forEach(function (element) {
+    document.querySelectorAll('.mermaid').forEach(function (element) {
       var parse = parseGraph(decodeHTML(element.innerHTML));
 
       if (parse.yaml.theme) {
@@ -683,7 +688,7 @@ function initMermaid(update, attrs) {
       }
 
       element.innerHTML = graph;
-      if (visible.has(element)) {
+      if (element.offsetParent !== null) {
         element.classList.add('mermaid-render');
       }
       new_element.innerHTML = '<div class="mermaid-code">' + graph + '</div>' + element.outerHTML;
@@ -695,7 +700,6 @@ function initMermaid(update, attrs) {
   var update_func = function (attrs) {
     var is_initialized = false;
     var theme = attrs.theme;
-    var visible = visibleGraphs(document.querySelectorAll('.mermaid-container .mermaid'));
     document.querySelectorAll('.mermaid-container').forEach(function (e) {
       var element = e.querySelector('.mermaid');
       var code = e.querySelector('.mermaid-code');
@@ -709,7 +713,7 @@ function initMermaid(update, attrs) {
           return;
         }
       }
-      if (visible.has(element)) {
+      if (element.offsetParent !== null) {
         element.classList.add('mermaid-render');
       } else {
         element.classList.remove('mermaid-render');
@@ -967,7 +971,7 @@ function initOpenapi(update, attrs) {
             Object.assign(options, { spec: JSON.parse(oc.dataset.openapiSpec) });
           } catch (err) {
             try {
-              Object.assign(options, { spec: jsyaml.load(oc.dataset.openapiSpec) });
+              Object.assign(options, { spec: loadYaml(oc.dataset.openapiSpec) });
             } catch (err) {
               console.error('OpenAPI: file "' + oc.dataset.openapiUrl + '" could not be parsed as JSON or YAML');
             }
@@ -1012,7 +1016,6 @@ function initOpenapi(update, attrs) {
   document.querySelectorAll('pre.sc-openapi-spec').forEach(function (pre) {
     var oc = document.createElement('div');
     oc.classList.add('sc-openapi-container');
-    oc.id = pre.id;
     for (var key in pre.dataset) {
       oc.dataset[key] = pre.dataset[key];
     }
@@ -1283,11 +1286,6 @@ function initCodeClipboard() {
 }
 
 function initArrowVerticalNav() {
-  var topMain = 0;
-  if (!isPrint) {
-    topMain = document.querySelector('main').getClientRects()[0].top;
-  }
-
   document.addEventListener('keydown', function (event) {
     if (event.shiftKey || event.ctrlKey || !event.altKey || event.metaKey || (event.key != 'ArrowUp' && event.key != 'ArrowDown')) {
       return;
@@ -1298,6 +1296,8 @@ function initArrowVerticalNav() {
     }
     // the jump is all that should happen; some browsers scroll on top of it
     event.preventDefault();
+    // measured on demand, as reading geometry while the page loads forces a layout
+    var topMain = isPrint ? 0 : elc.getBoundingClientRect().top;
     var elems = Array.from(
       document.querySelectorAll(`main :not(.include.hide-first-heading) > :where(
                 .article-subheading,
@@ -2095,10 +2095,16 @@ function initImage() {
   });
 }
 
-function initExpand() {
-  document.querySelectorAll('.expand > input').forEach(function (e) {
-    e.addEventListener('change', initMermaid.bind(null, true, null));
-  });
+function initDetails() {
+  // a graph in a closed expander is left undrawn, so it is drawn once it opens;
+  // the event does not bubble, so it is caught on its way down
+  document.addEventListener(
+    'toggle',
+    function (event) {
+      event.target.matches('details[open]') && initMermaid(true);
+    },
+    true
+  );
 }
 
 function sortableTableCells(row) {
@@ -2279,6 +2285,16 @@ function initOverflowTitle() {
   });
 }
 
+// with a full storage, the page has to work without the value; the old one would
+// be wrong by now, so it goes
+function storeInSession(key, value) {
+  try {
+    window.sessionStorage.setItem(key, value);
+  } catch (e) {
+    window.sessionStorage.removeItem(key);
+  }
+}
+
 function clearHistory() {
   var visitedItem = window.relearn.absBaseUri + '/visited-url';
   for (var item in window.sessionStorage) {
@@ -2294,7 +2310,7 @@ function clearHistory() {
 
 function initHistory() {
   var visitedItem = window.relearn.absBaseUri + '/visited-url';
-  window.sessionStorage.setItem(visitedItem + document.querySelector('body').dataset.origin, 1);
+  storeInSession(visitedItem + document.querySelector('body').dataset.origin, 1);
 
   // loop through the sessionStorage and see if something should be marked as visited
   for (var item in window.sessionStorage) {
@@ -2318,7 +2334,7 @@ function initScrollPositionSaver() {
     if (isPrintPreview) {
       return;
     }
-    window.sessionStorage.setItem(scrollPositionKey, +elc.scrollTop);
+    storeInSession(scrollPositionKey, +elc.scrollTop);
   }
 
   // #996 only where the scrolling has come to rest, as saving on every step is
@@ -2369,10 +2385,24 @@ function scrollToPositions() {
     return;
   }
 
-  var search = window.sessionStorage.getItem(window.relearn.absBaseUri + '/search-value');
-  var words = (search ?? '').split(' ').filter((word) => word.trim() != '');
-  if (words && words.length) {
-    var found = elementContains(words, elc);
+  // a link to a section, for example from a search result, is more precise than
+  // the first occurrence of a searched term
+  if (window.location.hash && window.location.hash.length > 1) {
+    window.setTimeout(function () {
+      try {
+        var e = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+        if (e && e.scrollIntoView) {
+          e.scrollIntoView();
+        }
+      } catch (e) {}
+    }, 10);
+    return;
+  }
+
+  // the search page names the term above its results, so it starts at its top
+  var re = document.querySelector('#R-searchresults') ? null : searchRegex();
+  if (re) {
+    var found = elementContains(re, elc);
     var searchedElem = found.length && found[0];
     if (searchedElem) {
       searchedElem.scrollIntoView();
@@ -2381,18 +2411,6 @@ function scrollToPositions() {
         window.scroll(0, scrolledY - 125);
       }
     }
-    return;
-  }
-
-  if (window.location.hash && window.location.hash.length > 1) {
-    window.setTimeout(function () {
-      try {
-        var e = document.querySelector(window.location.hash);
-        if (e && e.scrollIntoView) {
-          e.scrollIntoView();
-        }
-      } catch (e) {}
-    }, 10);
     return;
   }
 }
@@ -2431,7 +2449,7 @@ function handleVersionSwitcher() {
   document.querySelectorAll('.R-versionswitcher select').forEach(function (select) {
     select.addEventListener('change', function (event) {
       const option = this.selectedOptions[0];
-      const url = option.dataset.url ?? (option.dataset.abs == 'true' ? '' : window.relearn.relBaseUri) + option.dataset.uri + window.relearn.path;
+      const url = option.dataset.url;
       this.value = this.querySelector('[data-selected]')?.value ?? select.value;
       window.location = url;
     });
@@ -2482,11 +2500,9 @@ function markOpenapi() {
   if (!window.Highlight || !CSS.highlights) {
     return;
   }
-  var search = window.sessionStorage.getItem(window.relearn.absBaseUri + '/search-value');
-  var words = (search ?? '').split(' ').filter((word) => word.trim() != '');
+  var re = searchRegex('g');
   var ranges = [];
-  if (words.length) {
-    var re = new RegExp(words.map((word) => regexEscape(word)).join('|'), 'gi');
+  if (re) {
     document.querySelectorAll('.sc-openapi-container').forEach(function (oc) {
       if (!oc.shadowRoot) {
         return;
@@ -2526,11 +2542,97 @@ function scheduleMarkOpenapi() {
   });
 }
 
+function searchValue() {
+  return (window.sessionStorage.getItem(window.relearn.absBaseUri + '/search-value') ?? '').trim();
+}
+
+// the words the search found on the pages, for each of the terms searched for
+// last; the suggestions answer a term typed again from what they kept, without
+// a new search, so its words have to be kept as well
+function searchMarks() {
+  try {
+    var terms = JSON.parse(window.sessionStorage.getItem(window.relearn.absBaseUri + '/search-marks'));
+    return Array.isArray(terms) ? terms.filter((term) => Array.isArray(term) && typeof term[0] == 'string' && Array.isArray(term[1]) && term[1].every((mark) => typeof mark == 'string')) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+// what to mark: the words of the term typed, wherever they are, and the words
+// the search found for it, as the search engine may find a word by another
+// form than the one typed; null if nothing is searched for
+function searchRegex(flags) {
+  var search = searchValue();
+  var typed = search.split(' ').filter((word) => word.trim() != '');
+  if (!typed.length) {
+    return null;
+  }
+  var marks = (searchMarks().find((term) => term[0] == search) ?? [])[1] ?? [];
+  // the escapes a regex with the u flag accepts
+  var escape = (word) => word.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+  // of two words starting alike, a regex takes the one it is given first
+  var longestFirst = (a, b) => b.length - a.length;
+  var pattern = typed.sort(longestFirst).map(escape).join('|');
+  if (marks.length) {
+    // a word the search found is marked as a word of its own, as a short one
+    // would be found inside of many others; \b only knows the letters of
+    // English, so the letters of all scripts are looked at instead
+    pattern = '(?<![\\p{L}\\p{M}\\p{N}])(?:' + marks.slice().sort(longestFirst).map(escape).join('|') + ')(?![\\p{L}\\p{M}\\p{N}])|' + pattern;
+  }
+  return new RegExp(pattern, 'iu' + (flags ?? ''));
+}
+
+// the search tells the words it found; it answers after the page was marked
+// with the term typed, so new words mark it again; returns if it did
+window.relearn.setSearchMarks = function (value, marks) {
+  value = value.trim();
+  // the same words in another order are no change
+  marks = marks.slice().sort();
+  var terms = searchMarks();
+  var known = (terms.find((term) => term[0] == value) ?? [])[1] ?? [];
+  if (JSON.stringify(known) == JSON.stringify(marks)) {
+    return false;
+  }
+  var others = terms.filter((term) => term[0] != value);
+  terms = others.concat(marks.length ? [[value, marks]] : []);
+  var key = window.relearn.absBaseUri + '/search-marks';
+  // with a full storage, the words of the oldest terms make room
+  terms = terms.slice(-20);
+  for (;;) {
+    try {
+      window.sessionStorage.setItem(key, JSON.stringify(terms));
+      break;
+    } catch (e) {
+      if (terms.length <= 1) {
+        // too many words for the storage even alone; the term typed is marked
+        // by itself, without the words it had before
+        try {
+          window.sessionStorage.setItem(key, JSON.stringify(others));
+        } catch (e) {
+          try {
+            window.sessionStorage.removeItem(key);
+          } catch (e) {}
+        }
+        break;
+      }
+      terms = terms.slice(1);
+    }
+  }
+  // the answer to an earlier term may come in late
+  if (searchValue() != value) {
+    return false;
+  }
+  unmark();
+  mark();
+  scrollMarkedIntoView();
+  announceMarked(value);
+  return true;
+};
+
 function mark() {
   markOpenapi();
-  var search = window.sessionStorage.getItem(window.relearn.absBaseUri + '/search-value');
-  var words = (search ?? '').split(' ').filter((word) => word.trim() != '');
-  if (!words || !words.length) {
+  var re = searchRegex();
+  if (!re) {
     return;
   }
 
@@ -2541,7 +2643,7 @@ function mark() {
   }
 
   var highlightableElements = document.querySelectorAll('.highlightable');
-  highlight(highlightableElements, words, { element: 'mark', className: 'search' });
+  highlight(highlightableElements, re, { element: 'mark', className: 'search' });
 
   var markedElements = document.querySelectorAll('mark.search');
   for (var i = 0; i < markedElements.length; i++) {
@@ -2568,28 +2670,12 @@ function mark() {
 }
 window.relearn.markSearch = mark;
 
-function highlight(es, words, options) {
+function highlight(es, re, options) {
   var settings = {
     className: 'highlight',
     element: 'span',
-    caseSensitive: false,
-    wordsOnly: false,
   };
   Object.assign(settings, options);
-
-  if (!words.length) {
-    return;
-  }
-  words = words.map(function (word, i) {
-    return regexEscape(word);
-  });
-
-  var flag = settings.caseSensitive ? '' : 'i';
-  var pattern = '(' + words.join('|') + ')';
-  if (settings.wordsOnly) {
-    pattern = '\\b' + pattern + '\\b';
-  }
-  var re = new RegExp(pattern, flag);
 
   for (var i = 0; i < es.length; i++) {
     highlightNode(es[i], re, settings.element, settings.className);
@@ -2671,29 +2757,11 @@ function unhighlight(es, options) {
 }
 
 // replace jQuery.createPseudo with https://stackoverflow.com/a/66318392
-function elementContains(words, e) {
-  var settings = {
-    caseSensitive: false,
-    wordsOnly: false,
-  };
-
-  if (!words.length) {
-    return [];
-  }
+function elementContains(regex, e) {
   if (!e) {
     return [];
   }
-  words = words.map(function (word, i) {
-    return regexEscape(word);
-  });
-  var flag = settings.caseSensitive ? '' : 'i';
   var nodes = [];
-
-  var pattern = '(' + words.join('|') + ')';
-  if (settings.wordsOnly) {
-    pattern = '\\b' + pattern + '\\b';
-  }
-  var regex = new RegExp(pattern, flag);
 
   var tree = document.createTreeWalker(
     e,
@@ -2715,7 +2783,7 @@ function searchInputHandler(value) {
   window.sessionStorage.removeItem(window.relearn.absBaseUri + '/search-value');
   unmark();
   if (value.length) {
-    window.sessionStorage.setItem(window.relearn.absBaseUri + '/search-value', value);
+    storeInSession(window.relearn.absBaseUri + '/search-value', value);
     mark();
     scrollMarkedIntoView();
   }
@@ -2771,9 +2839,7 @@ function initSearch() {
     e.addEventListener('keydown', function (event) {
       if (event.key == 'Escape') {
         var input = event.target;
-        var search = window.sessionStorage.getItem(window.relearn.absBaseUri + '/search-value');
-        var words = (search ?? '').split(' ').filter((word) => word.trim() != '');
-        if (!words || !words.length) {
+        if (!searchValue()) {
           input.blur();
         }
         searchInputHandler('');
@@ -2808,12 +2874,12 @@ function initSearch() {
   var urlParams = new URLSearchParams(window.location.search);
   var value = urlParams.get('search-by');
   if (value) {
-    window.sessionStorage.setItem(window.relearn.absBaseUri + '/search-value', value);
+    storeInSession(window.relearn.absBaseUri + '/search-value', value);
     mark();
   }
 
   // set initial search value for inputs on page load
-  var search = window.sessionStorage.getItem(window.relearn.absBaseUri + '/search-value');
+  var search = value || window.sessionStorage.getItem(window.relearn.absBaseUri + '/search-value');
   if (search) {
     inputs.forEach(function (e) {
       e.value = search;
@@ -2978,7 +3044,7 @@ ready(function () {
   initHistory();
   initSearch();
   initImage();
-  initExpand();
+  initDetails();
   initOverflowTitle();
   initScrollPositionSaver();
   initEdits();
@@ -3145,80 +3211,3 @@ function normalizeColor(c) {
   c = c.replace(/ +/g, ' ');
   return c;
 }
-
-function initVersionIndex(index) {
-  if (!index || !index.length) {
-    return;
-  }
-
-  document.querySelectorAll('.R-versionswitcher select').forEach(function (select) {
-    var preSelectedOption = select.querySelector('[data-selected]')?.cloneNode(true);
-
-    var selectedOption = null;
-    if (select.selectedIndex >= 0) {
-      selectedOption = select.options[select.selectedIndex].cloneNode(true);
-    }
-
-    // Remove all existing options
-    while (select.firstChild) {
-      select.removeChild(select.firstChild);
-    }
-
-    // Add all options from the index
-    index.forEach(function (version) {
-      // Create new option element
-      var option = document.createElement('option');
-      option.value = version.value;
-      option.dataset.abs = version.isAbs;
-      option.dataset.uri = version.baseURL;
-      option.dataset.identifier = version.identifier;
-      option.textContent = version.title;
-
-      // Add the option to the select
-      select.appendChild(option);
-    });
-
-    if (preSelectedOption) {
-      const option = select.querySelector(`option[value="${preSelectedOption.value}"]`);
-      if (!option) {
-        select.appendChild(preSelectedOption);
-      } else {
-        option.dataset.selected = '';
-      }
-    }
-    if (selectedOption) {
-      // Re-select the previously selected option if it exists
-      const option = select.querySelector(`option[value="${selectedOption.value}"]`);
-      if (!option) {
-        select.appendChild(selectedOption);
-      }
-      select.value = selectedOption.value;
-    } else if (select.options.length > 0) {
-      // If there was no selection before, select the first option
-      select.selectedIndex = 0;
-      return;
-    }
-  });
-}
-
-function initVersionJs() {
-  if (window.relearn.version_js_url) {
-    var js = document.createElement('script');
-    // we need to add a random number on each call to read this file fresh from the server;
-    // it may reside in a different Hugo instance and therefore we do not know when it changes
-    var url = new URL(window.relearn.version_js_url, window.location.href);
-    var randomNum = Math.floor(Math.random() * 1000000);
-    url.searchParams.set('v', randomNum.toString());
-    js.src = url.toString();
-    js.setAttribute('async', '');
-    js.addEventListener('load', function () {
-      initVersionIndex(relearn_versionindex);
-    });
-    js.addEventListener('error', function (e) {
-      console.error('Error getting version index file');
-    });
-    document.head.appendChild(js);
-  }
-}
-
-initVersionJs();

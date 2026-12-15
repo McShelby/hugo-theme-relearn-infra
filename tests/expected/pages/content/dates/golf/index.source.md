@@ -1,6 +1,6 @@
 ---
 date: '2020-03-15'
-expiryDate: '2093-02-14'
+expiryDate: '2093-10-20'
 lastmod: '2025-09-30'
 publishDate: '2021-01-01'
 title: Golf
