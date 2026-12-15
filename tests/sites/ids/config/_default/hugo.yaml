@@ -1,0 +1,26 @@
+# The places a generated ID can collide in: shortcodes nested in shortcodes,
+# render hooks in Markdown a shortcode renders by itself, and a chapter whose
+# print holds its pages one after the other.
+
+# Served from a webserver and from the file system alike: no host to bake into
+# a page, and site-relative URLs rewritten relative to the page carrying them.
+baseURL: /
+relativeURLs: true
+
+title: IDs
+
+outputs:
+  home:
+    - html
+    - print
+  section:
+    - html
+    - print
+  page:
+    - html
+    - print
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true

@@ -1,0 +1,19 @@
+# Duplicate IDs this site provokes on purpose, accepted as a known gap.
+#
+# A render hook can't tell where it is beyond its kind and `.Ordinal`, and Hugo
+# restarts that count in every piece of Markdown rendered on its own - inside a
+# shortcode, or by the theme's `RenderString`. Its content tells it apart from
+# the rest, so only elements identical in kind, count and content collide: the
+# same alert, image or graph in the content and in `details` or `tab`. Hugo
+# offers nothing better yet (gohugoio/hugo#14670). Delete a line once a theme
+# change makes it unique, so a regression fails the suite again.
+
+boxes/index.html: R-box-label-d8ce64cfcb98fb9dc0e163705ba086aa
+boxes/index.print.html: R-box-label-d8ce64cfcb98fb9dc0e163705ba086aa
+images/index.html: R-image-56c6ee7cffd294d7be6266e4342f309f
+images/index.html: R-mermaid-bef8a70cab23aad48fe316c86afd31ab
+images/index.print.html: R-image-56c6ee7cffd294d7be6266e4342f309f
+images/index.print.html: R-mermaid-bef8a70cab23aad48fe316c86afd31ab
+index.print.html: R-box-label-d8ce64cfcb98fb9dc0e163705ba086aa
+index.print.html: R-image-56c6ee7cffd294d7be6266e4342f309f
+index.print.html: R-mermaid-bef8a70cab23aad48fe316c86afd31ab

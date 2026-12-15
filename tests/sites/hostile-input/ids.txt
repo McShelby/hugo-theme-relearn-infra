@@ -1,0 +1,9 @@
+# Duplicate IDs this site provokes on purpose, accepted as a known gap.
+#
+# The `hostile` shortcode calls the theme's partials the way a template does,
+# without telling them where on the page it is, and these pages show the same
+# image over and over. With nothing else to tell them apart, the enlarged
+# copies share one ID.
+
+figure/index.html: R-image-
+images-links/index.html: R-image-

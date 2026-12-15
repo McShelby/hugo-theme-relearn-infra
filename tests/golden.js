@@ -20,6 +20,7 @@ import { build, hugoVersion } from '../runner/hugo.js';
 import { assemble, resolveEnvironmentDir, DEFAULT_ENVIRONMENT } from '../runner/config.js';
 import { loadCases, siteMetaDir, LAYERS, CaseError } from '../runner/cases.js';
 import { resolveThemeDir, themeVersion } from '../runner/paths.js';
+import { duplicateIds } from '../runner/ids.js';
 import { compare, copyTree, listing, update } from '../runner/snapshot.js';
 import { maskedFingerprint, maskedName, vendoredOutputs } from '../runner/vendored.js';
 
@@ -178,6 +179,17 @@ for (const result of targets) {
   const layer = LAYERS[Math.min(declared, allowed)];
   if (layer !== result.layer) {
     notes.push(`layer reduced to ${layer}: hugo=${hugo} is not a reference version`);
+  }
+
+  // A duplicate ID breaks a page whatever the baseline holds, so it fails an
+  // update as much as a comparison - unless the site's `ids.txt` accepts it.
+  if (built) {
+    const accepted = [...new Set(result.builds.map((b) => siteMetaDir(b.name)))].flatMap((dir) => readBaseline(path.join(dir, 'ids.txt')));
+    report(
+      failures,
+      'duplicate generated ID(s)',
+      duplicateIds(destDir).filter((d) => !accepted.some((a) => d.includes(a)))
+    );
   }
 
   const built_with = [...versions].sort().join(' ');

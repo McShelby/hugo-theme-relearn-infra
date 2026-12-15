@@ -191,7 +191,7 @@ That is not laziness. Hugo legitimately changes what it emits between releases: 
 
 ### Why byte comparison works
 
-Hugo's output is deliberately not reproducible by default — cache-busting hashes and generated element IDs differ per build. The `testing` environment turns that off (`disableAssetsBusting`, `disableRandomIds`, `disableGeneratorVersion`, `disableHugoGeneratorInject`, minification off), which is why almost every case names it.
+Hugo's output is deliberately not reproducible by default — cache-busting hashes differ per build. The `testing` environment turns that off (`disableAssetsBusting`, `disableGeneratorVersion`, `disableHugoGeneratorInject`, minification off), which is why almost every case names it.
 
 A site does not repeat those switches. Its own configuration describes the site; reproducibility comes from the environment, in one place rather than one per site.
 
@@ -218,6 +218,10 @@ Each sits beside the thing it describes. A site's file is checked against the bu
 These files are a record of known outstanding work, **not a place to silence noise**. Adding a line means consciously accepting a defect. Delete a line as soon as the underlying issue is fixed, so a regression fails the suite again.
 
 `tests/warnings.txt` currently records the Hugo APIs the theme still relies on that have been deprecated in 0.156–0.158, at both template and configuration level. None break a build yet; all of them will when Hugo removes the API.
+
+### Duplicate IDs
+
+A generated ID (`R-…`) that occurs twice in one HTML file fails a run, on `--update` too. `tests/sites/<site>/ids.txt` accepts known duplicates the site provokes; each line is a substring of the reported `<file>: <id>`. Like a warning baseline, it records outstanding work: delete a line once the duplicate is gone.
 
 ### Adding a case
 

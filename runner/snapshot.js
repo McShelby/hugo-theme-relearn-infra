@@ -1,8 +1,8 @@
 // Golden-file comparison of a built site against committed expected output.
 //
 // The `testing` environment makes Hugo's output deterministic
-// (disableAssetsBusting, disableRandomIds, disableGeneratorVersion, minify
-// off), which is what makes byte comparison viable at all.
+// (disableAssetsBusting, disableGeneratorVersion, minify off), which is what
+// makes byte comparison viable at all.
 //
 // The comparison is over raw bytes, line endings included. Both repositories
 // check out with `eol=lf`, so output is LF whoever built it, and a CRLF file

@@ -1,0 +1,7 @@
+# Each generated ID has to be unique in the document it lands in, wherever the
+# element it names was written: nested in another shortcode, in Markdown a
+# shortcode renders itself, or on a page whose print puts it beside the same
+# element of its sibling.
+
+site: ids
+environment: testing

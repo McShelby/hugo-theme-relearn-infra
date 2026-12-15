@@ -1,0 +1,8 @@
+# Duplicate IDs this site provokes on purpose, accepted as a known gap.
+#
+# The `imagecall` shortcode calls the theme's image partial the way a template
+# does, without telling it where on the page it is, and shows the same image
+# over and over. With nothing else to tell them apart, the enlarged copies
+# share one ID.
+
+template/index.html: R-image-
