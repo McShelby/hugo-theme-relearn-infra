@@ -40,3 +40,8 @@ params:
       identifier: home
     - type: menu
       identifier: shortcuts
+
+# Keeps Hugo from writing a `jsconfig.json` into `assets` each time it
+# bundles the theme's scripts, as the theme recommends.
+build:
+  noJSConfigInAssets: true
