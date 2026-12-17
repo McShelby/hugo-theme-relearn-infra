@@ -81,9 +81,11 @@ function searchPage(siteDir, lang) {
   input.form = element();
   const hint = element();
   const list = element();
-  const config = element();
-  config.textContent = '{ "indexFile": "index" }';
-  const elements = { '#R-searchresults': list, '.searchform input.search-by': input, '.searchhint': hint, '#R-search-config': config };
+  const siteConfig = element();
+  siteConfig.textContent = '{ "indexFile": "index" }';
+  const pageConfig = element();
+  pageConfig.dataset = { relBasePath: '.', relBaseUri: '' };
+  const elements = { '#R-searchresults': list, '.searchform input.search-by': input, '.searchhint': hint, '#R-search-site-config': siteConfig, '#R-search-page-config': pageConfig };
   const logged = [];
   const log = (...args) => logged.push(args.join(' '));
   let context;
@@ -117,7 +119,7 @@ function searchPage(siteDir, lang) {
     T_No_results_found: 'none',
     T_N_results_found: 'found {1}',
     T_Did_you_mean: '{0}',
-    relearn: { relBasePath: '.', relBaseUri: '', absBaseUri: '', markSearch() {} },
+    relearn: { absBaseUri: '', markSearch() {} },
   };
   window.window = window;
   window.self = window;
