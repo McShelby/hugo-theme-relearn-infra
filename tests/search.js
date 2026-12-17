@@ -70,6 +70,31 @@ function built(dir, pattern) {
 }
 
 /**
+ * The home page of one language of a built site, as far as the search reads it:
+ * the language of the page, the bundle of the search and what its script tells.
+ * The sites of several languages may share the bundle.
+ */
+function homePage(siteDir, lang) {
+  for (const file of [`${lang}/index.html`, 'index.html']) {
+    const html = path.join(siteDir, file);
+    if (!fs.existsSync(html)) {
+      continue;
+    }
+    const text = fs.readFileSync(html, 'utf8');
+    const script = text.match(/<script [^>]*id="R-search-page-config"[^>]*>/)?.[0] ?? '';
+    const attr = (name) => script.match(new RegExp(` ${name}="([^"]*)"`))?.[1];
+    if (attr('data-language-name') == lang) {
+      return {
+        lang: text.match(/<html [^>]*lang="([^"]*)"/)[1],
+        script: path.join(siteDir, 'js', path.basename(attr('src'))),
+        dataset: { home: attr('data-home'), languageName: lang, relBasePath: '.', relBaseUri: '' },
+      };
+    }
+  }
+  throw new Error(`no home page of ${lang} in ${siteDir}`);
+}
+
+/**
  * The search page of one language of a built site.
  *
  * Returns a function that searches for a term and returns the hint and the
@@ -77,6 +102,7 @@ function built(dir, pattern) {
  * are searched for without waiting for the answers in between.
  */
 function searchPage(siteDir, lang) {
+  const home = homePage(siteDir, lang);
   const input = element();
   input.form = element();
   const hint = element();
@@ -84,7 +110,7 @@ function searchPage(siteDir, lang) {
   const siteConfig = element();
   siteConfig.textContent = '{ "indexFile": "index" }';
   const pageConfig = element();
-  pageConfig.dataset = { relBasePath: '.', relBaseUri: '' };
+  pageConfig.dataset = home.dataset;
   const elements = { '#R-searchresults': list, '.searchform input.search-by': input, '.searchhint': hint, '#R-search-site-config': siteConfig, '#R-search-page-config': pageConfig };
   const logged = [];
   const log = (...args) => logged.push(args.join(' '));
@@ -103,6 +129,7 @@ function searchPage(siteDir, lang) {
     URL,
     document: {
       readyState: 'complete',
+      documentElement: { lang: home.lang },
       querySelector: (selector) => elements[selector] ?? null,
       querySelectorAll: () => [],
       addEventListener() {},
@@ -116,15 +143,12 @@ function searchPage(siteDir, lang) {
         },
       },
     },
-    T_No_results_found: 'none',
-    T_N_results_found: 'found {1}',
-    T_Did_you_mean: '{0}',
     relearn: { absBaseUri: '', markSearch() {} },
   };
   window.window = window;
   window.self = window;
   context = vm.createContext(window);
-  vm.runInContext(fs.readFileSync(built(path.join(siteDir, 'js'), new RegExp(`^search\\.${lang}\\..*js$|^search\\.${lang}\\.js$`)), 'utf8'), context);
+  vm.runInContext(fs.readFileSync(home.script, 'utf8'), context);
 
   return async (term) => {
     list.children = [];
@@ -172,13 +196,14 @@ function buildSite(siteDir, name, adapter, injectTheme) {
 
 // What each language brings along on its own: accents left out, other forms of
 // a word, words without spaces between them. `finds` are the terms typed, each
-// of them has to find the page holding the heading and the text.
+// of them has to find the page holding the heading and the text. `forms` are
+// those only an adapter knowing the forms of a word finds.
 const languages = {
-  ar: { heading: 'المدرسة', text: 'ذهب الولد إلى المدرسة صباحا.', finds: ['المدرسة', 'مدرسة'] },
+  ar: { heading: 'المدرسة', text: 'ذهب الولد إلى المدرسة صباحا.', finds: ['المدرسة'], forms: ['مدرسة'] },
   da: { heading: 'Bøger', text: 'Jeg læser gode bøger.', finds: ['bøger', 'læser'] },
   de: { heading: 'Häuser bauen', text: 'Die Häuser werden im Frühling gebaut.', finds: ['haus', 'Häuser'] },
   en: { heading: 'Installing themes', text: 'You are installing the theme quickly.', finds: ['install', 'installed'] },
-  es: { heading: 'Respiración', text: 'La respiración es importante.', finds: ['respiracion', 'respiraciones', 'respiración'] },
+  es: { heading: 'Respiración', text: 'La respiración es importante.', finds: ['respiracion', 'respiración'], forms: ['respiraciones'] },
   fa: { heading: 'کتاب‌ها', text: 'من کتاب‌های خوبی می‌خوانم.', finds: ['کتاب', 'خوبی'] },
   fi: { heading: 'Talot', text: 'Vanhat talot ovat kauniita.', finds: ['talo', 'kauniita'] },
   fr: { heading: 'Élève', text: 'Un élève travaille à l’école.', finds: ['eleve', "l'école"] },
@@ -191,7 +216,7 @@ const languages = {
   pl: { heading: 'Łódź', text: 'Łódź, żółty i właściwości.', finds: ['lodz', 'zolty', 'wlasciwosci', 'łódź'] },
   pt: { heading: 'Coração', text: 'O coração bate sempre.', finds: ['coracao', 'coração'] },
   ro: { heading: 'Școală', text: 'Elevii merg la școală.', finds: ['scoala', 'școală'] },
-  ru: { heading: 'Книги', text: 'Я читаю интересные книги.', finds: ['книга', 'книги'] },
+  ru: { heading: 'Книги', text: 'Я читаю интересные книги.', finds: ['книги'], forms: ['книга'] },
   tr: { heading: 'Şehir', text: 'İstanbul büyük bir şehir, ışık ve kapı.', finds: ['sehir', 'istanbul', 'isik', 'kapi', 'kapı'] },
   vi: { heading: 'Thư viện', text: 'Tôi đọc sách ở thư viện.', finds: ['thư viện', 'sách'] },
   zh: { heading: '北京天气', text: '今天北京的天气非常好。', finds: ['北京', '天气'] },
@@ -215,6 +240,13 @@ for (const [lang, { heading, text }] of Object.entries(languages)) {
 // all sections are left out, unless one tells otherwise
 config += "[[cascade]]\n[cascade.target]\nkind = 'section'\n[cascade.params.search]\nexclude = true\n";
 write(siteDir, 'hugo.toml', config);
+
+// the answers of the search in the same words for every language, so the checks
+// can read them; the site's own texts take the place of the theme's
+const texts = "[No-results-found]\nother = 'none'\n[N-results-found]\nother = 'found {1}'\n[Did-you-mean]\nother = '{0}'\n";
+for (const lang of Object.keys(languages)) {
+  write(siteDir, `i18n/${lang}.toml`, texts);
+}
 
 const exclude = (value) => `params:\n  search:\n    exclude: ${value}\n`;
 write(siteDir, 'content/en/titled.md', '---\ntitle: Penguin\n---\nAll about the penguin.\n');
@@ -242,21 +274,29 @@ write(siteDir, 'content/tr/merkez.md', '---\ntitle: "4"\n---\nİzmir merkezi.\n'
 // the base path and the name of the home page belong to no page
 const uglyDir = path.join(tmp, 'ugly');
 write(uglyDir, 'hugo.toml', "baseURL = 'http://localhost/base/'\nuglyURLs = true\n");
+write(uglyDir, 'i18n/en.toml', texts);
 write(uglyDir, 'content/_index.md', '---\ntitle: "1"\n---\n');
 write(uglyDir, 'content/folder/_index.md', '---\ntitle: "2"\n---\n');
 
 const lunr = buildSite(siteDir, 'site', 'lunr', true);
+const orama = buildSite(siteDir, 'site', 'orama', true);
 
-for (const [lang, { finds }] of Object.entries(languages)) {
-  await check(`${lang} finds ${finds.join(', ')}`, async () => {
-    const search = searchPage(lunr, lang);
-    for (const term of finds) {
-      const { hint, results } = await search(term);
-      assert.ok(results[0]?.page.endsWith('/page/'), `"${term}" found ${results.map((r) => r.page).join(', ') || 'nothing'}`);
-      assert.ok(hint.startsWith('found'), `"${term}" was answered by "${hint}"`);
-      assert.ok(results[0].context, `"${term}" gave no excerpt`);
-    }
-  });
+for (const [adapter, dir] of Object.entries({ lunr, orama })) {
+  for (const [lang, { finds: written, forms = [] }] of Object.entries(languages)) {
+    const finds = adapter == 'lunr' ? written.concat(forms) : written;
+    await check(`${adapter} in ${lang} finds ${finds.join(', ')}`, async () => {
+      const search = searchPage(dir, lang);
+      for (const term of finds) {
+        const { hint, results } = await search(term);
+        assert.ok(results[0]?.page.endsWith('/page/'), `"${term}" found ${results.map((r) => r.page).join(', ') || 'nothing'}`);
+        assert.ok(hint.startsWith('found'), `"${term}" was answered by "${hint}"`);
+        // Orama doesn't tell the words it found, so one typed another way has none
+        if (adapter == 'lunr') {
+          assert.ok(results[0].context, `"${term}" gave no excerpt`);
+        }
+      }
+    });
+  }
 }
 
 // -------------------------------------------------------------- the results
@@ -326,7 +366,7 @@ await check('a long paragraph without spaces is shown without delay', async () =
 });
 
 for (const adapter of ['lunr', 'orama']) {
-  const search = adapter == 'lunr' ? english : searchPage(buildSite(siteDir, 'site', adapter, true), 'en');
+  const search = adapter == 'lunr' ? english : searchPage(orama, 'en');
 
   await check(`${adapter} lists the results of the latest search only`, async () => {
     assert.deepStrictEqual(pagesOf(await search(['tram', 'penguin', 'penguin'])), ['titled', 'plain']);
