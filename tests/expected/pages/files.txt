@@ -3,8 +3,7 @@ categories/index.html
 categories/index.xml
 css/format-html.css
 css/format-print.css
-css/search.css
-css/swagger.css
+css/theme-search.css
 css/theme.css
 dates/alpha/index.html
 dates/alpha/index.source.md
@@ -64,9 +63,9 @@ invalid/second/index.html
 invalid/second/index.source.md
 invalid/third/index.html
 invalid/third/index.source.md
-js/search.en.js
-js/theme-head.524f6843f2109f439251cce6a8194583.js
-js/theme.js
+js/theme-boot.6715ad5531a9f775ea278d6e25bac645.js
+js/theme-defer.0c8e5be27bd72aeffddf3a5756f8afac.js
+js/theme-search.ef7b0e7b0ee27d0895bcbaf818fc81ce.js
 layout/four/four-a/index.html
 layout/four/four-a/index.source.md
 layout/four/index.html

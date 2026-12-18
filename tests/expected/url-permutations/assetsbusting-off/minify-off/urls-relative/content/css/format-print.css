@@ -505,7 +505,11 @@ article .R-taxonomy {
      by equal room above and below, whatever the font */
   margin-top: 2.25rem;
   padding-bottom: 2.25rem;
+  padding-top: 0;
   text-box: trim-both cap alphabetic;
+}
+#R-body h1 + hr {
+  margin-top: -1rem;
 }
 
 /* Pages shortcode */
@@ -569,6 +573,7 @@ a.print-url:not(:is(h1, h2, h3, h4, h5, h6, .headline, .footline, .card) *)::aft
 #R-body #R-main > .flex-block-wrapper article.narrow > .article-subheading {
   /* leads the heading, so it takes the room above it, the same way */
   margin-top: 2.25rem;
+  padding-top: 0;
   text-box: trim-both cap alphabetic;
 }
 /* paper can't be clicked, so what is collapsed on screen is shown; nothing rolls
@@ -709,6 +714,9 @@ th,
 thead td,
 td {
   border-inline-end-color: var(--print-divider-color);
+}
+hr {
+  margin: 1.5rem 0;
 }
 #R-body hr {
   border-bottom-width: 1px;
