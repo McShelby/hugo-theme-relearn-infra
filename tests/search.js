@@ -86,7 +86,8 @@ function homePage(siteDir, lang) {
     if (attr('data-language-name') == lang) {
       return {
         lang: text.match(/<html [^>]*lang="([^"]*)"/)[1],
-        script: path.join(siteDir, 'js', path.basename(attr('src'))),
+        // outside the search page the script only gets its source once a box has the focus
+        script: path.join(siteDir, 'js', path.basename(attr('src') ?? attr('data-src'))),
         dataset: { home: attr('data-home'), languageName: lang, relBasePath: '.', relBaseUri: '' },
       };
     }
