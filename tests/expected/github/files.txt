@@ -307,8 +307,8 @@ configuration/sitemanagement/versioning/index.html
 configuration/sitemanagement/versioning/index.md
 configuration/sitemanagement/versioning/index.print.html
 configuration/sitemanagement/versioning/index.source.md
-css/format-html.min.ea6f75b8c0261c64f24d1c5f42eb19e1ac32c3d163e51878f0cf7cc9bab3d603.css
-css/format-print.min.3fec31ba310a60738eda43f9b699a46d6614ef32485f420cc8ac30952f665fa1.css
+css/format-html.min.fdb0cb82d04e562d87c93d683bf6996b024e163e23949aa151a7ab5f01c72c95.css
+css/format-print.min.a8afbc5d623a3562bbe2121506a03e652a68591277e9d3ed5fa52e3ef7ec304d.css
 css/poesie-autumn/corner.svg
 css/poesie-autumn/ground-end.svg
 css/poesie-autumn/ground-start.svg
