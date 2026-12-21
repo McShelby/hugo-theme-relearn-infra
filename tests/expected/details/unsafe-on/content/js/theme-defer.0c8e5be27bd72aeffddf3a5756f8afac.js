@@ -1,8 +1,8 @@
 (() => {
-  // ns-hugo-params:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\core.js
+  // ns-hugo-params:js/theme-defer/core.js
   var translations = { en: { Browser_unsupported_feature: "This browser doesn't support this feature", Change_sorting: "Change sorting", Close_graph: "Close enlarged graph", Copied_to_clipboard: "Text copied to clipboard!", Copy_to_clipboard: "Copy text to clipboard", Deleted_text_end: "End of deleted text", Deleted_text_start: "Start of deleted text", Enlarge_graph: "Enlarge graph", History_cleared: "History cleared", Inserted_text_end: "End of inserted text", Inserted_text_start: "Start of inserted text", Link_copied_to_clipboard: "Link copied to clipboard!", N_matches_on_page: { "1": '{1} match for "{0}" on this page', "1000000": '{1} matches for "{0}" on this page', "11": '{1} matches for "{0}" on this page', "2": '{1} matches for "{0}" on this page', "21": '{1} matches for "{0}" on this page', "3": '{1} matches for "{0}" on this page', "6": '{1} matches for "{0}" on this page', "7": '{1} matches for "{0}" on this page' }, Reset_sorting: "Reset sorting", Reset_view: "Reset view", Sort_key_ascending: "sorted at position {0}, ascending", Sort_key_descending: "sorted at position {0}, descending", Sortable_columns: "Column headers with buttons are sortable.", Sorted_by_ascending: 'Sorted by "{0}", ascending', Sorted_by_descending: 'Sorted by "{0}", descending', Sorting_reset: "Sorting reset!", Unsorted_by: 'No longer sorted by "{0}"', View_reset: "View reset!" } };
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\core.js
+  // ns-hugo-imp:js/theme-defer/core.js
   window.relearn = window.relearn || {};
   var T = translations[document.querySelector("#R-theme-page-config").dataset.languageName];
   var isPrint = document.querySelector("body").classList.contains("print");
@@ -103,7 +103,7 @@
     return c;
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\toast.js
+  // ns-hugo-imp:js/theme-defer/toast.js
   function showToast(message) {
     if (!message) return;
     var container = document.querySelector("#toast-container");
@@ -130,7 +130,7 @@
     });
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\overlay.js
+  // ns-hugo-imp:js/theme-defer/overlay.js
   function navShortcutHandler(event) {
     if (!event.shiftKey && event.altKey && event.ctrlKey && !event.metaKey && event.which == 78) {
       toggleNav();
@@ -498,7 +498,7 @@
     }
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\keys.js
+  // ns-hugo-imp:js/theme-defer/keys.js
   function initArrowVerticalNav() {
     document.addEventListener("keydown", function(event) {
       if (event.shiftKey || event.ctrlKey || !event.altKey || event.metaKey || event.key != "ArrowUp" && event.key != "ArrowDown") {
@@ -651,7 +651,7 @@
     });
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\scrollbar.js
+  // ns-hugo-imp:js/theme-defer/scrollbar.js
   function initMenuThumb(elm) {
     if (!document.documentElement.classList.contains("classic-scrollbars")) {
       return;
@@ -818,7 +818,7 @@
     initMenuThumb(elm);
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\switcher.js
+  // ns-hugo-imp:js/theme-defer/switcher.js
   function handleLanguageSwitcher() {
     document.querySelectorAll(".R-languageswitcher select").forEach(function(select) {
       select.addEventListener("change", function(event) {
@@ -872,7 +872,7 @@
     });
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\history.js
+  // ns-hugo-imp:js/theme-defer/history.js
   function clearHistory() {
     var visitedItem = window.relearn.absBaseUri + "/visited-url";
     for (var item in window.sessionStorage) {
@@ -962,7 +962,7 @@
     });
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\clipboard.js
+  // ns-hugo-imp:js/theme-defer/clipboard.js
   var pageConfig = document.querySelector("#R-theme-page-config").dataset;
   var disableInlineCopyToClipboard = "disableInlineCopyToClipboard" in pageConfig;
   var enableBlockCodeWrap = "enableBlockCodeWrap" in pageConfig;
@@ -1179,7 +1179,7 @@
     });
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\table.js
+  // ns-hugo-imp:js/theme-defer/table.js
   function sortableTableCells(row) {
     var cells = [];
     Array.from(row.cells).forEach(function(cell) {
@@ -1315,7 +1315,7 @@
     });
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\tabs.js
+  // ns-hugo-imp:js/theme-defer/tabs.js
   function switchTab(tabGroup, tabId, button) {
     var holdButton = holdInPlace(button, function() {
       return animations.some(function(animation) {
@@ -1416,7 +1416,7 @@
     });
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\details.js
+  // ns-hugo-imp:js/theme-defer/details.js
   function handleExpanders() {
     document.addEventListener("click", function(event) {
       var label = event.target.closest("details.expand[name] > summary");
@@ -1444,7 +1444,7 @@
     );
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\image.js
+  // ns-hugo-imp:js/theme-defer/image.js
   function imageKeyHandler(event) {
     var shown = document.querySelector(".lightbox-back:target");
     if (!shown) {
@@ -1505,7 +1505,7 @@
     });
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\mermaid.js
+  // ns-hugo-imp:js/theme-defer/mermaid.js
   function mermaidLightbox(box, show) {
     box.classList.toggle("lightbox", show);
     if (show) {
@@ -2051,7 +2051,7 @@
     }
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\openapi.js
+  // ns-hugo-imp:js/theme-defer/openapi.js
   var openapiStates = /* @__PURE__ */ new WeakMap();
   var openapiInitialized = false;
   function initOpenapi(update, attrs) {
@@ -2278,7 +2278,7 @@
     });
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\plural.js
+  // ns-hugo-imp:js/theme-defer/plural.js
   function pluralForm(forms, count) {
     if (typeof forms == "string") {
       return forms;
@@ -2292,7 +2292,7 @@
     return forms[sample ?? samples.at(-1)];
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\search.js
+  // ns-hugo-imp:js/theme-defer/search.js
   function searchShortcutHandler(event) {
     if (!event.shiftKey && event.altKey && event.ctrlKey && !event.metaKey && event.which == 70) {
       showSearch();
@@ -2642,7 +2642,7 @@
     window.relearn.executeInitialSearch && window.relearn.executeInitialSearch();
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\a11y.js
+  // ns-hugo-imp:js/theme-defer/a11y.js
   function initOverflowTitle() {
     document.addEventListener("pointerover", function(event) {
       var e = event.target.closest("[data-overflow-title]");
@@ -2673,7 +2673,7 @@
     });
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\print.js
+  // ns-hugo-imp:js/theme-defer/print.js
   function initPrintLogo() {
     var logo = document.querySelector("#R-logo");
     if (!logo) {

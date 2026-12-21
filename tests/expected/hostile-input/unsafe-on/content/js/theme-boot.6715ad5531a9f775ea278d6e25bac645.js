@@ -1,11 +1,11 @@
 
 ;
 (() => {
-  // ns-hugo-params:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-boot\config.js
+  // ns-hugo-params:js/theme-boot/config.js
   var forceDefaultThemeVariant = false;
   var themeVariants = [{ auto: ["relearn-light", "relearn-dark"], identifier: "auto", name: "Auto", params: {} }];
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-boot\config.js
+  // ns-hugo-imp:js/theme-boot/config.js
   var themeVariants2 = themeVariants;
   var forceDefaultThemeVariant2 = forceDefaultThemeVariant;
   var themevariants = themeVariants2.filter(function(variant) {
@@ -21,7 +21,7 @@
     window.relearn.themevariants = themevariants;
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-boot\styles.js
+  // ns-hugo-imp:js/theme-boot/styles.js
   function init2() {
     document.querySelectorAll("link.R-async-style").forEach(function(link) {
       var apply = function() {
@@ -35,7 +35,7 @@
     });
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-boot\icons.js
+  // ns-hugo-imp:js/theme-boot/icons.js
   function init3() {
     var root = document.documentElement;
     var isLoaded = false;
@@ -68,7 +68,7 @@
     requestAnimationFrame(watch);
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-boot\transitions.js
+  // ns-hugo-imp:js/theme-boot/transitions.js
   function finishTransitions() {
     document.getAnimations().forEach(function(animation) {
       if (animation instanceof CSSTransition) {
@@ -85,7 +85,7 @@
     });
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-boot\variant.js
+  // ns-hugo-imp:js/theme-boot/variant.js
   var variantChannel;
   var cookieStorage;
   function createCookieStorage() {
@@ -325,7 +325,7 @@
     window.relearn.fadeVariant = fadeVariant;
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-boot\tabs.js
+  // ns-hugo-imp:js/theme-boot/tabs.js
   function selectTab(tabGroup, tabId) {
     var tabs = Array.from(document.querySelectorAll('.tab-panel[data-tab-group="' + tabGroup + '"]')).filter(function(e) {
       return !!e.querySelector('[data-tab-item="' + tabId + '"]');
@@ -349,7 +349,7 @@
     window.relearn.selectTab = selectTab;
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-boot\menu.js
+  // ns-hugo-imp:js/theme-boot/menu.js
   function centerActiveMenuEntry() {
     var e = document.querySelector("#R-content-wrapper li.active a");
     if (e) {
@@ -363,7 +363,7 @@
     window.relearn.centerActiveMenuEntry = centerActiveMenuEntry;
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-boot\restore.js
+  // ns-hugo-imp:js/theme-boot/restore.js
   function init8() {
     var tabSelections = JSON.parse(window.localStorage.getItem(absBaseUri + "/tab-selections") || "{}");
     var isMenuComplete = false;
@@ -389,7 +389,7 @@
     );
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-boot\layout.js
+  // ns-hugo-imp:js/theme-boot/layout.js
   function init9() {
     var scrollbarSize = (function() {
       var scrollDiv = document.createElement("div");

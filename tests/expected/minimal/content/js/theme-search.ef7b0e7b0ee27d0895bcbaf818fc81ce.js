@@ -33,9 +33,9 @@
     mod
   ));
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\auto-complete\auto-complete.js
+  // ns-hugo-imp:js/auto-complete/auto-complete.js
   var require_auto_complete = __commonJS({
-    "ns-hugo-imp:C:\\Daten\\S\xF6ren\\repos\\hugo-theme-relearn\\assets\\js\\auto-complete\\auto-complete.js"(exports, module) {
+    "ns-hugo-imp:js/auto-complete/auto-complete.js"(exports, module) {
       var autoComplete2 = /* @__PURE__ */ (function() {
         var instances = 0;
         function autoComplete3(options) {
@@ -345,9 +345,9 @@
     }
   });
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\lunr\lunr.min.js
+  // ns-hugo-imp:js/lunr/lunr.min.js
   var require_lunr_min = __commonJS({
-    "ns-hugo-imp:C:\\Daten\\S\xF6ren\\repos\\hugo-theme-relearn\\assets\\js\\lunr\\lunr.min.js"(exports, module) {
+    "ns-hugo-imp:js/lunr/lunr.min.js"(exports, module) {
       !(function() {
         var e = function(t) {
           var r = new e.Builder();
@@ -1072,9 +1072,9 @@
     }
   });
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\lunr\lunr.stemmer.support.min.js
+  // ns-hugo-imp:js/lunr/lunr.stemmer.support.min.js
   var require_lunr_stemmer_support_min = __commonJS({
-    "ns-hugo-imp:C:\\Daten\\S\xF6ren\\repos\\hugo-theme-relearn\\assets\\js\\lunr\\lunr.stemmer.support.min.js"(exports, module) {
+    "ns-hugo-imp:js/lunr/lunr.stemmer.support.min.js"(exports, module) {
       !(function(r, i) {
         "function" == typeof define && define.amd ? define(i) : "object" == typeof exports ? module.exports = i() : i()(r.lunr);
       })(exports, function() {
@@ -1237,13 +1237,13 @@
     }
   });
 
-  // ns-hugo-params:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-search\index.js
+  // ns-hugo-params:js/theme-search/index.js
   var translations = { en: { Did_you_mean: 'Did you mean "{0}"?', N_results_found: { "1": '{1} result found for "{0}"', "1000000": '{1} results found for "{0}"', "11": '{1} results found for "{0}"', "2": '{1} results found for "{0}"', "21": '{1} results found for "{0}"', "3": '{1} results found for "{0}"', "6": '{1} results found for "{0}"', "7": '{1} results found for "{0}"' }, No_results_found: 'No results found for "{0}"' } };
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-search\index.js
+  // ns-hugo-imp:js/theme-search/index.js
   var import_auto_complete = __toESM(require_auto_complete());
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-defer\plural.js
+  // ns-hugo-imp:js/theme-defer/plural.js
   function pluralForm(forms, count) {
     if (typeof forms == "string") {
       return forms;
@@ -1257,7 +1257,7 @@
     return forms[sample ?? samples.at(-1)];
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-search\index.js
+  // ns-hugo-imp:js/theme-search/index.js
   var pageConfig = document.querySelector("#R-search-page-config").dataset;
   var T = translations[pageConfig.languageName];
   var adapter = null;
@@ -1687,7 +1687,7 @@
     ready(initSearchAfterLoad);
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-search\adapter\lunr.js
+  // ns-hugo-imp:js/theme-search/adapter/lunr.js
   var lunr_exports = {};
   __export(lunr_exports, {
     addLanguage: () => addLanguage,
@@ -1697,19 +1697,19 @@
     suggest: () => suggest
   });
 
-  // ns-hugo-params:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-search\adapter\lunr.js
+  // ns-hugo-params:js/theme-search/adapter/lunr.js
   var contentLangs = ["en"];
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-search\adapter\lunr.js
+  // ns-hugo-imp:js/theme-search/adapter/lunr.js
   var import_lunr_min = __toESM(require_lunr_min());
   var import_lunr_stemmer_support_min = __toESM(require_lunr_stemmer_support_min());
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-search\accents.js
+  // ns-hugo-imp:js/theme-search/accents.js
   function withoutAccents(word) {
     return word.normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC").replace(/ł/g, "l").replace(/ı/g, "i");
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-search\searchindex.js
+  // ns-hugo-imp:js/theme-search/searchindex.js
   function loadIndex() {
     var config = JSON.parse(document.querySelector("#R-search-site-config").textContent);
     var relBasePath = document.querySelector("#R-search-page-config").dataset.relBasePath;
@@ -1730,7 +1730,7 @@
     });
   }
 
-  // ns-hugo-imp:C:\Daten\Sören\repos\hugo-theme-relearn\assets\js\theme-search\adapter\lunr.js
+  // ns-hugo-imp:js/theme-search/adapter/lunr.js
   var lunrIndex;
   var pagesIndex;
   var searchSetup;
