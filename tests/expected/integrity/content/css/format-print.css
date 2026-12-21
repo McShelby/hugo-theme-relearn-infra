@@ -226,7 +226,7 @@
 :root[data-r-theme-variant='auto'],
 :root[data-r-theme-variant^='my-custom-'] {
 /* Generated using: hugo gen chromastyles --style monokailight */
-/* Adjusted by hand: background-color of Background and PreWrapper set to #f8f8f8 */
+/* Adjusted by hand: background-color of Background and PreWrapper set to #f8f8f8, Error set to color #960050 without background-color, color of Comment and its subtypes set to #a7a187, -webkit-text-size-adjust of PreWrapper removed */
 
 /* Background */ .bg { color:#272822;background-color:#f8f8f8; }
 /* PreWrapper */ .chroma { color:#272822;background-color:#f8f8f8; }
@@ -291,6 +291,7 @@
 /* LiteralNumberOct */ .chroma .mo { color:#ae81ff }
 /* Operator */ .chroma .o { color:#f92672 }
 /* OperatorWord */ .chroma .ow { color:#f92672 }
+/* OperatorReserved */ .chroma .or { color:#f92672 }
 /* Punctuation */ .chroma .p { color:#111 }
 /* Comment */ .chroma .c { color:#a7a187 }
 /* CommentHashbang */ .chroma .ch { color:#a7a187 }
