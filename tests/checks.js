@@ -2,12 +2,13 @@
 //
 // Checks on what building sites cannot exercise.
 //
-// Two things: the suite's own machinery - a merge that has to match Hugo's, a
+// Three things: the suite's own machinery - a merge that has to match Hugo's, a
 // filename convention with a surprising unwrap rule, and a dozen validations
-// whose whole job is to abort - and the theme's dependency declaration, which
-// nothing else in the suite would notice going stale. A merge bug shows up in
-// a build as a wrong baseline, and an abort that never fires shows up as
-// nothing at all.
+// whose whole job is to abort - the theme's dependency declaration, which
+// nothing else in the suite would notice going stale, and the IDs the theme
+// logs its messages under, which only show when a message fires. A merge bug
+// shows up in a build as a wrong baseline, and an abort that never fires shows
+// up as nothing at all.
 //
 //   npm run checks
 
@@ -615,6 +616,51 @@ check('the serial number tracks the contents', () => {
 // `npm test` runs. Asserting it here as well would break `npm run test:update`:
 // the checks run first, so a stale document - the reason for running it -
 // would abort the chain before `sbom:update` could write a fresh one.
+
+check('the theme logs every message under an ID of its own', () => {
+  // A site silences a message by listing its ID in `ignoreLogs`, and Hugo
+  // doesn't show the ID, so `_relearn/warn.gotmpl` and `_relearn/error.gotmpl`
+  // name it in the message. A bare `warnf` or `errorf` would give a site no
+  // way to silence it. An ID built from a parameter is left to its call site.
+  const helpers = new Set(['layouts/_partials/_relearn/warn.gotmpl', 'layouts/_partials/_relearn/error.gotmpl']);
+  const call = /\{\{-?\s*(warnf|errorf|warnidf|erroridf)\b/;
+  const id = /partial "_relearn\/(?:warn|error)\.gotmpl" \(dict "id" "([^"]*)"/g;
+  const pattern = /^relearn-[a-z0-9]+(?:-[a-z0-9]+)+$/;
+  const seen = new Map();
+  const problems = [];
+
+  for (const root of ['layouts', 'docs/layouts']) {
+    for (const entry of fs.readdirSync(path.join(themeDir, root), { recursive: true, withFileTypes: true })) {
+      if (!entry.isFile()) {
+        continue;
+      }
+      const rel = path.relative(themeDir, path.join(entry.parentPath, entry.name)).split(path.sep).join('/');
+      if (helpers.has(rel)) {
+        continue;
+      }
+      fs.readFileSync(path.join(themeDir, rel), 'utf8')
+        .split('\n')
+        .forEach((text, index) => {
+          const where = `${rel}:${index + 1}`;
+          const bare = text.match(call);
+          if (bare) {
+            problems.push(`${where}: ${bare[1]} instead of _relearn/warn.gotmpl or _relearn/error.gotmpl`);
+          }
+          for (const [, name] of text.matchAll(id)) {
+            if (!pattern.test(name)) {
+              problems.push(`${where}: ID '${name}' is not like relearn-<scope>-<topic>`);
+            } else if (seen.has(name)) {
+              problems.push(`${where}: ID '${name}' is already used at ${seen.get(name)}`);
+            } else {
+              seen.set(name, where);
+            }
+          }
+        });
+    }
+  }
+
+  assert.deepStrictEqual(problems, []);
+});
 
 fs.rmSync(tmp, { recursive: true, force: true });
 
