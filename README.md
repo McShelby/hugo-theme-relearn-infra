@@ -78,6 +78,7 @@ RELEARN_THEME_DIR=/path/to/theme npm test
 | `tools/sbom/` | renders the theme's `sbom.cdx.json` from its dependency declaration |
 | `tools/fontversion/` | reads the version a vendored font declares about itself |
 | `tools/fontweight/` | shifts the weight axis of the vendored Roboto Flex |
+| `tools/chromastyles/` | regenerates the theme's syntax highlighting stylesheets and adjusts them to the variants |
 | `tools/vendor/` | checks the vendored components for updates and vendors them |
 | `tools/test-hugo/` | builds any site with the theme in the `testing` environment and records template metrics |
 | `.github/actions/run-test/` | the test procedure, called by the theme's `test-execution` workflow — the only action here |
@@ -349,6 +350,20 @@ The shift lives in the font rather than in a `"wght"` in `font-variation-setting
 No font library either. The three tables touched are never transformed, so they are rewritten inside the decompressed stream and the file is compressed again around them.
 
 ---
+
+## Chroma styles
+
+Each `chroma-*.css` of the theme names the `hugo gen chromastyles` command that generated it in its first line. The tool runs that command with the Hugo at hand and adjusts the output to the variants using it, as listed in `ADJUSTMENTS` in the tool and recorded in each file's `Adjusted by hand` line.
+
+Regenerate in two commits, so each step can be reviewed by itself:
+
+```bash
+npm run chromastyles -- --generated     # Chroma's output only; commit it
+npm run chromastyles                    # the adjustments on top; commit them
+npm run chromastyles -- relearn-light   # named styles instead
+```
+
+A new adjustment goes into `ADJUSTMENTS`, never into the file alone, or the next run drops it.
 
 ## Vendoring
 

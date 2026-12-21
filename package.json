@@ -20,6 +20,7 @@
     "screenshots": "node tools/screenshots/index.js",
     "fontversion": "node tools/fontversion/index.js",
     "fontweight": "node tools/fontweight/index.js",
+    "chromastyles": "node tools/chromastyles/index.js",
     "vendor": "node tools/vendor/index.js",
     "test-hugo": "node tools/test-hugo/index.js"
   },
