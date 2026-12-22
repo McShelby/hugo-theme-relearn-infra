@@ -41,6 +41,8 @@ The pin is not arbitrary. Before v26.8.1, Node's `fs.rmSync` silently removed no
 
 **Hugo** at least the minimum the theme declares in its `theme.toml`. The plain edition is enough; the theme uses no Sass. Install it the same way, through [hvm](https://github.com/jmooring/hvm), which keeps several versions side by side — `--hugo=min`, `--hugo=latest` and pinned versions are all resolved through it, and fetched on demand. `HUGO_BIN` bypasses the lookup entirely, which is what CI uses.
 
+**On Windows**, exclude this checkout's `tmp/` folder from the real-time protection of Microsoft Defender, or keep the checkout on a Dev Drive. The suite builds into `tmp/` and reads every file it has just written, and Defender holds each new file on its first read until it has scanned it, which takes far longer than the run itself.
+
 ### Finding the theme
 
 The theme is never vendored here. It is located at runtime, in this order:

@@ -24,13 +24,12 @@
 // so this always targets the same theme the tests just verified.
 
 import fs from 'fs';
-import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import * as YAML from 'js-yaml';
 import puppeteer from 'puppeteer';
 import { serve } from '../../runner/hugo.js';
-import { resolveThemeDir } from '../../runner/paths.js';
+import { resolveThemeDir, scratchDir } from '../../runner/paths.js';
 import { shots } from './shots.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -319,7 +318,7 @@ async function showcase(browser, base, shot) {
 // win over the docs' own. Returns the configuration directory; the temporary
 // directory goes into `temps`, to be removed at the end
 function changedData(data, temps) {
-  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'relearn-screenshots-'));
+  const temp = scratchDir('screenshots-');
   temps.push(temp);
   const configDir = path.join(temp, 'config');
   fs.cpSync(path.join(docsDir, 'config'), configDir, { recursive: true });

@@ -14,16 +14,15 @@
 
 import assert from 'assert';
 import fs from 'fs';
-import os from 'os';
 import path from 'path';
 import { flattenDir, merge, resolveEnvironmentDir, DEFAULT_ENVIRONMENT } from '../runner/config.js';
 import { loadCase } from '../runner/cases.js';
-import { resolveThemeDir } from '../runner/paths.js';
+import { resolveThemeDir, scratchDir } from '../runner/paths.js';
 import { loadDeclaration, reconcile, describeDrift, DECLARATION } from '../tools/sbom/declaration.js';
 import { build, render, contentSerial, NIL_SERIAL } from '../tools/sbom/cyclonedx.js';
 
 const themeDir = resolveThemeDir();
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'relearn-checks-'));
+const tmp = scratchDir('checks-');
 
 let failed = 0;
 function check(name, fn) {

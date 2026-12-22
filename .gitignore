@@ -4,9 +4,10 @@ node_modules
 .DS_Store
 .hugo_build.lock
 
-# Scratch output from local runs. Deliberately narrow: this repository's whole
-# purpose is committing generated output, so a broad pattern like *.log risks
-# silently dropping a file a site is supposed to produce.
+# What a run writes and reads back, each tool in a directory of its own that it
+# removes at the end. Deliberately narrow: this repository's whole purpose is
+# committing generated output, so a broad pattern like *.log risks silently
+# dropping a file a site is supposed to produce.
 tmp/
 
 # What a failing run produced, kept beside what it should have produced so the

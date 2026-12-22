@@ -14,6 +14,21 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export const infraRoot = path.resolve(__dirname, '..');
 
+/**
+ * A new, empty directory for what a run writes and reads back, under `tmp/` of
+ * this repository, which git ignores.
+ *
+ * Not the system's temporary directory: on Windows a virus scanner checks each
+ * new file when it is first read, which slows a run down far more than the run
+ * itself. A directory of its own can be excluded from that without excluding
+ * everything else that lands in the system's one. The caller removes it.
+ */
+export function scratchDir(prefix) {
+  const root = path.join(infraRoot, 'tmp');
+  fs.mkdirSync(root, { recursive: true });
+  return fs.mkdtempSync(path.join(root, prefix));
+}
+
 // Marker file that identifies a directory as a Relearn checkout.
 const THEME_MARKER = path.join('layouts', '_partials', 'version.txt');
 

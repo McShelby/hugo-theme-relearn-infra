@@ -14,14 +14,13 @@
 
 import assert from 'assert';
 import fs from 'fs';
-import os from 'os';
 import path from 'path';
 import vm from 'vm';
 import { build } from '../runner/hugo.js';
-import { resolveThemeDir } from '../runner/paths.js';
+import { resolveThemeDir, scratchDir } from '../runner/paths.js';
 
 const themeDir = resolveThemeDir();
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'relearn-search-'));
+const tmp = scratchDir('search-');
 // also if a build fails
 process.on('exit', () => fs.rmSync(tmp, { recursive: true, force: true }));
 const hugo = process.argv.find((a) => a.startsWith('--hugo='))?.slice('--hugo='.length) ?? 'path';

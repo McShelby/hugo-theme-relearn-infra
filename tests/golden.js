@@ -13,13 +13,12 @@
 // cumulative, and a case opts down rather than up.
 
 import fs from 'fs';
-import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { build, hugoVersion } from '../runner/hugo.js';
 import { assemble, resolveEnvironmentDir, DEFAULT_ENVIRONMENT } from '../runner/config.js';
 import { loadCases, siteMetaDir, LAYERS, CaseError } from '../runner/cases.js';
-import { resolveThemeDir, themeVersion } from '../runner/paths.js';
+import { resolveThemeDir, scratchDir, themeVersion } from '../runner/paths.js';
 import { duplicateIds } from '../runner/ids.js';
 import { compare, copyTree, listing, update } from '../runner/snapshot.js';
 import { maskedFingerprint, maskedName, vendoredOutputs } from '../runner/vendored.js';
@@ -96,7 +95,7 @@ if (!targets.length) {
   process.exit(1);
 }
 
-const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'relearn-tests-'));
+const tmpRoot = scratchDir('golden-');
 const outcomes = [];
 
 // Anything kept from a previous run describes a failure that has since been
