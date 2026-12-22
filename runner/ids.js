@@ -12,31 +12,43 @@
 // a heading of one page in the next.
 
 import fs from 'fs';
+import fsp from 'fs/promises';
 import path from 'path';
 
 const ID = /\bid="(R-[^"]*)"/g;
+
+// This is the first step to read a build's output. On Windows a virus scanner
+// checks each new file when it is first read, which takes far longer than the
+// check itself; reading several files at once lets those scans overlap. More
+// readers than this bring nothing once the scanner is the limit.
+const READERS = 8;
 
 /**
  * Every generated ID that occurs more than once in an HTML file below `root`,
  * as `<file>: <id> (<count>x)`, sorted.
  */
-export function duplicateIds(root) {
+export async function duplicateIds(root) {
   const found = [];
   const files = fs
     .readdirSync(root, { withFileTypes: true, recursive: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith('.html'))
     .map((entry) => path.join(entry.parentPath, entry.name));
-  for (const file of files) {
-    const counts = new Map();
-    for (const [, id] of fs.readFileSync(file, 'utf8').matchAll(ID)) {
-      counts.set(id, (counts.get(id) || 0) + 1);
-    }
-    const rel = path.relative(root, file).split(path.sep).join('/');
-    for (const [id, count] of counts) {
-      if (count > 1) {
-        found.push(`${rel}: ${id} (${count}x)`);
+  let next = 0;
+  const reader = async () => {
+    while (next < files.length) {
+      const file = files[next++];
+      const counts = new Map();
+      for (const [, id] of (await fsp.readFile(file, 'utf8')).matchAll(ID)) {
+        counts.set(id, (counts.get(id) || 0) + 1);
+      }
+      const rel = path.relative(root, file).split(path.sep).join('/');
+      for (const [id, count] of counts) {
+        if (count > 1) {
+          found.push(`${rel}: ${id} (${count}x)`);
+        }
       }
     }
-  }
+  };
+  await Promise.all(Array.from({ length: READERS }, reader));
   return found.sort();
 }

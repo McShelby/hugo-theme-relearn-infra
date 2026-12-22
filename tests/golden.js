@@ -188,7 +188,7 @@ for (const result of targets) {
     report(
       failures,
       'duplicate generated ID(s)',
-      duplicateIds(destDir).filter((d) => !accepted.some((a) => d.includes(a)))
+      (await duplicateIds(destDir)).filter((d) => !accepted.some((a) => d.includes(a)))
     );
   }
 
