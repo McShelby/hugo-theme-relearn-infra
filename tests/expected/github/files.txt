@@ -2,7 +2,7 @@
 _search/c_0a7175e647a82f8d.json
 _search/c_1651607e816c4deb.json
 _search/c_1bcbe796c3d161da.json
-_search/c_65cc6be5a0a02f83.json
+_search/c_8e0a4c893d4f77e4.json
 _search/c_9062d3a67da8137c.json
 _search/c_92456c37ca3bfa05.json
 _search/c_afa11fdc05b81b5d.json
@@ -14,7 +14,7 @@ _search/r_0b69cab73ffc78c3.json
 _search/r_0b9b1c9ac8745a13.json
 _search/r_2ed046d55b91e80e.json
 _search/r_39a358b61e2a2edc.json
-_search/r_e4b9177032e9831c.json
+_search/r_411eef1dfe1e48aa.json
 authoring/frontmatter/designs/index.html
 authoring/frontmatter/designs/index.md
 authoring/frontmatter/designs/index.print.html
@@ -1878,15 +1878,15 @@ pir/_search/c_3d6e350837b26f34.json
 pir/_search/c_4bb1d4119de9b7e4.json
 pir/_search/c_819d976acba978a8.json
 pir/_search/c_94dd9de2e60329c4.json
+pir/_search/c_aa5d36be0ebc481a.json
 pir/_search/c_c951f9f2249fe62f.json
-pir/_search/c_da34dddcfb58c708.json
 pir/_search/c_ef70caa7b9925853.json
 pir/_search/c_f1eba3b29343e038.json
 pir/_search/meta.json
 pir/_search/r_60dbe47d5380ef8d.json
+pir/_search/r_96ef0719318a916d.json
 pir/_search/r_994d2afe057f3eb6.json
 pir/_search/r_e0f17694f7a1d8f3.json
-pir/_search/r_f4dd8201c2ef016b.json
 pir/_search/r_fc624623cced8236.json
 pir/authoring/frontmatter/designs/index.html
 pir/authoring/frontmatter/designs/index.md
@@ -3817,9 +3817,9 @@ pir/tags/the-hidden/index.xml
 search/index.html
 search/index.print.html
 searchindex.en.json
-searchindex.en.min.e78e8e32ba66741ffa54f7d96299aa51f73563a12b163b0698d47ffa3d34babb.js
+searchindex.en.min.1555d384c4f493ca2a8063e8c011e2c6b6bf95be2e743da9767993602183cff1.js
 searchindex.pir.json
-searchindex.pir.min.db4e7887deab8a17fbd39176c5245a0fd8c4087b36b7ef157aab7bce3cc7e1a6.js
+searchindex.pir.min.c367a0f45aaa7f7c1aabe97934dc557c059fa8eac09e65ad28092db755fc6bc9.js
 shortcodes/attachments/featured.png
 shortcodes/attachments/index.en.files/BachGavotteShort.mp3
 shortcodes/attachments/index.en.files/Carroll_AliceAuPaysDesMerveilles.pdf
