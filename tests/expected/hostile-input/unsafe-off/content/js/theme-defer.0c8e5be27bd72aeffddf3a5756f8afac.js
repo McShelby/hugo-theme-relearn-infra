@@ -908,6 +908,7 @@
     elc.addEventListener("scrollend", savePosition);
     document.addEventListener("click", transferScrollToHistory);
     window.addEventListener("pagehide", transferScrollToHistory);
+    window.addEventListener("beforeunload", transferScrollToHistory);
     window.addEventListener("popstate", function(event) {
       scrollToPositions();
     });
