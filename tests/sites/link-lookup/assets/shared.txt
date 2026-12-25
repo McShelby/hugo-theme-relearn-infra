@@ -1,0 +1,1 @@
+An asset called like the page `first/shared`.

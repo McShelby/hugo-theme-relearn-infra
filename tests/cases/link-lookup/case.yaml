@@ -1,0 +1,6 @@
+# What a link names, where pages, attachments and assets share a name. A file
+# has to win over a page that is only called alike elsewhere in the site, a page
+# needs its path, and a link to nothing stays as it is written.
+
+site: link-lookup
+environment: testing

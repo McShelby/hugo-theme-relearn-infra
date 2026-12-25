@@ -1,0 +1,23 @@
+# Pages, attachments and assets sharing their names, and links to each of them.
+#
+# `link.errorlevel` stays unset, so a link to nothing is written as given.
+
+# Served from a webserver and from the file system alike: no host to bake into
+# a page, and site-relative URLs rewritten relative to the page carrying them.
+baseURL: /
+relativeURLs: true
+
+title: Link Lookup
+
+outputs:
+  home:
+    - html
+  section:
+    - html
+  page:
+    - html
+
+# Keeps Hugo from writing a `jsconfig.json` into `assets` each time it
+# bundles the theme's scripts, as the theme recommends.
+build:
+  noJSConfigInAssets: true

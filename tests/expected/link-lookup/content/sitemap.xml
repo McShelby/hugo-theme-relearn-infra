@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>/bundle/index.html</loc>
+  </url>
+  <url>
+    <loc>/categories/index.html</loc>
+  </url>
+  <url>
+    <loc>/first/index.html</loc>
+  </url>
+  <url>
+    <loc>/first/gone/index.html</loc>
+  </url>
+  <url>
+    <loc>/first/one/index.html</loc>
+  </url>
+  <url>
+    <loc>/first/shared/index.html</loc>
+  </url>
+  <url>
+    <loc>/first/two/index.html</loc>
+  </url>
+  <url>
+    <loc>/index.html</loc>
+  </url>
+  <url>
+    <loc>/neighbour/index.html</loc>
+  </url>
+  <url>
+    <loc>/second/index.html</loc>
+  </url>
+  <url>
+    <loc>/second/two/index.html</loc>
+  </url>
+  <url>
+    <loc>/tags/tagged/index.html</loc>
+  </url>
+  <url>
+    <loc>/tags/index.html</loc>
+  </url>
+</urlset>
