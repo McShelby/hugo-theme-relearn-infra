@@ -1,6 +1,7 @@
 # What a link names, where pages, attachments and assets share a name. A file
 # has to win over a page that is only called alike elsewhere in the site, a page
-# needs its path, and a link to nothing stays as it is written.
+# needs its path, and a link to nothing stays as it is written. So does a path
+# leaving the content directory, which Hugo may resolve on Windows only.
 
 site: link-lookup
 environment: testing

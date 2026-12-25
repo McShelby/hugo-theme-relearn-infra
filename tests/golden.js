@@ -256,11 +256,10 @@ for (const result of targets) {
       }
     }
 
-    // On a failure, a version mismatch turns "40 files differ" into "Hugo
-    // changed", which is the difference between a regression and a release.
-    // On a pass it says nothing: the newer Hugo emits the same bytes.
-    if (!updating && failures.length && baseline !== null && baseline !== built_with) {
-      notes.push(`built with ${built_with}, baseline recorded ${baseline}`);
+    // Both versions are named for whoever reads a failure, never compared: a
+    // newer Hugo alone fails nothing, and need not be why the output differs.
+    if (!updating && failures.length && baseline !== null) {
+      notes.push(`hugo ${built_with}, baseline last changed with ${baseline}`);
     }
   }
 
@@ -273,7 +272,7 @@ for (const result of targets) {
     notes.push(`output kept: ${path.relative(process.cwd(), kept)}`);
   }
 
-  outcomes.push({ name: result.name, failures });
+  outcomes.push({ name: result.name, failures, versions });
   const mark = failures.length ? 'FAIL' : updating ? 'UPDATED' : 'ok';
   console.log(`${mark.padEnd(8)} ${result.name}`);
   for (const n of [...new Set(notes)]) {
@@ -387,5 +386,6 @@ fs.rmSync(tmpRoot, { recursive: true, force: true });
 
 const failed = outcomes.filter((r) => r.failures.length);
 console.log('');
-console.log(`${outcomes.length - failed.length}/${outcomes.length} passed`);
+const ran = [...new Set(outcomes.flatMap((r) => [...r.versions]))].sort().join(' ');
+console.log(`${outcomes.length - failed.length}/${outcomes.length} passed with hugo ${ran}`);
 process.exit(failed.length ? 1 : 0);

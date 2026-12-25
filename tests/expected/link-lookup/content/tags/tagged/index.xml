@@ -9,9 +9,9 @@
     <atom:link href="/tags/tagged/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Bundle</title>
-      <link>/bundle/index.html</link>
+      <link>/files/bundle/index.html</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>/bundle/index.html</guid>
+      <guid>/files/bundle/index.html</guid>
       <description>Attachments Attachments one.txt (22 B) tagged.txt (19 B) two.txt (23 B) Links called like one page called like two pages called like a tag asset called like a page page by its path page by its relative path neighbour by its name page elsewhere only by its name missing file called like a page</description>
     </item>
   </channel>

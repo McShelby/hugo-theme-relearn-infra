@@ -1,6 +1,6 @@
 var relearn_searchindex = [
   {
-    "breadcrumb": "Link Lookup",
+    "breadcrumb": "Link Lookup \u003e Files",
     "content": "Attachments Attachments one.txt (22 B) tagged.txt (19 B) two.txt (23 B) Links called like one page called like two pages called like a tag asset called like a page page by its path page by its relative path neighbour by its name page elsewhere only by its name missing file called like a page",
     "description": "Attachments Attachments one.txt (22 B) tagged.txt (19 B) two.txt (23 B) Links called like one page called like two pages called like a tag asset called like a page page by its path page by its relative path neighbour by its name page elsewhere only by its name missing file called like a page",
     "sections": [
@@ -19,7 +19,7 @@ var relearn_searchindex = [
       "Tagged"
     ],
     "title": "Bundle",
-    "uri": "/bundle/index.html"
+    "uri": "/files/bundle/index.html"
   },
   {
     "breadcrumb": "Link Lookup",
@@ -28,6 +28,14 @@ var relearn_searchindex = [
     "tags": [],
     "title": "Categories",
     "uri": "/categories/index.html"
+  },
+  {
+    "breadcrumb": "Link Lookup",
+    "content": "",
+    "description": "",
+    "tags": [],
+    "title": "Files",
+    "uri": "/files/index.html"
   },
   {
     "breadcrumb": "Link Lookup",
@@ -78,12 +86,20 @@ var relearn_searchindex = [
     "uri": "/index.html"
   },
   {
-    "breadcrumb": "Link Lookup",
+    "breadcrumb": "Link Lookup \u003e Files",
     "content": "",
     "description": "",
     "tags": [],
     "title": "Neighbour",
-    "uri": "/neighbour/index.html"
+    "uri": "/files/neighbour/index.html"
+  },
+  {
+    "breadcrumb": "Link Lookup",
+    "content": "path leaving the content directory path leaving the content directory further up",
+    "description": "path leaving the content directory path leaving the content directory further up",
+    "tags": [],
+    "title": "Outside",
+    "uri": "/outside/index.html"
   },
   {
     "breadcrumb": "Link Lookup",
