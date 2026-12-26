@@ -342,8 +342,8 @@ css/effect-season-winter/lantern.svg
 css/effect-season-winter/snow.svg
 css/effect-season-winter/snowdrifts.svg
 css/effect-season-winter/trees.svg
-css/format-html.min.9bc4f5380e8868ff08d4ba5161031b207054c74da59dd1ee8d921eac8b6cf7ca.css
-css/format-print.min.dada0fbc02adeacf174e4d05ec710902ad3a42f9c7dc6e9571ce568b5c23a175.css
+css/format-html.min.04398a713bc5f432edf8fa204bbf085f3583c723c7a7d0e9a3ecd2580a8184af.css
+css/format-print.min.5675f015d3b67d6f6b0c2a4f2d0c86113536c4e8a84db5228dcc7716f28ca20d.css
 css/theme-openapi.min.1c19a67ee24a28cc6ea2f0d2fcd5a8f43a00725a79939fb04995f1435cbbdc16.css
 css/theme-search.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css
 css/theme.min.d7cb337b232594627de9de2a65b53c9c6fb788443e20e8fda1c66aaebd353319.css
@@ -379,8 +379,8 @@ exampleSite/about/index.html
 exampleSite/about/index.print.html
 exampleSite/categories/index.html
 exampleSite/categories/index.xml
-exampleSite/css/format-html.min.04f872b51eff2d31b909c06e51d21018de32e69698337d053508fa0cce722c72.css
-exampleSite/css/format-print.min.2b9f5f960d4349f96404fcd0bb225876c04f5fbb98d0f9694e23ba0932160b3a.css
+exampleSite/css/format-html.min.b5803f3956e3a3c1091027580b53990e9dc135862f84701796b5321133b72336.css
+exampleSite/css/format-print.min.e62fb0cacf22c9528751e6495de4884f9fc652816ab3a7695ebbeed19a9c142c.css
 exampleSite/css/theme-search.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css
 exampleSite/css/theme.min.11af9898214b1a30333a684f0b7b8fa822221dbc10b3e5b0e092622d1a1ced2c.css
 exampleSite/en/index.html
