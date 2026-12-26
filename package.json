@@ -22,6 +22,7 @@
     "fontweight": "node tools/fontweight/index.js",
     "chromastyles": "node tools/chromastyles/index.js",
     "vendor": "node tools/vendor/index.js",
+    "epub": "node tools/epub/index.js",
     "test-hugo": "node tools/test-hugo/index.js"
   },
   "engines": {

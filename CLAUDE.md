@@ -24,6 +24,7 @@ When deciding where a file goes, ask whether a person installing the theme needs
 - `tools/chromastyles/` — regenerates the theme's `chroma-*.css` and adjusts them to the variants; an adjustment lives in the tool, not only in the file
 - `tools/vendor/` — checks the vendored components for updates and vendors them, steered by nothing but the theme's dependency declaration
 - `tools/test-hugo/` — builds any site with the theme in the `testing` environment and records template metrics; runs from the site's directory
+- `tools/epub/` — zips the files of the theme's `epub` output format into a book and draws its diagrams; everything else about a book is decided in the theme
 
 `runner/` is why tests and screenshots share a repo: visual regression and screenshot generation are the same machinery.
 

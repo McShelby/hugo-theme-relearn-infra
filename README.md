@@ -83,6 +83,7 @@ RELEARN_THEME_DIR=/path/to/theme npm test
 | `tools/chromastyles/` | regenerates the theme's syntax highlighting stylesheets and adjusts them to the variants |
 | `tools/vendor/` | checks the vendored components for updates and vendors them |
 | `tools/test-hugo/` | builds any site with the theme in the `testing` environment and records template metrics |
+| `tools/epub/` | zips the files of the theme's `epub` output format into a book and draws its diagrams |
 | `.github/actions/run-test/` | the test procedure, called by the theme's `test-execution` workflow — the only action here |
 
 `runner/` is the reason tests and tooling share one repository: visual regression testing and screenshot generation are the same machinery — resolve a theme, build a site, serve it, drive a browser.
@@ -414,6 +415,19 @@ The theme is looked for in the parent directory, a `hugo-theme-relearn` sibling 
 The site is built with the theme's `testing` configuration layered on top of its own, so the output is deterministic. A site keeping its configuration in a directory gets a copy of that environment written into it.
 
 Output goes to `public.<theme version>+hugo.<hugo version>/` inside the site, together with a `metrics.log` holding Hugo's log and template metrics, and a `dir.log` listing every generated file. Two such directories diff directly.
+
+---
+
+## EPUB
+
+Makes a book of the files the theme's [`epub` output format](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/outputformats#epub-support) writes, which Hugo can't zip. It takes the directory they were built into or the address of a running server:
+
+```bash
+npm run epub -- ../my-site/public/story/epub story.epub
+npm run epub -- http://localhost:1313/story/epub/ story.epub
+```
+
+Paths are relative to the directory the command is called from. What the book holds and how it looks is decided by the theme; the only thing changed here are Mermaid diagrams, which need a browser to be drawn and become pictures. One that can't be drawn keeps its source and is listed at the end.
 
 ---
 
