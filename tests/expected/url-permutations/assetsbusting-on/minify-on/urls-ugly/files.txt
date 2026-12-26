@@ -11,7 +11,7 @@ css/custom.min.2a8a38b28c2daec08ae2b1936064a5a5697c814ba4cab9dfce12aa566f092104.
 css/format-html.min.3e6143c7023703906f56bb6d399adcc11e5e6c3f4fb5cc9e865b89b3cdd9cb9a.css
 css/format-print.min.c5818f549adc042062d35d4263093b837b8b02c800a8d6b23e27f01a4572f219.css
 css/theme-search.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css
-css/theme.min.11af9898214b1a30333a684f0b7b8fa822221dbc10b3e5b0e092622d1a1ced2c.css
+css/theme.min.159038a554cab4be9aab6d18703bebcd3b2df0deb8f7134ccb6e161d5b0e7014.css
 first-page.html
 first-page/index.source.md
 fonts/fontawesome/css/all.min.css
