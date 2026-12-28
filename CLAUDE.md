@@ -16,6 +16,7 @@ When deciding where a file goes, ask whether a person installing the theme needs
   - `config.js` assembles the config directory a build runs against
   - `cases.js` reads the cases and expands them into builds
   - `snapshot.js` golden-file comparison
+  - `epub.js` checks whether the files of an EPUB make up a book
 - `tests/` — cases, sites, axes, environments, expected output, the CLI
 - `tools/screenshots/` — regenerates the theme's screenshots, declared in `shots.js`
 - `tools/sbom/` — renders the theme's `sbom.cdx.json` from its dependency declaration, and reconciles that declaration with the vendored tree

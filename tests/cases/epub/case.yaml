@@ -1,0 +1,8 @@
+# The files of a book, for every kind of book and all that can be in one.
+#
+# That each is a sound book is checked for every case that builds one. This one
+# is about what the books tell: their order, titles, covers and links, and what
+# is made of content a book can't hold.
+
+site: epub
+environment: testing

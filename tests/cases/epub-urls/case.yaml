@@ -1,0 +1,19 @@
+# The same books under every way a site can be addressed, and minified.
+#
+# A book is moved away from the site it was built with, so none of this may
+# reach it: links and images still have to lead to the files of the book, and
+# minified as HTML it would be no XML anymore.
+#
+# layer: whether a book is sound is checked at every layer, and its content is
+# the business of the `epub` case.
+layer: files
+
+site: epub
+environment: testing
+
+axes:
+  urls:
+    - relative
+    - absolute
+    - ugly
+  minifyoutput: 'on'

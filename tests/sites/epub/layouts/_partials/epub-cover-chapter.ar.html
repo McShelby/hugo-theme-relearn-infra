@@ -1,0 +1,4 @@
+{{- /* numbers the chapters, but only in the Arabic book, so the others keep what
+  the theme tells about a chapter */}}
+  <p>{{ T "Chapter" .position }} | {{ delimit .path "." }} | {{ .book.Path }}</p>
+  <h1>{{ partial "title.gotmpl" (dict "page" .page) }}</h1>

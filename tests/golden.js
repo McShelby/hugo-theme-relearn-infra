@@ -19,6 +19,7 @@ import { build, hugoVersion } from '../runner/hugo.js';
 import { assemble, resolveEnvironmentDir, DEFAULT_ENVIRONMENT } from '../runner/config.js';
 import { loadCases, siteMetaDir, LAYERS, CaseError } from '../runner/cases.js';
 import { resolveThemeDir, scratchDir, themeVersion } from '../runner/paths.js';
+import { epubProblems } from '../runner/epub.js';
 import { duplicateIds } from '../runner/ids.js';
 import { compare, copyTree, listing, update } from '../runner/snapshot.js';
 import { maskedFingerprint, maskedName, vendoredOutputs } from '../runner/vendored.js';
@@ -183,11 +184,19 @@ for (const result of targets) {
   // A duplicate ID breaks a page whatever the baseline holds, so it fails an
   // update as much as a comparison - unless the site's `ids.txt` accepts it.
   if (built) {
-    const accepted = [...new Set(result.builds.map((b) => siteMetaDir(b.name)))].flatMap((dir) => readBaseline(path.join(dir, 'ids.txt')));
+    const accepted = (name) => [...new Set(result.builds.map((b) => siteMetaDir(b.name)))].flatMap((dir) => readBaseline(path.join(dir, name)));
+    const ids = accepted('ids.txt');
     report(
       failures,
       'duplicate generated ID(s)',
-      (await duplicateIds(destDir)).filter((d) => !accepted.some((a) => d.includes(a)))
+      (await duplicateIds(destDir)).filter((d) => !ids.some((a) => d.includes(a)))
+    );
+    // The same goes for a book no reading app opens.
+    const books = accepted('epub.txt');
+    report(
+      failures,
+      'problem(s) in the files of an EPUB',
+      epubProblems(destDir).filter((p) => !books.some((a) => p.includes(a)))
     );
   }
 

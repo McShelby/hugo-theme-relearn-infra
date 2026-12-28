@@ -1,0 +1,68 @@
+# Books of every kind the `epub` output format can make, each as small as it can
+# be. What a book holds and in which order is decided page by page by front
+# matter, so the pages differ in little else.
+#
+# Every book needs a page with a date: without one it tells the time of the build
+# as its last change, and no two builds would be the same.
+
+# An address of its own, as a link out of a book leads to the site and needs one.
+baseURL: https://example.com/
+
+title: Books
+
+defaultContentLanguage: en
+languages:
+  en:
+    locale: en
+    weight: 1
+  # written from right to left, and its home page has no title of its own
+  ar:
+    locale: ar
+    direction: rtl
+    weight: 2
+
+# a book is asked for by the front matter of the page it starts with
+outputs:
+  home:
+    - html
+  section:
+    - html
+  page:
+    - html
+  taxonomy:
+    - html
+  term:
+    - html
+
+taxonomies:
+  category: categories
+  series: series
+  tag: tags
+
+copyright: Site Copyright
+
+params:
+  author:
+    name: Site Author
+
+markup:
+  goldmark:
+    parser:
+      attribute:
+        block: true
+    renderer:
+      unsafe: true
+    # the theme finds math formulae by these delimiters
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          inline:
+            - ['\(', '\)']
+          block:
+            - ['$$', '$$']
+
+# Keeps Hugo from writing a `jsconfig.json` into `assets` each time it
+# bundles the theme's scripts, as the theme recommends.
+build:
+  noJSConfigInAssets: true

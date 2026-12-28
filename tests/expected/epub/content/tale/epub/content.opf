@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id" xml:lang="en">
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:identifier id="id">https://example.com/tale/</dc:identifier>
+    <dc:title>The Tale &amp; More</dc:title>
+    <dc:language>en</dc:language>
+    <meta property="dcterms:modified">2024-02-02T00:00:00Z</meta>
+    <dc:creator>Site Author</dc:creator>
+    <dc:description>A book of all episodes of a series.</dc:description>
+    <dc:date>2024-02-01</dc:date>
+    <dc:rights>Site Copyright</dc:rights>
+    <meta name="cover" content="media-aa14f5d2d236f7dbf2ee1d4b1dd29038"/>
+    <meta property="schema:accessMode">textual</meta>
+    <meta property="schema:accessMode">visual</meta>
+    <meta property="schema:accessModeSufficient">textual</meta>
+    <meta property="schema:accessibilityFeature">alternativeText</meta>
+    <meta property="schema:accessibilityFeature">displayTransformability</meta>
+    <meta property="schema:accessibilityFeature">readingOrder</meta>
+    <meta property="schema:accessibilityFeature">structuralNavigation</meta>
+    <meta property="schema:accessibilityFeature">tableOfContents</meta>
+    <meta property="schema:accessibilityHazard">unknown</meta>
+  </metadata>
+  <manifest>
+    <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
+    <item id="css" href="format-epub.css" media-type="text/css"/>
+    <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>
+    <item id="titlepage" href="titlepage.xhtml" media-type="application/xhtml+xml"/>
+    <item id="chapter-1" href="chapter-1.xhtml" media-type="application/xhtml+xml"/>
+    <item id="cover-2" href="cover-2.xhtml" media-type="application/xhtml+xml"/>
+    <item id="chapter-2" href="chapter-2.xhtml" media-type="application/xhtml+xml"/>
+    <item id="chapter-3" href="chapter-3.xhtml" media-type="application/xhtml+xml"/>
+    <item id="cover-4" href="cover-4.xhtml" media-type="application/xhtml+xml"/>
+    <item id="chapter-4" href="chapter-4.xhtml" media-type="application/xhtml+xml"/>
+    <item id="chapter-5" href="chapter-5.xhtml" media-type="application/xhtml+xml"/>
+    <item id="cover-6" href="cover-6.xhtml" media-type="application/xhtml+xml"/>
+    <item id="chapter-6" href="chapter-6.xhtml" media-type="application/xhtml+xml"/>
+    <item id="chapter-7" href="chapter-7.xhtml" media-type="application/xhtml+xml"/>
+    <item id="cover-8" href="cover-8.xhtml" media-type="application/xhtml+xml"/>
+    <item id="chapter-8" href="chapter-8.xhtml" media-type="application/xhtml+xml"/>
+    <item id="cover-9" href="cover-9.xhtml" media-type="application/xhtml+xml"/>
+    <item id="chapter-9" href="chapter-9.xhtml" media-type="application/xhtml+xml"/>
+    <item id="cover-10" href="cover-10.xhtml" media-type="application/xhtml+xml"/>
+    <item id="chapter-10" href="chapter-10.xhtml" media-type="application/xhtml+xml"/>
+    <item id="chapter-11" href="chapter-11.xhtml" media-type="application/xhtml+xml"/>
+    <item id="media-07769177f3dcb013b612d6c6049c985e" href="fonts/8c440b7ab1ab9259dc4114d460f4d061.woff2" media-type="font/woff2"/>
+    <item id="media-cd8484458f3d84e49b24b971575efc55" href="images/44bf59973ed79e9be779baae78f32b89.png" media-type="image/png"/>
+    <item id="media-3dd087954e3d8e05e6da41078430089c" href="images/616b35b55a9640440a362d912996e532.gif" media-type="image/gif"/>
+    <item id="media-aa14f5d2d236f7dbf2ee1d4b1dd29038" href="images/8ab4cd56e6d0e928603c99a9f785dc24.png" media-type="image/png" properties="cover-image"/>
+    <item id="media-1837c8fcd4030b2ce8c78d0e3139f4db" href="images/aa43afee5e8a51cc7a706d5f096127be.png" media-type="image/png"/>
+    <item id="media-0623db81192e376a0a21a058f8d2d9e5" href="images/de2627c3aa0d1987b09637812de6e7b1.png" media-type="image/png"/>
+    <item id="media-d3dc5920d2b110f5da1a9706cea9c90e" href="images/f8c7d85deba482beeff2cc1a0d77a83f.svg" media-type="image/svg+xml"/>
+  </manifest>
+  <spine toc="ncx" page-progression-direction="ltr">
+    <itemref idref="titlepage"/>
+    <itemref idref="chapter-1"/>
+    <itemref idref="cover-2"/>
+    <itemref idref="chapter-2"/>
+    <itemref idref="chapter-3"/>
+    <itemref idref="cover-4"/>
+    <itemref idref="chapter-4"/>
+    <itemref idref="chapter-5"/>
+    <itemref idref="cover-6"/>
+    <itemref idref="chapter-6"/>
+    <itemref idref="chapter-7"/>
+    <itemref idref="cover-8"/>
+    <itemref idref="chapter-8"/>
+    <itemref idref="cover-9"/>
+    <itemref idref="chapter-9"/>
+    <itemref idref="cover-10"/>
+    <itemref idref="chapter-10"/>
+    <itemref idref="chapter-11"/>
+  </spine>
+</package>

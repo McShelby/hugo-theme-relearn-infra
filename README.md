@@ -67,6 +67,7 @@ RELEARN_THEME_DIR=/path/to/theme npm test
 | `runner/hugo.js` | builds and serves a site |
 | `runner/config.js` | assembles the config directory a build runs against |
 | `runner/cases.js` | reads the cases and expands them into builds |
+| `runner/epub.js` | whether the files of an EPUB make up a book |
 | `runner/snapshot.js` | golden-file comparison |
 | `tests/golden.js` | the golden-file CLI |
 | `tests/checks.js` | checks on the runner and on the theme's dependency declaration |
@@ -227,6 +228,12 @@ These files are a record of known outstanding work, **not a place to silence noi
 
 A generated ID (`R-…`) that occurs twice in one HTML file fails a run, on `--update` too. `tests/sites/<site>/ids.txt` accepts known duplicates the site provokes; each line is a substring of the reported `<file>: <id>`. Like a warning baseline, it records outstanding work: delete a line once the duplicate is gone.
 
+### Books
+
+Every directory a build writes with the theme's `epub` output format is checked for being a sound book, on `--update` too, whatever the layer: its files are well-formed XML, the package lists each of them, no link or image leads nowhere, and no ID occurs twice in a file. `tests/sites/<site>/epub.txt` accepts what a site provokes, each line a substring of the reported `<directory>/<file>: <problem>`.
+
+This is no replacement for [EPUBCheck](https://www.w3.org/publishing/epubcheck/), which also knows which element may be where but needs Java. Run it by hand on a [packed book](#epub) after a change to what a book holds. How a book looks in a reading app is nothing a test can tell.
+
 ### Adding a case
 
 ```bash
@@ -266,7 +273,7 @@ npm run checks
 
 The suite's own machinery has logic worth pinning — a merge that has to match Hugo's, a filename convention with a surprising unwrap rule, and a dozen validations whose whole job is to abort. Building sites does not exercise any of it: a merge bug surfaces there as a wrong baseline, and an abort that never fires surfaces as nothing at all.
 
-The same run also checks the theme's dependency declaration against the vendored tree, for the same reason — nothing else would notice it going stale.
+The same run also checks the theme's dependency declaration against the vendored tree, for the same reason — nothing else would notice it going stale. It packs a small book with the [EPUB](#epub) tool as well, as a finished book is nothing a build writes.
 
 ### Checking the SBOM
 

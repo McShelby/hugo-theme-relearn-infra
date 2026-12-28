@@ -1,0 +1,5 @@
+# What is wrong with the books of this site on purpose.
+
+# the page Hugo warns about as well, as its tags aren't closed in order; the
+# theme only tells the author, it doesn't repair them
+elements/epub/chapter-7.xhtml: not well-formed

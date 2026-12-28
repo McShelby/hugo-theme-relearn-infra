@@ -1,0 +1,7 @@
+# What `hugo --minify` does, set in the configuration.
+#
+# Not to be confused with the `minify` axis, which is about the theme's own
+# assets. This one has Hugo minify every page it writes, as HTML.
+
+minify:
+  minifyOutput: true

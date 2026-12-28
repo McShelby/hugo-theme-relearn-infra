@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://example.com/tale/one/index.html</loc>
+    <lastmod>2024-02-02T00:00:00+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://example.com/tale/one/first/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/elements/untitled/below/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/elements/left-out/kept/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/elements/headings/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/tale/two/only/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/tale/one/second/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/tale/two/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/elements/links/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/tale/one/third/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/tale/three/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/elements/left-out/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/tale/four/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/tale/five/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/elements/images/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/tale/six/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/elements/shortcodes/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/elements/html/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/elements/malformed/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/index.html</loc>
+    <lastmod>2024-04-01T00:00:00+00:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/index.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/index.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/ar/index.html" />
+  </url>
+  <url>
+    <loc>https://example.com/elements/index.html</loc>
+    <lastmod>2024-04-01T00:00:00+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://example.com/single/index.html</loc>
+    <lastmod>2024-03-01T00:00:00+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://example.com/tags/beginning/index.html</loc>
+    <lastmod>2024-02-02T00:00:00+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://example.com/series/index.html</loc>
+    <lastmod>2024-02-02T00:00:00+00:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/series/index.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/series/index.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/ar/series/index.html" />
+  </url>
+  <url>
+    <loc>https://example.com/tags/index.html</loc>
+    <lastmod>2024-02-02T00:00:00+00:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/tags/index.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/tags/index.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/ar/tags/index.html" />
+  </url>
+  <url>
+    <loc>https://example.com/series/the-tale--more/index.html</loc>
+    <lastmod>2024-02-02T00:00:00+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://example.com/tale/index.html</loc>
+    <lastmod>2024-02-01T00:00:00+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://example.com/categories/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/categories/index.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/categories/index.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://example.com/ar/categories/index.html" />
+  </url>
+</urlset>

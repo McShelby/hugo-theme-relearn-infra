@@ -1,0 +1,8 @@
+# Raw HTML names an image by a path relative to its page, which leads nowhere
+# with `uglyURLs`, neither in the book nor on the site.
+image 'page.png' can't be put into the EPUB
+
+# An image of another language isn't found by its path, so with a subdirectory in
+# the `baseURL` the path is written without it and leads nowhere, neither in the
+# book nor on the site. A known gap of the theme: delete the line once closed.
+image '/elements/images/page.png' can't be put into the EPUB

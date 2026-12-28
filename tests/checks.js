@@ -2,11 +2,12 @@
 //
 // Checks on what building sites cannot exercise.
 //
-// Three things: the suite's own machinery - a merge that has to match Hugo's, a
+// Four things: the suite's own machinery - a merge that has to match Hugo's, a
 // filename convention with a surprising unwrap rule, and a dozen validations
 // whose whole job is to abort - the theme's dependency declaration, which
-// nothing else in the suite would notice going stale, and the IDs the theme
-// logs its messages under, which only show when a message fires. A merge bug
+// nothing else in the suite would notice going stale, the IDs the theme logs
+// its messages under, which only show when a message fires, and the tool that
+// packs an EPUB, whose file is nothing Hugo writes. A merge bug
 // shows up in a build as a wrong baseline, and an abort that never fires shows
 // up as nothing at all.
 //
@@ -15,8 +16,12 @@
 import assert from 'assert';
 import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
+import { spawnSync } from 'child_process';
+import { fileURLToPath } from 'url';
 import { flattenDir, merge, resolveEnvironmentDir, DEFAULT_ENVIRONMENT } from '../runner/config.js';
 import { loadCase } from '../runner/cases.js';
+import { bookProblems, parseXml } from '../runner/epub.js';
 import { resolveThemeDir, scratchDir } from '../runner/paths.js';
 import { loadDeclaration, reconcile, describeDrift, DECLARATION } from '../tools/sbom/declaration.js';
 import { build, render, contentSerial, NIL_SERIAL } from '../tools/sbom/cyclonedx.js';
@@ -659,6 +664,124 @@ check('the theme logs every message under an ID of its own', () => {
   }
 
   assert.deepStrictEqual(problems, []);
+});
+
+// ------------------------------------------------------ the files of an EPUB
+
+/** The smallest book there is, with a cover and all the kinds of links. */
+const BOOK = {
+  'mimetype': 'application/epub+zip',
+  'META-INF/container.xml': '<?xml version="1.0"?><container><rootfiles><rootfile full-path="content.opf"/></rootfiles></container>',
+  'content.opf': `<?xml version="1.0"?>
+<package>
+  <manifest>
+    <item id="nav" href="nav.xhtml" properties="nav"/>
+    <item id="css" href="book.css"/>
+    <item id="ncx" href="toc.ncx"/>
+    <item id="cover" href="cover.xhtml"/>
+    <item id="one" href="one.xhtml"/>
+    <item id="image" href="images/a.png"/>
+  </manifest>
+  <spine toc="ncx"><itemref idref="cover"/><itemref idref="one"/></spine>
+</package>`,
+  'toc.ncx': '<ncx><navMap><navPoint id="n1"><content src="one.xhtml"/></navPoint></navMap></ncx>',
+  'nav.xhtml': '<html><head><link href="book.css"/></head><body><nav><a href="one.xhtml">One</a></nav></body></html>',
+  'cover.xhtml': '<!DOCTYPE html>\n<html><body><img src="images/a.png" alt="1 &gt; 0"/></body></html>',
+  'one.xhtml': '<html><body><h1 id="a">A &amp; B</h1><p title="x > y"><a href="#a">a</a> <a href="one.xhtml#a">b</a> <a href="https://example.com/#z">c</a></p></body></html>',
+  'book.css': "body { background: url('images/a.png') }",
+  'images/a.png': 'no real image',
+  'index.html': '<!DOCTYPE html><html><body><a href="cover-1.html">next</a><br></body></html>',
+  'cover-1.html': '<!DOCTYPE html><html><body><a href="one.xhtml">next</a></body></html>',
+};
+let books = 0;
+const writeBook = (changes = {}) => dir(`book-${++books}`, Object.fromEntries(Object.entries({ ...BOOK, ...changes }).filter(([, body]) => body !== null)));
+
+check('a sound book has no problems', () => {
+  assert.deepStrictEqual(bookProblems(writeBook()), []);
+});
+
+for (const [what, changes, needle] of [
+  ['a file the package lists but nobody wrote', { 'images/a.png': null }, "lists images/a.png, which doesn't exist"],
+  ["a file the package doesn't list", { 'images/b.png': '' }, 'images/b.png: not listed'],
+  ['a page for the site nothing links to', { 'cover-2.html': '' }, 'cover-2.html: no page for the site links to it'],
+  ['a page for the site that leads nowhere', { 'cover-1.html': '<a href="two.xhtml">next</a>' }, 'cover-1.html: links to two.xhtml'],
+  ['a link to a missing chapter', { 'one.xhtml': '<html><a href="two.xhtml">x</a></html>' }, 'one.xhtml: links to two.xhtml'],
+  ['a link to a missing ID', { 'one.xhtml': '<html><a href="#b">x</a></html>' }, 'one.xhtml: links to #b, an ID'],
+  ['a link to a file outside of the reading order', { 'one.xhtml': '<html><a href="nav.xhtml">x</a></html>' }, 'not in the reading order'],
+  ['a missing image', { 'one.xhtml': '<html><img src="b.png"/></html>' }, 'one.xhtml: needs b.png'],
+  ['a missing background', { 'book.css': 'p { background: url(b.png) }' }, 'book.css: needs b.png'],
+  ['an ID used twice', { 'one.xhtml': '<html><i id="a"/><b id="a"/></html>' }, 'one.xhtml: ID a is used twice'],
+  ['a wrong type', { mimetype: 'application/epub+zip\n' }, 'mimetype: holds something else'],
+  ['a missing container', { 'META-INF/container.xml': null }, 'META-INF/container.xml: missing'],
+  ['a chapter that is HTML', { 'one.xhtml': '<html><body><br></body></html>' }, 'one.xhtml: not well-formed'],
+]) {
+  check(`${what} is found in a book`, () => {
+    const problems = bookProblems(writeBook(changes));
+    assert.ok(
+      problems.some((p) => p.includes(needle)),
+      `"${needle}" is not among:\n${problems.join('\n')}`
+    );
+  });
+}
+
+check('what is no XML is refused', () => {
+  for (const [xml, needle] of [
+    ['<a><b></a></b>', '</b>'],
+    ['<a>', 'not closed'],
+    ['<a/><b/>', 'second root'],
+    ['<a/>text', 'outside'],
+    ['<a>&nbsp;</a>', 'reference'],
+    ['<a>R & D</a>', 'reference'],
+    ['<a b="&c"/>', 'reference'],
+    ['<a b="1" b="2"/>', 'twice'],
+    ['<a b=1/>', 'not a tag'],
+    ['<a hidden/>', 'not a tag'],
+    ['<a>1 < 2</a>', 'tag'],
+    ['<a><!-- </a>', 'not closed'],
+    ['', 'no element'],
+  ]) {
+    throws(() => parseXml(xml), needle);
+  }
+});
+
+/** The entries of a ZIP file in the order they lie in it, read without its directory. */
+function unzip(data) {
+  const entries = [];
+  for (let at = 0; data.readUInt32LE(at) === 0x04034b50;) {
+    const [method, crc, size] = [data.readUInt16LE(at + 8), data.readUInt32LE(at + 14), data.readUInt32LE(at + 18)];
+    const [nameLength, extraLength] = [data.readUInt16LE(at + 26), data.readUInt16LE(at + 28)];
+    const start = at + 30 + nameLength + extraLength;
+    const body = data.subarray(start, start + size);
+    const content = method === 0 ? body : zlib.inflateRawSync(body);
+    entries.push({ name: data.toString('utf8', at + 30, at + 30 + nameLength), stored: method === 0, extraLength, content: content.toString(), sound: zlib.crc32(content) === crc });
+    at = start + size;
+  }
+  return entries;
+}
+
+check('the tool packs all files of a book, its type first', () => {
+  const source = writeBook({ 'left-over.xhtml': 'of an earlier build' });
+  const target = path.join(tmp, 'book.epub');
+  const tool = fileURLToPath(new URL('../tools/epub/index.js', import.meta.url));
+  const run = spawnSync(process.execPath, [tool, source, target], { encoding: 'utf8' });
+  assert.strictEqual(run.status, 0, run.stderr);
+
+  const entries = unzip(fs.readFileSync(target));
+  // a reading app tells the type of the file by its first bytes
+  assert.deepStrictEqual([entries[0].name, entries[0].stored, entries[0].extraLength], ['mimetype', true, 0]);
+  assert.deepStrictEqual(
+    entries.filter((e) => !e.sound).map((e) => e.name),
+    []
+  );
+  assert.deepStrictEqual(Object.fromEntries(entries.map((e) => [e.name, e.content])), BOOK);
+  assert.strictEqual(entries.length, Object.keys(BOOK).length);
+});
+
+check('the tool fails on a book with a missing file', () => {
+  const tool = fileURLToPath(new URL('../tools/epub/index.js', import.meta.url));
+  const run = spawnSync(process.execPath, [tool, writeBook({ 'images/a.png': null }), path.join(tmp, 'broken.epub')], { encoding: 'utf8' });
+  assert.notStrictEqual(run.status, 0);
+  assert.ok(!fs.existsSync(path.join(tmp, 'broken.epub')));
 });
 
 fs.rmSync(tmp, { recursive: true, force: true });

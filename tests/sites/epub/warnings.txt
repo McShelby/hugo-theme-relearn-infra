@@ -1,0 +1,8 @@
+# What the pages provoke on purpose, each to be told by the format.
+
+# an image that doesn't exist, elements/images
+image 'missing.png' can't be put into the EPUB
+# a style that doesn't exist, tale/five
+unknown value "poster" for epubCover.style
+# tags that aren't closed, elements/malformed
+HTML is not well-formed
