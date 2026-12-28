@@ -109,12 +109,12 @@ var relearn_searchindex = [
   },
   {
     "breadcrumb": "Books \u003e What Pages Can Hold",
-    "content": "a page of the book a heading of a page of the book a heading of this page the page the book starts with, which is left out a page that is left out a heading of a page that is left out a page without a title a page of the site but not of the book another site a mail Target Note The end.",
-    "description": "a page of the book a heading of a page of the book a heading of this page the page the book starts with, which is left out a page that is left out a heading of a page that is left out a page without a title a page of the site but not of the book another site a mail Target Note The end.",
+    "content": "a page of the book a heading of a page of the book a heading of this page the page the book starts with, which is left out a page that is left out a heading of a page that is left out a page without a title a page that only leads to a page of the book a page that only leads to a page that is not part of the book a page of the site but not of the book another site a mail Target Note The end.",
+    "description": "a page of the book a heading of a page of the book a heading of this page the page the book starts with, which is left out a page that is left out a heading of a page that is left out a page without a title a page that only leads to a page of the book a page that only leads to a page that is not part of the book a page of the site but not of the book another site a mail Target Note The end.",
     "sections": [
       {
         "id": "target",
-        "start": 266,
+        "start": 373,
         "title": "Target"
       }
     ],
@@ -208,6 +208,22 @@ var relearn_searchindex = [
     "tags": [],
     "title": "Malformed HTML",
     "uri": "/elements/malformed/index.html"
+  },
+  {
+    "breadcrumb": "Books \u003e What Pages Can Hold",
+    "content": "",
+    "description": "",
+    "tags": [],
+    "title": "Only Leads to a Page of the Book",
+    "uri": "/elements/crosslink/index.html"
+  },
+  {
+    "breadcrumb": "Books \u003e What Pages Can Hold",
+    "content": "",
+    "description": "",
+    "tags": [],
+    "title": "Only Leads to a Page That Is Not Part of the Book",
+    "uri": "/elements/crosslink-outside/index.html"
   },
   {
     "breadcrumb": "",

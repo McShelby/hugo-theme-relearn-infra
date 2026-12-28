@@ -59,6 +59,12 @@
     <loc>https://example.com/elements/malformed/index.html</loc>
   </url>
   <url>
+    <loc>https://example.com/elements/crosslink/index.html</loc>
+  </url>
+  <url>
+    <loc>https://example.com/elements/crosslink-outside/index.html</loc>
+  </url>
+  <url>
     <loc>https://example.com/index.html</loc>
     <lastmod>2024-04-01T00:00:00+00:00</lastmod>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/index.html" />

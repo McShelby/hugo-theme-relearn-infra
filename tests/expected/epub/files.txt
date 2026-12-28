@@ -28,6 +28,8 @@ css/format-html.css
 css/format-print.css
 css/theme-search.css
 css/theme.css
+elements/crosslink-outside/index.html
+elements/crosslink/index.html
 elements/epub/META-INF/container.xml
 elements/epub/chapter-1.xhtml
 elements/epub/chapter-2.xhtml
@@ -36,6 +38,8 @@ elements/epub/chapter-4.xhtml
 elements/epub/chapter-5.xhtml
 elements/epub/chapter-6.xhtml
 elements/epub/chapter-7.xhtml
+elements/epub/chapter-8.xhtml
+elements/epub/chapter-9.xhtml
 elements/epub/content.opf
 elements/epub/fonts/2f0cccaac058cf81a8446023cb392b38.woff2
 elements/epub/fonts/8c440b7ab1ab9259dc4114d460f4d061.woff2

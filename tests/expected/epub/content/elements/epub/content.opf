@@ -30,6 +30,8 @@
     <item id="chapter-5" href="chapter-5.xhtml" media-type="application/xhtml+xml" properties="mathml"/>
     <item id="chapter-6" href="chapter-6.xhtml" media-type="application/xhtml+xml" properties="scripted svg"/>
     <item id="chapter-7" href="chapter-7.xhtml" media-type="application/xhtml+xml"/>
+    <item id="chapter-8" href="chapter-8.xhtml" media-type="application/xhtml+xml"/>
+    <item id="chapter-9" href="chapter-9.xhtml" media-type="application/xhtml+xml"/>
     <item id="media-a7d90d601c095f0141fa90693804120e" href="fonts/2f0cccaac058cf81a8446023cb392b38.woff2" media-type="font/woff2"/>
     <item id="media-07769177f3dcb013b612d6c6049c985e" href="fonts/8c440b7ab1ab9259dc4114d460f4d061.woff2" media-type="font/woff2"/>
     <item id="media-2785eff4bc390ede1dd4d3843173df74" href="fonts/ad8397aa43930edd6cff7b5ee60e7458.woff2" media-type="font/woff2"/>
@@ -50,5 +52,7 @@
     <itemref idref="chapter-5"/>
     <itemref idref="chapter-6"/>
     <itemref idref="chapter-7"/>
+    <itemref idref="chapter-8"/>
+    <itemref idref="chapter-9"/>
   </spine>
 </package>
