@@ -2675,6 +2675,57 @@
   }
 
   // ns-hugo-imp:js/theme-defer/print.js
+  function initPrintLinks() {
+    if (!isPrint) {
+      return;
+    }
+    var getKey = function(url) {
+      return url.replace(/\/index\.html$/, "/");
+    };
+    var articles = document.querySelectorAll("article[data-r-url]");
+    var pages = /* @__PURE__ */ new Map();
+    articles.forEach(function(article) {
+      pages.set(getKey(new URL(article.dataset.rUrl, document.baseURI).href), article);
+    });
+    var anchors = /* @__PURE__ */ new Map();
+    var getAnchor = function(e) {
+      if (e.id && document.getElementById(e.id) == e) {
+        return e.id;
+      }
+      if (!anchors.has(e)) {
+        var id = "R-print-" + anchors.size;
+        anchors.set(e, id);
+        if (e.id) {
+          var anchor = document.createElement("span");
+          anchor.id = id;
+          e.prepend(anchor);
+        } else {
+          e.id = id;
+        }
+      }
+      return anchors.get(e);
+    };
+    articles.forEach(function(article) {
+      article.querySelectorAll("a[href]:not(svg *)").forEach(function(link) {
+        var isLocal = link.getAttribute("href").startsWith("#");
+        var parts = link.href.split("#");
+        var page = isLocal ? article : pages.get(getKey(parts[0]));
+        var id = parts[1];
+        if (!page || isLocal && !id) {
+          return;
+        }
+        try {
+          id = id && decodeURIComponent(id);
+        } catch (e) {
+        }
+        var target = id ? page.querySelector("#" + CSS.escape(id)) : page;
+        if (target) {
+          link.setAttribute("href", "#" + encodeURIComponent(getAnchor(target)));
+          link.removeAttribute("target");
+        }
+      });
+    });
+  }
   function initPrintLogo() {
     var logo = document.querySelector("#R-logo");
     if (!logo) {
@@ -2752,6 +2803,7 @@
     initOverflowTitle();
     initScrollPositionSaver();
     initEdits();
+    initPrintLinks();
     initPrintLogo();
     initToast();
   });
