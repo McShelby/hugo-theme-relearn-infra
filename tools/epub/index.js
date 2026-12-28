@@ -40,11 +40,19 @@ async function read(name) {
 
 try {
   const book = (await read('content.opf')).toString();
-  // only what the book lists, as a directory may still hold files of an earlier build
+  // what the book lists, not everything, as a directory may still hold files of an
+  // earlier build
   const names = [...book.matchAll(/<item\b[^>]*?\shref="([^"]*)"/g)].map((m) => m[1]);
   const files = {};
   for (const name of ['mimetype', 'META-INF/container.xml', 'content.opf', ...names]) {
     files[name] = await read(name);
+  }
+  // the pages for the site, which are zipped by hand, too; each is linked by another
+  const pages = ['index.html'];
+  for (const name of pages) {
+    files[name] = await read(name);
+    const links = [...files[name].toString().matchAll(/\shref="([\w-]+\.html)"/g)].map((m) => m[1]);
+    pages.push(...links.filter((link, i) => !pages.includes(link) && links.indexOf(link) === i));
   }
 
   const failed = await drawDiagrams(files);
