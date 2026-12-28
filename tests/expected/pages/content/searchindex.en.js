@@ -1945,12 +1945,12 @@ var relearn_searchindex = [
         "title": "cards, grouped"
       },
       {
-        "id": "guide",
+        "id": "R-pages-808fb9a0d5580af72241235eb92975ea",
         "start": 2503,
         "title": "guide"
       },
       {
-        "id": "reference",
+        "id": "R-pages-01a95e8affe5dc64543c2fc32c880e54",
         "start": 2519,
         "title": "reference"
       },
